@@ -39,8 +39,8 @@ stays the same). Open it, set the scene per the task's `SOP.md`, and press **Res
 ends by itself and we collect its recordings. Pause holds the robot; for any danger, the e-stop. Stop the service
 (Ctrl-C) before the next trial. Details for the operator: [protocol/sop.md](protocol/sop.md).
 
-A task's `-real-practice` folder is the same task, where the AI may first practise on a simulated copy of it: run it the
-same way, with that folder; its `SOP.md`, section 5, adds the practice simulator.
+A Panda Dynamic Scenes task's `-real-practice` folder is the same task, where the AI may first practise on a simulated
+copy of it: run it the same way, with that folder; its `SOP.md`, section 5, adds the practice simulator.
 
 ---
 

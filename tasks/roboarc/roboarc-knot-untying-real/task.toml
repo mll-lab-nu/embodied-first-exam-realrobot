@@ -25,11 +25,9 @@ privileged = "embodied-first-exam/roboarc-knot-untying-01-i01-privileged"
 realtime = "embodied-first-exam/roboarc-knot-untying-01-i01-realtime"
 realtime_sim = "embodied-first-exam/roboarc-knot-untying-01-i01-realtime-sim"
 
-[metadata.versions]   # the four versions of this task, folders of tasks/roboarc/ (docs/protocol/tasks.md, "Versions")
+[metadata.versions]   # the two versions of this task, folders of tasks/roboarc/ (docs/protocol/tasks.md, "Versions")
 real = "roboarc-knot-untying-real"
-real_practice = "roboarc-knot-untying-real-practice"
 sim = "roboarc-knot-untying-01-i01-sim"
-sim_practice = "roboarc-knot-untying-01-i01-sim-practice"
 
 [verifier]
 timeout_sec = 600.0

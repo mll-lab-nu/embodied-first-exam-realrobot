@@ -25,7 +25,7 @@ The task and its values are the same for every lab: one SOP per task. Only the r
   written by the task's author. Numbers are rounded to one decimal.
 
 After editing a template or the values, regenerate the task's `SOP.md`, `instruction.md` and MCP tool list
-(`environment/efe_mcp/manifest.json`), and its `-real-practice` folder:
+(`environment/efe_mcp/manifest.json`), and, in `tasks/pandadyn/`, its `-real-practice` folder:
 
 ```bash
 python3 scripts/make_task.py tasks/<benchmark>/<task> --spec <reference /spec> --in-place
@@ -64,9 +64,9 @@ tasks/<benchmark>/
       ...                   layout drawings, print files, 3D-print models, judging tools
 ```
 
-- **Name.** `<benchmark>-<name>-real`, where `<benchmark>` is the folder's name. `-real` is the mode: the robot is
-  real hardware behind the robot service (`-real-practice`: the same with simulator practice, [Versions](#versions)).
-  Names carry no release numbers or durations.
+- **Name.** `<benchmark>-<name>-real`, where `<benchmark>` is the folder's name. `-real` is the mode: the robot is real
+  hardware behind the robot service (`-real-practice`, in `tasks/pandadyn/`: the same with simulator practice,
+  [Versions](#versions)). Names carry no release numbers or durations.
 - **Self-contained.** Everything the AI container needs is in `environment/`. Nothing in `environment/` names or
   locates a solution.
 - **Not in a task folder:** `results/`, `solution/` (`make_task.py --out --test-agent` adds the scripted test agent
@@ -75,21 +75,23 @@ tasks/<benchmark>/
 
 ## Versions
 
-A task has four versions, sibling folders of `tasks/<benchmark>/`, named in its `task.toml` `[metadata.versions]`.
-Results, trial sheets and boards are kept per folder.
+A task has four versions in `tasks/pandadyn/` and two (real, sim) in any other suite, sibling folders of
+`tasks/<benchmark>/`, named in its `task.toml` `[metadata.versions]`. Results, trial sheets and boards are kept per
+folder.
 
 | Version | `[metadata.versions]` key | Folder | Content |
 |---|---|---|---|
 | real | `real` | `<task>-real` | the task on real hardware: the layout above |
-| real-practice | `real_practice` | `<task>-real-practice` | the same, with simulator practice before the live episode; generated (below) |
+| real-practice | `real_practice` | `<task>-real-practice` | the same, with simulator practice before the live episode; generated (below); `tasks/pandadyn/` only |
 | sim | `sim` | `<twin>-sim` | its simulated twin, run in real time, copied from Embodied First Exam's `<twin>-realtime` folder ([twins/README.md](../../twins/README.md)) |
-| sim-practice | `sim_practice` | `<twin>-sim-practice` | the twin with simulator practice, copied from Embodied First Exam's `<twin>-realtime-sim` folder |
+| sim-practice | `sim_practice` | `<twin>-sim-practice` | the twin with simulator practice, copied from Embodied First Exam's `<twin>-realtime-sim` folder; `tasks/pandadyn/` only |
 
 real = the hardware task, sim = its simulated twin (run in real time), a `-practice` suffix = with simulator practice
-before the live episode. Before the live episode, the agent may practise as often as it likes on a perturbed simulated
-copy of the task. The copy never says whether a try succeeded and is never graded. It closes for good when the live
-episode starts (the agent's first request to the live robot; on a twin, its first live `submit`); a live reset does not
-reopen it. Practice time counts against the same time limit and is recorded separately.
+before the live episode. Practice versions exist in `tasks/pandadyn/` only, `make_task.py`'s `PRACTICE_SUITES`
+([README](../../README.md#versions)). In a practice version, the agent may practise before the live episode as often as
+it likes on a perturbed simulated copy of the task. The copy never says whether a try succeeded and is never graded. It
+closes for good when the live episode starts (the agent's first request to the live robot; on a twin, its first live
+`submit`); a live reset does not reopen it. Practice time counts against the same time limit and is recorded separately.
 
 **`-real-practice`.** `make_task.py --in-place` on the `-real` folder writes the whole `-real-practice` folder, and
 `--check` finds it stale on any difference. It has no `template/`, `sites/`, `site_schema.json` or `files/`: those are
@@ -136,8 +138,8 @@ their files is Embodied First Exam's
 | `[metadata] service_config` | the robot service's settings | `"service.json"` |
 | `[metadata] sim_twin` | optional: the simulated task this one follows | `"embodied-first-exam/<task>"`; never named in the README |
 | `[metadata] sim_twin_robot` | optional: the robot of the simulated twin | e.g. `"i2rt-yam-bimanual"`; required with `sim_twins` |
-| `[metadata.sim_twins]` | optional: the simulated twin in each mode, by its name in Embodied First Exam | a table with exactly `standard`, `privileged`, `realtime`, `realtime_sim`, each `"embodied-first-exam/<base>-<mode>"` (`realtime_sim` → `-realtime-sim`, the realtime mode with simulator practice there; here the sim-practice twin), one `<base>` for all four; `sim_twin` equals `standard`; a name may be given before its simulated task exists; never named in the README |
-| `[metadata.versions]` | with `sim_twins`: the task's four versions ([Versions](#versions)) | a table with exactly `real`, `real_practice`, `sim`, `sim_practice`, in that order, each a folder of `tasks/<benchmark>/`: `real` this folder, `real_practice` the same + `-practice`, `sim` the folder of the `sim_twins` `realtime` twin, `sim_practice` that of its `realtime_sim` twin (by its `SOURCE`) |
+| `[metadata.sim_twins]` | optional: the simulated twin in each mode, by its name in Embodied First Exam | a table with exactly `standard`, `privileged`, `realtime`, `realtime_sim`, each `"embodied-first-exam/<base>-<mode>"` (`realtime_sim` → `-realtime-sim`, the realtime mode with simulator practice there; here the sim-practice twin, in `tasks/pandadyn/`), one `<base>` for all four; `sim_twin` equals `standard`; a name may be given before its simulated task exists; never named in the README |
+| `[metadata.versions]` | with `sim_twins`: the task's versions ([Versions](#versions)) | a table with exactly `real`, `real_practice`, `sim`, `sim_practice` in `tasks/pandadyn/`, exactly `real`, `sim` in any other suite, in that order, each a folder of `tasks/<benchmark>/`: `real` this folder, `real_practice` the same + `-practice`, `sim` the folder of the `sim_twins` `realtime` twin, `sim_practice` that of its `realtime_sim` twin (by its `SOURCE`) |
 | `[metadata] sim_twin_note` | optional: why a task has `sim_twin_robot` but no `sim_twins` | a short text; required in that case |
 | `[metadata] initial_conditions` | optional: the initial conditions | a CSV in the task folder (`files/ic_table.csv`), or a short text ("one start state (SOP section 1)") |
 | `[metadata] judging_tool`, `target_picture` | optional: a judges' tool, a picture the AI gets | files of the task folder |
@@ -341,7 +343,7 @@ line per failure, `FAIL <task>: [<rule>] ...`, and its rule names are those in b
 | `template/task.md`: its sections in order; no rendered words; the same title | the task-structure check `[template]` |
 | `instruction.md`, `SOP.md` and `environment/efe_mcp/manifest.json`, and every file of the `-real-practice` folder, are what `make_task.py` renders from the templates, the values, `task.toml` and the reference `/spec`; no `instruction.with_sim.md` | `scripts/make_task.py --check` |
 | A `-real-practice` task's `instruction.md` has the `instruction.md` rules, one `### Practice simulator` just before `### Client`, the twin's name, and equals the `-real` task's with the practice simulator; its `SOP.md` has section 5 as generated; it has no `template/`, `sites/`, `site_schema.json` or `files/`. A `-real` task has neither the section nor section 5, and `template/SOP.md` never has section 5 | the task-structure check `[practice]`, `[layout]` |
-| `[metadata.versions]` names four existing sibling folders as above; every folder of `tasks/<benchmark>/` is a version of exactly one task; `twins/ALIASES.tsv` lists them all | the task-structure check `[versions]` |
+| `[metadata.versions]` names its versions (four in `tasks/pandadyn/`, two elsewhere), existing sibling folders as above; every folder of `tasks/<benchmark>/` is a version of exactly one task; `twins/ALIASES.tsv` lists them all | the task-structure check `[versions]` |
 | Every twin folder's files, all but `SOURCE`, are its source folder's in Embodied First Exam at the recorded commit (git tree id), and its name is the source's with `-realtime` as `-sim` and `-realtime-sim` as `-sim-practice` | `scripts/check_twins.py` (`--core-fetch`: against GitHub) |
 | Every relative link of a Markdown file resolves (a `template/` file's from its task folder) | `scripts/check_repo.sh` |
 | The MCP server's tools work against the robot service (every tool, a pending call, the episode's end) | `agent_side/test_mcp.py` (with the fake robot, in `check_repo.sh`) |
