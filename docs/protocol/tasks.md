@@ -1,7 +1,7 @@
 # The task format
 
-One folder per task: `tasks/<benchmark>/<task>/`. A task is a Harbor task directory in the format of Embodied First
-Exam ([tasks.md](https://github.com/mll-lab-nu/embodied-first-exam/blob/main/docs/protocol/tasks.md)), with what a real
+One folder per task and version: `tasks/<benchmark>/<task>-real/`, with its other versions beside it
+([Versions](#versions)). A task is a Harbor task directory in the format of Embodied First Exam ([tasks.md](https://github.com/mll-lab-nu/embodied-first-exam/blob/main/docs/protocol/tasks.md)), with what a real
 robot needs on top: the operator's SOP, the scene's values and the robot service's settings. This document says what
 each file holds and, in the table at the end, which check enforces each rule.
 
@@ -24,8 +24,8 @@ The task and its values are the same for every lab: one SOP per task. Only the r
 - **Templates** read the values through placeholders such as `{{ blocks.spacing_mm / 10 }}`, Python expressions
   written by the task's author. Numbers are rounded to one decimal.
 
-After editing a template or the values, regenerate the task's `SOP.md`, `instruction.md` (and
-`instruction.with_sim.md`) and MCP tool list (`environment/efe_mcp/manifest.json`):
+After editing a template or the values, regenerate the task's `SOP.md`, `instruction.md` and MCP tool list
+(`environment/efe_mcp/manifest.json`), and its `-real-practice` folder:
 
 ```bash
 python3 scripts/make_task.py tasks/<benchmark>/<task> --spec <reference /spec> --in-place
@@ -42,7 +42,6 @@ tasks/<benchmark>/
     task.toml               Harbor's task file, with the fields below
     service.json            the robot service's settings for this task
     instruction.md          what the AI reads; generated, never edited by hand
-    instruction.with_sim.md with a realtime_sim twin only: the same, with a practice simulator first; generated
     README.md               for people; never given to the AI
     SOP.md                  the operator's procedure; generated, never edited by hand
     template/task.md        the instruction's template
@@ -66,12 +65,58 @@ tasks/<benchmark>/
 ```
 
 - **Name.** `<benchmark>-<name>-real`, where `<benchmark>` is the folder's name. `-real` is the mode: the robot is
-  real hardware behind the robot service. Names carry no versions or durations.
+  real hardware behind the robot service (`-real-practice`: the same with simulator practice, [Versions](#versions)).
+  Names carry no release numbers or durations.
 - **Self-contained.** Everything the AI container needs is in `environment/`. Nothing in `environment/` names or
   locates a solution.
 - **Not in a task folder:** `results/`, `solution/` (`make_task.py --out --test-agent` adds the scripted test agent
   to a deployment only), a reference `/spec` anywhere but `sites/reference_spec.json`.
 - **Changes in place.** A change to a task keeps its name. The README describes the task as it is now.
+
+## Versions
+
+A task has four versions, sibling folders of `tasks/<benchmark>/`, named in its `task.toml` `[metadata.versions]`.
+Results, trial sheets and boards are kept per folder.
+
+| Version | `[metadata.versions]` key | Folder | Content |
+|---|---|---|---|
+| real | `real` | `<task>-real` | the task on real hardware: the layout above |
+| real-practice | `real_practice` | `<task>-real-practice` | the same, with simulator practice before the live episode; generated (below) |
+| realtime | `realtime` | `<twin>-realtime` | its simulated twin, copied from Embodied First Exam ([twins/README.md](../../twins/README.md)) |
+| realtime-practice | `realtime_practice` | `<twin>-realtime-practice` | the twin with simulator practice, copied from Embodied First Exam's `-realtime-sim` folder |
+
+real = the hardware task, realtime = its simulated twin, and a `-practice` suffix = the version with simulator practice:
+before the live episode, the agent may practise as often as it likes on a perturbed simulated copy of the task. The copy
+never says whether a try succeeded and is never graded. It closes for good when the live episode starts (the agent's
+first request to the live robot; on a twin, its first live `submit`); a live reset does not reopen it. Practice time
+counts against the same time limit and is recorded separately.
+
+**`-real-practice`.** `make_task.py --in-place` on the `-real` folder writes the whole `-real-practice` folder, and
+`--check` finds it stale on any difference. It has no `template/`, `sites/`, `site_schema.json` or `files/`: those are
+its `-real` sibling's, from which `make_task.py --out` builds its deployment, and its `[metadata]` paths under `files/`
+are the sibling's. Its files:
+- `task.toml`, `service.json`: the `-real` task's, with its own name; the description starts "REAL ROBOT WITH SIMULATOR
+  PRACTICE" and the keywords add `sim-practice`.
+- `instruction.md`: the `-real` task's, with a `### Practice simulator` section in Robot Interface, just before
+  `### Client`, as in the realtime-practice twin's own prompt. In plain words: before the live episode the AI may
+  practise on a simulated copy of this task, the twin, named by its folder; it is perturbed and a simulation, so it
+  does not match the scene exactly; it is pausable, with resets as often as the AI likes; it never shows success and is
+  never graded; it is reached with the same client at `$PRACTICE_URL`; it closes for good when the live clock starts
+  (the AI's first request to the robot service), and a reset does not reopen it; practising counts against the time
+  limit, and the practice and live times are recorded apart. The Time and Network lines of Limits name the practice
+  simulator.
+- `SOP.md`: the `-real` task's, with the section `## 5. Simulator practice` (never in `template/SOP.md`): start the
+  twin's practice copy and give its address and its close command to the trial (`run_trial.py` with `RW_PRACTICE_URL`
+  and `RW_PRACTICE_CLOSE`, `make_task.py --out --practice-url`), its closing at the AI's first request to the robot,
+  the live clock, and the two times, `prep_s` and `live_s`, recorded apart. Its relative links point into the `-real`
+  folder (in a deployment, at its own `files/`).
+- `README.md`: the Task ID, the version, the Task section, the practice and links to the `-real` task for the rest.
+- `environment/`, `tests/`: the `-real` task's; the MCP tool list names the `-real-practice` task.
+
+**The twins** keep their folder name, except that Embodied First Exam's `-realtime-sim` is `-realtime-practice` here.
+Every file but `SOURCE` is the source's, byte for byte, so a twin keeps its Harbor name, its `DIGEST` and its results;
+`SOURCE` records the source folder and its git tree id. The format of their files is Embodied First Exam's
+([tasks.md](https://github.com/mll-lab-nu/embodied-first-exam/blob/main/docs/protocol/tasks.md)), not this page's.
 
 ## `task.toml`
 
@@ -91,7 +136,8 @@ tasks/<benchmark>/
 | `[metadata] service_config` | the robot service's settings | `"service.json"` |
 | `[metadata] sim_twin` | optional: the simulated task this one follows | `"embodied-first-exam/<task>"`; never named in the README |
 | `[metadata] sim_twin_robot` | optional: the robot of the simulated twin | e.g. `"i2rt-yam-bimanual"`; required with `sim_twins` |
-| `[metadata.sim_twins]` | optional: the simulated twin in each mode | a table with exactly `standard`, `privileged`, `realtime`, `realtime_sim`, each `"embodied-first-exam/<base>-<mode>"` (`realtime_sim` → `-realtime-sim`), one `<base>` for all four; `sim_twin` equals `standard`; a name may be given before its simulated task exists; never named in the README |
+| `[metadata.sim_twins]` | optional: the simulated twin in each mode, by its name in Embodied First Exam | a table with exactly `standard`, `privileged`, `realtime`, `realtime_sim`, each `"embodied-first-exam/<base>-<mode>"` (`realtime_sim` → `-realtime-sim`, the realtime-practice mode there), one `<base>` for all four; `sim_twin` equals `standard`; a name may be given before its simulated task exists; never named in the README |
+| `[metadata.versions]` | with `sim_twins`: the task's four versions ([Versions](#versions)) | a table with exactly `real`, `real_practice`, `realtime`, `realtime_practice`, in that order, each a folder of `tasks/<benchmark>/`: `real` this folder, `real_practice` the same + `-practice`, `realtime` the folder of the `sim_twins` `realtime` twin, `realtime_practice` that of its `realtime_sim` twin (by its `SOURCE`) |
 | `[metadata] sim_twin_note` | optional: why a task has `sim_twin_robot` but no `sim_twins` | a short text; required in that case |
 | `[metadata] initial_conditions` | optional: the initial conditions | a CSV in the task folder (`files/ic_table.csv`), or a short text ("one start state (SOP section 1)") |
 | `[metadata] judging_tool`, `target_picture` | optional: a judges' tool, a picture the AI gets | files of the task folder |
@@ -179,24 +225,6 @@ line and then exactly these sections, in this order:
   (with a reset budget: "the last episode is graded when the step limit or the time limit is reached or your session
   ends; that ends the whole trial, and no reset is possible after it.").
 
-## `instruction.with_sim.md`
-
-A task whose `[metadata.sim_twins]` names a `realtime_sim` twin has a second prompt, for a trial with simulator access:
-the AI may first practise on that twin, as in the `-realtime-sim` mode of Embodied First Exam. `make_task.py` writes it
-from `instruction.md`, for every such task and no other; it is `instruction.md` with:
-- a `### Practice simulator` section in Robot Interface, just before `### Client`. In plain words: before the live
-  episode the AI may practise on a simulated copy of this task, the twin, named by its directory; it is perturbed and a
-  simulation, so it does not match the scene exactly; it is pausable, with resets as often as the AI likes; it never
-  shows success and is never graded; it is reached with the same client at `$PRACTICE_URL`; it closes when the live
-  clock starts (the AI's first request to the robot service); practising counts against the time limit, and the
-  practice time and the live time are recorded apart;
-- the Time line counts the practice simulator, and says that `time_left_s` does not count it; the Network line adds
-  the practice simulator.
-
-Its SOP has the section `## 5. With simulator access`, generated (never in `template/SOP.md`): start the twin's
-practice service, give the AI this prompt (`run_trial.py` with `RW_PRACTICE_URL`, `make_task.py --out
---practice-url`), the live clock, and the two times, `prep_s` and `live_s`, recorded apart.
-
 ## `template/task.md`
 
 The instruction's source: a `# ` title (the instruction's, and with ": operator SOP" the SOP's), then `## Task`,
@@ -265,8 +293,8 @@ safety limits; the robot's cameras that the AI sees (name, mount, position).
 ## 4. Success
 The judges' cameras (position, what they show); states checked in order; failure cases.
 
-## 5. With simulator access        (generated, for a task with a realtime_sim twin only)
-How the operator runs a trial with simulator access (instruction.with_sim.md, above).
+## 5. Simulator practice        (generated, in a -real-practice task's SOP.md only)
+How the operator runs a trial with simulator practice (Versions, above).
 
 ## Others        (optional)
 Anything the operator or the judges need that fits no other section; left out when empty.
@@ -311,8 +339,11 @@ line per failure, `FAIL <task>: [<rule>] ...`, and its rule names are those in b
 | `service.json`: known keys only, the required ones; `name` is the directory; `time_limit_s` equals `[agent] timeout_sec`; `assistance` is `none` | the task-structure check `[service.json]`; the robot service refuses an unknown or missing key |
 | `instruction.md`: the sections in order; the agent-end paragraph of `end_judgement`; No cheating first; the mode line and the Finish line; `### Client`, then `### MCP tools`; sub-headings only in Robot Interface; the Limits lines in order, the Time and Finish lines; no `/tests/` | the task-structure check `[instruction]` |
 | `template/task.md`: its sections in order; no rendered words; the same title | the task-structure check `[template]` |
-| `instruction.md`, `SOP.md` and `environment/efe_mcp/manifest.json` (and `instruction.with_sim.md`) are what `make_task.py` renders from the templates, the values and the reference `/spec` | `scripts/make_task.py --check` |
-| A task with a `realtime_sim` twin has `instruction.with_sim.md`, with the `instruction.md` rules, one `### Practice simulator` just before `### Client`, the twin's name, and equal to `instruction.md` with the practice simulator; its `SOP.md` has section 5 as generated. A task without one has neither, and `template/SOP.md` never has section 5 | the task-structure check `[with_sim]` |
+| `instruction.md`, `SOP.md` and `environment/efe_mcp/manifest.json`, and every file of the `-real-practice` folder, are what `make_task.py` renders from the templates, the values, `task.toml` and the reference `/spec`; no `instruction.with_sim.md` | `scripts/make_task.py --check` |
+| A `-real-practice` task's `instruction.md` has the `instruction.md` rules, one `### Practice simulator` just before `### Client`, the twin's name, and equals the `-real` task's with the practice simulator; its `SOP.md` has section 5 as generated; it has no `template/`, `sites/`, `site_schema.json` or `files/`. A `-real` task has neither the section nor section 5, and `template/SOP.md` never has section 5 | the task-structure check `[practice]`, `[layout]` |
+| `[metadata.versions]` names four existing sibling folders as above; every folder of `tasks/<benchmark>/` is a version of exactly one task; `twins/ALIASES.tsv` lists them all | the task-structure check `[versions]` |
+| Every twin folder's files, all but `SOURCE`, are its source folder's in Embodied First Exam at the recorded commit (git tree id), and its name is the source's (`-realtime-sim` as `-realtime-practice`) | `scripts/check_twins.py` (`--core-fetch`: against GitHub) |
+| Every relative link of a Markdown file resolves (a `template/` file's from its task folder) | `scripts/check_repo.sh` |
 | The MCP server's tools work against the robot service (every tool, a pending call, the episode's end) | `agent_side/test_mcp.py` (with the fake robot, in `check_repo.sh`) |
 | `README.md`: the title, the key-table rows in order and the derived ones (Task ID, Mode, Instance, Time limit, Reference solution); the sections in order; `## Task` verbatim; the `main` caps row; no other task's name, no protocol version. A Benchmark row without a pinned upstream is a warning | the task-structure check `[readme]` |
 | `SOP.md` and `template/SOP.md`: the generated-file comment, the title, the sections in order | the task-structure check `[sop]` |

@@ -935,7 +935,8 @@ def make_console(T: Trial, R: Recorder, token: str):
                 return self.send(200, "image/jpeg", j) if j else self.send(404, "text/plain", b"no frame yet")
             if path == "/api/state":
                 st = T.d.read()
-                return self.js({"status": T.counters(), "started": T.started, "waiting_reset": T.waiting_reset, "paused": T.paused,
+                return self.js({"status": T.counters(), "started": T.started, "first_request": T.t_first is not None,
+                                "waiting_reset": T.waiting_reset, "paused": T.paused,
                                 "q": [round(float(v), 3) for v in st["q"]], "names": T.names, "fault": st.get("fault"),
                                 "calls": T.calls, "final": T.final, "complete": R.closed.is_set() and T.final is not None})
             if path == "/api/trial.tar":                   # the whole trial folder, once it is complete (run_trial.py)

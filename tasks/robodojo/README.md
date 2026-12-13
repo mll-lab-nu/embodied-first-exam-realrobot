@@ -41,6 +41,7 @@ What every task shares:
 - **Simulated twins.** Each task's twins are the YAM version of its RoboDojo scene in Embodied First Exam, one per
   mode: `robodojo-yam-<family>-i00-standard`, `-privileged`, `-realtime` and `-realtime-sim` (`<family>` as the folder
   name, e.g. `push-t`), named in `task.toml` (`sim_twin` is the standard one; `[metadata.sim_twins]` lists all four).
+  The `-realtime` and `-realtime-sim` twins are also in this folder, the latter as `-realtime-practice` (Tasks, below).
   The twins without `yam`, `robodojo-<family>-i00-standard`, have RoboDojo's ARX X5 arms. In the YAM twin of
   `play_tic_tac_toe` the opponent is a person, as here: the simulation moves each cross along a hand's path (lifted from
   its place, carried over the board and set down on the chosen cell), by the same turn rule and the same picks.
@@ -166,6 +167,15 @@ how the episode is judged when it ends: `end`, the scene at that moment; `histor
 rest on the scene at that moment. A robot, camera or network fault, or a scene set up wrong, voids a trial; it is run again.
 
 ## Tasks
+
+Each task below has four versions, folders of this one, named in its `task.toml` `[metadata.versions]`: `-real` (the
+task on real hardware, listed here), `-real-practice` (the same with simulator practice), and its simulated twins
+`robodojo-yam-<family>-i00-realtime` and the same with `-realtime-practice`, copied from Embodied First Exam
+([twins/README.md](../../twins/README.md)). real = the hardware task, realtime = its simulated twin, and a `-practice`
+suffix = the version with simulator practice: before the live episode, the agent may practise as often as it likes on a
+perturbed simulated copy of the task. The copy never says whether a try succeeded and is never graded. It closes for
+good when the live episode starts (the agent's first request to the live robot; on a twin, its first live `submit`); a
+live reset does not reopen it. Practice time counts against the same time limit and is recorded separately.
 
 | Task | RoboDojo family (dimension) | Goal | Step limit | end_judgement |
 |---|---|---|---|---|

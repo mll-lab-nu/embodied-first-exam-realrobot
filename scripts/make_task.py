@@ -15,10 +15,12 @@ task's author after editing a template or the values.
   make_task.py TASK --spec SPEC --in-place | --check          the task folder's own SOP.md, instruction.md and MCP
                                                               tool list (environment/efe_mcp/manifest.json), from a
                                                               reference /spec (the task's sites/reference_spec.json,
-                                                              else testbed/spec.json); and instruction.with_sim.md for a
-                                                              task with a realtime_sim twin
-  --practice-url URL                                          with --out: a trial with simulator access; the AI gets the
-                                                              with-sim prompt and the practice service's address
+                                                              else testbed/spec.json); and its -real-practice
+                                                              version, the sibling folder [metadata.versions] names
+  TASK-real-practice --spec-url URL --out DIR --practice-url URL
+                                                              the version with simulator practice: built from its
+                                                              -real sibling (templates, values, files/); the AI gets
+                                                              its prompt and the practice service's address
 
 Templates: {{ expr }} where expr reads the values, e.g. {{ blocks.spacing_mm / 10 }}. Standard library only.
 """
@@ -157,35 +159,62 @@ LIMITS_FINISH = ("if you never send `/finish`, the episode is graded when the st
                  "reached or your session ends; that ends the whole trial, and no reset is possible after it.")
 
 
-# With simulator access (docs/protocol/tasks.md#instructionwith_simmd): a task whose [metadata.sim_twins] names a
-# realtime_sim twin also has instruction.with_sim.md, the instruction with a practice simulator before the live episode,
-# as the twin's -realtime-sim mode in Embodied First Exam (its scripts/realtime_sim_twin.py, practice_section()).
-WITH_SIM = "instruction.with_sim.md"
+# Versions (docs/protocol/tasks.md, "Versions"): a real task's four versions are sibling folders of its suite folder,
+# named in its task.toml [metadata.versions]: -real (this folder), -real-practice (the same task with simulator practice
+# before the live episode), and its simulated twins -realtime and -realtime-practice, copied from Embodied First Exam
+# (twins/README.md). The -real-practice folder is generated from its -real sibling, the one source of its templates,
+# values and files/: its prompt is the -real prompt with a ### Practice simulator section, as in the twin's own
+# realtime-practice prompt (Embodied First Exam's scripts/realtime_sim_twin.py, practice_section()).
+VERSIONS = ("real", "real_practice", "realtime", "realtime_practice")     # [metadata.versions] keys, in this order
+VERSION_SUFFIX = {"real": "-real", "real_practice": "-real-practice", "realtime": "-realtime",
+                  "realtime_practice": "-realtime-practice"}             # each version's folder suffix
+PRACTICE_SUFFIX = VERSION_SUFFIX["real_practice"]
 PRACTICE_HEADING = "### Practice simulator"          # in Robot Interface, just before ### Client
-PRACTICE = ("Before the live episode you may practise on a simulated copy of this task, `{twin}` of Embodied First "
-            "Exam. It is perturbed and it is a simulation, so it does not match this scene exactly. It is pausable: "
+PRACTICE = ("Before the live episode you may practise on a simulated copy of this task, the twin `{twin}`. It is "
+            "perturbed and it is a simulation, so it does not match this scene exactly. It is pausable: "
             "time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset` starts a "
             "new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach "
             "it with the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its "
-            "own. It closes when the live episode's clock starts (your first request to `$ROBOT_URL`). Practising "
-            "counts against your time limit; your practice time and your live time are recorded apart.")
-LIMITS_WITH_SIM = {   # Limits line -> (words, the with-sim words)
+            "own. It closes for good when the live episode's clock starts (your first request to `$ROBOT_URL`); a reset "
+            "does not reopen it. Practising counts against your time limit; your practice time and your live time are "
+            "recorded apart.")
+LIMITS_PRACTICE = {   # Limits line -> (words, the practice version's words)
     "Time": (("Everything counts, including waiting", "Everything counts, including the practice simulator and waiting"),
              ("starts only at your first request, so it can show a little more time than you have.",
               "starts only at your first request to it, so it does not count your practice time.")),
     "Network": ((" and the robot service only.", ", the robot service and the practice simulator only."),)}
-SOP_WITH_SIM = "5. With simulator access"            # the SOP section of a task with a realtime_sim twin, before Others
+SOP_PRACTICE = "5. Simulator practice"               # the -real-practice SOP's own section, before Others
+PRACTICE_DESCRIPTION = ("REAL ROBOT WITH SIMULATOR PRACTICE: before the live episode the AI may practise on a perturbed "
+                        "simulated copy of the task, which closes for good at its first request to the robot. ")
 
 
-def realtime_sim_twin(md):
-    """The directory name of the realtime_sim twin in [metadata.sim_twins] (a task.toml's [metadata]), or None."""
-    tw = (md or {}).get("sim_twins")
-    v = tw.get("realtime_sim") if isinstance(tw, dict) else None
-    return v.strip().split("/")[-1] if isinstance(v, str) and v.strip() else None
+def versions(md):
+    """[metadata.versions] of a task.toml's [metadata]: {version: folder name}, or {}."""
+    v = (md or {}).get("versions")
+    return {k: x for k, x in v.items() if isinstance(x, str)} if isinstance(v, dict) else {}
 
 
-def with_sim(ins, twin):
-    """instruction.with_sim.md from an instruction.md: ### Practice simulator before ### Client, and the Time and
+def read_toml(task):
+    return tomllib.load(open(os.path.join(task, "task.toml"), "rb"))
+
+
+def version_dirs(task):
+    """(the -real folder, its -real-practice folder or None, whether TASK is the -real-practice one), by
+    [metadata.versions]; a -real-practice folder reads them from its own task.toml (a copy of its sibling's)."""
+    task = os.path.abspath(task.rstrip("/"))
+    if os.path.isfile(os.path.join(task, "SOURCE")):
+        sys.exit(f"{task} is a simulated twin, a copy from Embodied First Exam (twins/README.md): make_task.py builds the "
+                 "real-robot tasks only")
+    v = versions(read_toml(task).get("metadata")); top = os.path.dirname(task)
+    if os.path.basename(task).endswith(PRACTICE_SUFFIX):
+        if not v.get("real"):
+            sys.exit(f"{task}: a -real-practice folder needs [metadata.versions] real")
+        return os.path.join(top, v["real"]), task, True
+    return task, (os.path.join(top, v["real_practice"]) if v.get("real_practice") else None), False
+
+
+def with_practice(ins, twin):
+    """The -real-practice prompt from an instruction.md: ### Practice simulator before ### Client, and the Time and
     Network lines of Limits that name the practice simulator. Everything else is the instruction's."""
     head, sep, rest = ins.partition("\n### Client\n")
     if not sep:
@@ -195,28 +224,36 @@ def with_sim(ins, twin):
     items = re.split(r"\n(?=- )", lim.rstrip("\n"))
     for i, it in enumerate(items):
         k = it[2:].split(":", 1)[0]
-        if k in LIMITS_WITH_SIM:
+        if k in LIMITS_PRACTICE:
             text = " ".join(it[2:].split())
-            for old, new in LIMITS_WITH_SIM[k]:
+            for old, new in LIMITS_PRACTICE[k]:
                 if old not in text:
-                    sys.exit(f"the Limits {k} line lacks {old!r} (make_task.py LIMITS_WITH_SIM)")
+                    sys.exit(f"the Limits {k} line lacks {old!r} (make_task.py LIMITS_PRACTICE)")
                 text = text.replace(old, new)
             items[i] = wrap(text, "- ")
     return f"{top}{sep}" + "\n".join(items) + "\n"
 
 
-def sop_with_sim(twin):
-    steps = [f"Start the practice service of the twin `{twin}` (Embodied First Exam), where the AI container can reach "
-             "it, and give its address to the trial: `RW_PRACTICE_URL` for `scripts/run_trial.py`.",
-             "The AI gets `instruction.with_sim.md` as its prompt instead of `instruction.md` (`run_trial.py` does this "
-             "when `RW_PRACTICE_URL` is set). It may practise on the twin for as long as it likes, within its time limit.",
+def sop_practice(twin_path):
+    steps = [f"Start the practice copy of the twin `{twin_path}` where the AI container can reach it: the practice "
+             "service of its `sim` service alone, on port 8001, on a computer with an NVIDIA GPU. For example, in the "
+             "twin's `environment/` folder: `docker compose run -d --rm --name rw-practice -p 8001:8001 sim python "
+             "/srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that closes it: "
+             "`RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch "
+             "/data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for "
+             "`scripts/run_trial.py`, which checks the address first.",
+             "The AI may practise on the twin as often as it likes before the live episode, within its time limit. The "
+             "practice copy closes for good at the AI's first request to the robot service: `run_trial.py` runs "
+             "`RW_PRACTICE_CLOSE` at that moment (without it, it tells you to close the practice copy then), and from "
+             "then on the copy answers every request 409 `practice_closed`; a reset does not reopen it.",
              "Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at "
-             "the AI's first request to the robot service. Once it has started, stop the practice service.",
+             "the AI's first request to the robot service. After the trial, stop the practice copy (`docker stop "
+             "rw-practice`): a new trial gets a new one.",
              "After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first "
              "practice request to its first request to the robot service (the `first_request` event), and `live_s`, "
              "the trial's `agent_time_s`."]
-    return (f"## {SOP_WITH_SIM}\n\n" + wrap("Only in a trial with simulator access, where the AI first practises on a "
-            "simulated copy of this task. Everything else is as in every trial.", rest="") + "\n\n"
+    return (f"## {SOP_PRACTICE}\n\n" + wrap("This version of the task gives the AI a simulated copy of it to practise on "
+            "before the live episode. Everything else is as in every trial of the task.", rest="") + "\n\n"
             + "\n".join(wrap(x, f"{i}. ", "   ") for i, x in enumerate(steps, 1)) + "\n")
 
 
@@ -473,14 +510,90 @@ def instruction(task, site, spec):
     return "\n".join(out + [limits_section(spec, toml)])
 
 
-def sop(task, site, site_path, twin=None):
-    head = (f"<!-- Generated by scripts/make_task.py from template/SOP.md and {os.path.relpath(site_path, task)}. "
+def sop(task, site, site_path, twin_path=None, at=None):
+    """SOP.md of TASK (a -real folder); with twin_path, the SOP of its -real-practice version at `at`, with section 5."""
+    at = at or task
+    src = os.path.relpath(os.path.join(task, "template", "SOP.md"), at)
+    head = (f"<!-- Generated by scripts/make_task.py from {src} and {os.path.relpath(site_path, at)}. "
             "Edit those, not this file. -->\n")
     text = render(open(os.path.join(task, "template", "SOP.md")).read(), site)
-    if twin:                                     # the with-sim section, before ## Others or at the end
+    if at != task:                               # its relative links (pictures, files/) point into the -real folder
+        text = re.sub(r"(\]\()(?![a-z][a-z0-9+.-]*:|#|/)([^)\s]+)\)",
+                      lambda m: f"{m.group(1)}{os.path.relpath(os.path.join(task, m.group(2)), at)})", text)
+    if twin_path:                                # the practice section, before ## Others or at the end
         top, sep, others = text.partition("\n## Others\n")
-        text = top.rstrip("\n") + "\n\n" + sop_with_sim(twin) + (f"{sep}{others}" if sep else "")
+        text = top.rstrip("\n") + "\n\n" + sop_practice(twin_path) + (f"{sep}{others}" if sep else "")
     return head + text
+
+
+def practice_toml(text, real, name):
+    """The -real-practice task.toml: the -real one with its own name, description and keyword."""
+    out = f"# Generated by scripts/make_task.py from ../{real}/task.toml. Edit that, not this file.\n" + text
+    for old, new in ((f'name = "embodied-first-exam-realworld/{real}"', f'name = "embodied-first-exam-realworld/{name}"'),
+                     ('description = "REAL ROBOT: ', f'description = "{PRACTICE_DESCRIPTION}'),
+                     ('"real-robot", ', '"real-robot", "sim-practice", ')):
+        if old not in out:
+            sys.exit(f"../{real}/task.toml lacks {old!r} (make_task.py practice_toml)")
+        out = out.replace(old, new, 1)
+    return out
+
+
+def practice_readme(real, name, twin_path, title):
+    """The -real-practice README.md: what differs from the -real task, and links to it for the rest."""
+    rd = open(os.path.join(real, "README.md"), encoding="utf-8").read()
+    r = os.path.basename(real); head = rd.split("\n## ", 1)[0]
+    row = lambda k: next((ln for ln in head.split("\n") if ln.startswith(f"| {k} |")), f"| {k} | |")
+    task = rd.split("\n## Task\n", 1)[1].split("\n## ", 1)[0].strip("\n") if "\n## Task\n" in rd else ""
+    return (f"{title}\n\n| | |\n|---|---|\n| Task ID | `{name}` |\n"
+            f"| Version | real-practice: [`{r}`](../{r}/README.md) with simulator practice before the live episode |\n"
+            f"{row('Robot')}\n| Mode | real-practice |\n{row('Time limit')}\n| Reference solution | None |\n\n"
+            f"## Task\n{task}\n\n## Practice\n"
+            + wrap(f"Before the live episode, the AI may practise as often as it likes on a perturbed simulated copy of "
+                   f"the task, the twin [`{twin_path}`](../{os.path.basename(twin_path)}/README.md). The copy never says "
+                   "whether a try succeeded and is never graded. It closes for good at the AI's first request to the "
+                   "robot; a reset does not reopen it. Practice time counts against the same time limit and is recorded "
+                   "separately.", rest="")
+            + "\n\n## Others\n"
+            + wrap(f"Everything else (the scene, the robot, the objects, the success criteria, the judging, the "
+                   f"resources, the files and their licences) is that of [`{r}`](../{r}/README.md). The AI's prompt is "
+                   "[instruction.md](instruction.md); the operator's procedure is [SOP.md](SOP.md), whose section 5 "
+                   "starts the practice service.", rest="") + "\n")
+
+
+def practice_files(real, prac, site, site_path, spec):
+    """Every file of the -real-practice folder PRAC, generated from its -real sibling REAL: {relative path: bytes}."""
+    r, name = os.path.basename(real), os.path.basename(prac)
+    v = versions(read_toml(real).get("metadata"))
+    if not v.get("realtime_practice"):
+        sys.exit(f"{real}/task.toml: [metadata.versions] names no realtime_practice twin")
+    twin_path = f"tasks/{os.path.basename(os.path.dirname(real))}/{v['realtime_practice']}"
+    ins = instruction(real, site, spec)
+    files = {"instruction.md": with_practice(ins, v["realtime_practice"]),
+             "SOP.md": sop(real, site, site_path, twin_path, at=prac),
+             "task.toml": practice_toml(open(os.path.join(real, "task.toml"), encoding="utf-8").read(), r, name),
+             "README.md": practice_readme(real, name, twin_path, ins.split("\n", 1)[0])}
+    svc = open(os.path.join(real, "service.json"), encoding="utf-8").read()
+    if f'"name": "{r}"' not in svc:
+        sys.exit(f"{real}/service.json: no \"name\": \"{r}\"")
+    files["service.json"] = svc.replace(f'"name": "{r}"', f'"name": "{name}"', 1)
+    for sub in ("environment", "tests"):                 # the AI's image and the verifier: the -real folder's
+        for d, dirs, fs in os.walk(os.path.join(real, sub)):
+            dirs[:] = sorted(x for x in dirs if x != "__pycache__")
+            for f in sorted(fs):
+                rel = os.path.relpath(os.path.join(d, f), real)
+                files[rel] = open(os.path.join(d, f), "rb").read()
+    files[MCP_MANIFEST] = mcp_manifest(prac, spec)
+    return {k: (x.encode() if isinstance(x, str) else x) for k, x in files.items()}
+
+
+def tree_files(top):
+    """Every file under TOP, relative ({path: bytes}); __pycache__ left out."""
+    out = {}
+    for d, dirs, fs in os.walk(top):
+        dirs[:] = [x for x in dirs if x != "__pycache__"]
+        for f in fs:
+            out[os.path.relpath(os.path.join(d, f), top)] = open(os.path.join(d, f), "rb").read()
+    return out
 
 
 def sha(b):
@@ -518,52 +631,81 @@ def main():
     g.add_argument("--out"); g.add_argument("--in-place", action="store_true"); g.add_argument("--check", action="store_true")
     ap.add_argument("--test-agent", action="store_true",
                     help="with --out: add agent_side/test_agent.py as solution/, for a dry run with `harbor run -a oracle`")
-    ap.add_argument("--practice-url", help="with --out: a trial with simulator access; the practice service's address")
+    ap.add_argument("--practice-url", help="with --out, for a -real-practice task: the practice service's address")
     a = ap.parse_args()
-    a.site = a.site or os.path.join(a.task, "sites", "reference.md")
-    sch = json.load(open(os.path.join(a.task, "site_schema.json")))
+    real, prac, is_prac = version_dirs(a.task)       # a -real-practice task is built from its -real sibling
+    if prac and not os.path.isfile(os.path.join(real, "task.toml")):
+        sys.exit(f"{real}: the -real sibling of {prac} is missing")
+    a.site = a.site or os.path.join(real, "sites", "reference.md")
+    sch = json.load(open(os.path.join(real, "site_schema.json")))
     site_raw = open(a.site, "rb").read(); site, errs = read_site(a.site, sch)
-    errs += check_site(a.task, site, sch)
+    errs += check_site(real, site, sch)
     if errs:
         sys.exit(f"{a.site} rejected:\n  " + "\n  ".join(errs))
     if not (a.spec or a.spec_url):
         sys.exit("--spec or --spec-url is needed")
+    if is_prac and a.out and not a.practice_url:
+        sys.exit("a -real-practice task needs --practice-url, the twin's practice service (RW_PRACTICE_URL for run_trial.py)")
+    if a.practice_url and not (a.out and is_prac):
+        sys.exit("--practice-url goes with --out, for a -real-practice task (the -real task has no practice simulator)")
     try:
         spec_raw = urllib.request.urlopen(a.spec_url, timeout=10).read() if a.spec_url else open(a.spec, "rb").read()
     except OSError as e:
         sys.exit(f"cannot read the robot's /spec from {a.spec_url or a.spec}: {e}\n"
                  "is the robot service running, and is the address reachable from this machine?")
     spec = json.loads(spec_raw)
-    twin = realtime_sim_twin(tomllib.load(open(os.path.join(a.task, "task.toml"), "rb")).get("metadata"))
-    if a.practice_url and not (a.out and twin):
-        sys.exit("--practice-url goes with --out, for a task with a realtime_sim twin ([metadata.sim_twins])")
     if a.spec:                                   # an example /spec file: apply this task's service.json, as the service would
-        spec = with_task_settings(spec, json.load(open(os.path.join(a.task, "service.json"))))
-    files = {"instruction.md": instruction(a.task, site, spec), "SOP.md": sop(a.task, site, a.site, twin),
-             MCP_MANIFEST: mcp_manifest(a.task, spec)}
-    if twin:
-        files[WITH_SIM] = with_sim(files["instruction.md"], twin)
-    if a.check:
-        stale = [f for f, t in files.items() if not os.path.isfile(os.path.join(a.task, f))
-                 or open(os.path.join(a.task, f)).read() != t]
-        sys.exit(f"stale, rerun with --in-place: {', '.join(stale)}" if stale else 0)
-    if a.in_place:
+        spec = with_task_settings(spec, json.load(open(os.path.join(real, "service.json"))))
+    files = {"instruction.md": instruction(real, site, spec), "SOP.md": sop(real, site, a.site),
+             MCP_MANIFEST: mcp_manifest(real, spec)}
+    pfiles = practice_files(real, prac, site, a.site, spec) if prac else {}
+    if a.check or a.in_place:
+        old = os.path.join(real, "instruction.with_sim.md")   # the earlier layout's with-sim prompt: now -real-practice
+        if a.check:
+            stale = [os.path.join(os.path.basename(real), f) for f, t in files.items()
+                     if not os.path.isfile(os.path.join(real, f)) or open(os.path.join(real, f)).read() != t]
+            stale += [os.path.basename(old) + " (remove it)"] if os.path.exists(old) else []
+            if prac:
+                have = tree_files(prac) if os.path.isdir(prac) else {}
+                pre = os.path.basename(prac)
+                stale += [os.path.join(pre, f) for f in sorted(set(pfiles) | set(have)) if pfiles.get(f) != have.get(f)]
+                xbit = lambda q: bool(os.stat(q).st_mode & 0o100)       # the executable bit, as git records it
+                stale += [os.path.join(pre, f) + " (mode)" for f in pfiles if f in have and os.path.exists(os.path.join(real, f))
+                          and xbit(os.path.join(real, f)) != xbit(os.path.join(prac, f))]
+            sys.exit(f"stale, rerun with --in-place: {', '.join(stale)}" if stale else 0)
         for f, t in files.items():
-            os.makedirs(os.path.dirname(os.path.join(a.task, f)), exist_ok=True)
-            open(os.path.join(a.task, f), "w").write(t)
-        return print(f"wrote {', '.join(files)} in {a.task}")
+            os.makedirs(os.path.dirname(os.path.join(real, f)), exist_ok=True)
+            open(os.path.join(real, f), "w").write(t)
+        if os.path.exists(old):
+            os.remove(old)
+        if prac:
+            for f in set(tree_files(prac) if os.path.isdir(prac) else {}) - set(pfiles):
+                os.remove(os.path.join(prac, f))
+            for f, b in pfiles.items():
+                os.makedirs(os.path.dirname(os.path.join(prac, f)), exist_ok=True)
+                open(os.path.join(prac, f), "wb").write(b)
+                if os.path.exists(os.path.join(real, f)):
+                    shutil.copymode(os.path.join(real, f), os.path.join(prac, f))
+            for d, dirs, fs in sorted(os.walk(prac, topdown=False)):
+                if not dirs and not fs and d != prac:
+                    os.rmdir(d)
+        return print(f"wrote {', '.join(files)} in {real}" + (f"; and {prac}" if prac else ""))
     # a deployment: the task folder for one robot, ready for `harbor run -p`
     if os.path.exists(a.out):
         sys.exit(f"{a.out} exists: choose a new --out, or remove it")
-    top = os.path.abspath(a.task)                # the task's own README.md stays out; files/README.md (sources, licences) goes in
-    shutil.copytree(a.task, a.out, ignore=lambda d, names: [n for n in names if n in ("template", "sites", "site_schema.json", "judges",
-                    "__pycache__", WITH_SIM) or (n == "README.md" and os.path.abspath(d) == top)])
-    if a.practice_url:                           # with simulator access: the with-sim prompt is the instruction
-        files["instruction.md"] = files[WITH_SIM]
+    task = prac if is_prac else real
+    top = os.path.abspath(task)                  # the task's own README.md stays out; files/README.md (sources, licences) goes in
+    ignore = lambda d, names: [n for n in names if n in ("template", "sites", "site_schema.json", "judges", "__pycache__")
+                               or (n == "README.md" and os.path.abspath(d) == top)]
+    shutil.copytree(task, a.out, ignore=ignore)
+    if is_prac:                                  # the -real-practice task: its prompt, and the -real task's files/
+        shutil.copytree(os.path.join(real, "files"), os.path.join(a.out, "files"), ignore=ignore)
+        files = {f: pfiles[f].decode() for f in ("instruction.md", MCP_MANIFEST)}
+        tw = versions(read_toml(real).get("metadata"))["realtime_practice"]   # the SOP's links: files/ is copied in
+        files["SOP.md"] = sop(real, site, a.site, f"tasks/{os.path.basename(os.path.dirname(real))}/{tw}")
         comp = os.path.join(a.out, "environment", "docker-compose.yaml"); y = open(comp).read()
         line = next(ln for ln in y.split("\n") if ln.strip().startswith("ROBOT_URL:"))
         open(comp, "w").write(y.replace(line, f"{line}\n{line.split('ROBOT_URL:')[0]}PRACTICE_URL: {json.dumps(a.practice_url)}", 1))
-    files.pop(WITH_SIM, None)
     for f, t in files.items():
         os.makedirs(os.path.dirname(os.path.join(a.out, f)), exist_ok=True)
         open(os.path.join(a.out, f), "w").write(t)
@@ -586,7 +728,8 @@ def main():
         open(os.path.join(sol, "solve.sh"), "w").write("#!/bin/bash\npython3 /solution/test_agent.py\n")
         os.chmod(os.path.join(sol, "solve.sh"), 0o755)
     print(f"{a.out}: site {site['site']['name']}, robot {spec['robot']}"
-          + (f"; with simulator access: {twin} at {a.practice_url}" if a.practice_url else "")
+          + (f"; with simulator practice: {versions(read_toml(real).get('metadata')).get('realtime_practice')} at "
+             f"{a.practice_url}" if a.practice_url else "")
           + ("" if host else "; put the robot PC's address in task.toml [agent] allowed_hosts"))
 
 

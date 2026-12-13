@@ -19,11 +19,17 @@ sim_twin_robot = "i2rt-yam-bimanual"
 service_config = "service.json"   # time limit, steps, resets, cameras: read by the robot service
 initial_conditions = "one start state (SOP section 1)"
 
-[metadata.sim_twins]   # the simulated YAM twin in each mode of Embodied First Exam
+[metadata.sim_twins]   # the simulated YAM twin in each mode of Embodied First Exam, by its name there
 standard = "embodied-first-exam/roboarc-blanket-flatten-01-i01-standard"
 privileged = "embodied-first-exam/roboarc-blanket-flatten-01-i01-privileged"
 realtime = "embodied-first-exam/roboarc-blanket-flatten-01-i01-realtime"
 realtime_sim = "embodied-first-exam/roboarc-blanket-flatten-01-i01-realtime-sim"
+
+[metadata.versions]   # the four versions of this task, folders of tasks/roboarc/ (docs/protocol/tasks.md, "Versions")
+real = "roboarc-blanket-flatten-real"
+real_practice = "roboarc-blanket-flatten-real-practice"
+realtime = "roboarc-blanket-flatten-01-i01-realtime"
+realtime_practice = "roboarc-blanket-flatten-01-i01-realtime-practice"
 
 [verifier]
 timeout_sec = 600.0

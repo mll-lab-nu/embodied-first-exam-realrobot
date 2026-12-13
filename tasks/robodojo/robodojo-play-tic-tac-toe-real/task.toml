@@ -20,11 +20,17 @@ service_config = "service.json"   # time limit, steps, resets, cameras: read by 
 initial_conditions = "files/ic_table.csv"
 opponent = "the operator, by hand, by the rule on the IC card"
 
-[metadata.sim_twins]   # the simulated YAM twin in each mode of Embodied First Exam
+[metadata.sim_twins]   # the simulated YAM twin in each mode of Embodied First Exam, by its name there
 standard = "embodied-first-exam/robodojo-yam-play-tic-tac-toe-i00-standard"
 privileged = "embodied-first-exam/robodojo-yam-play-tic-tac-toe-i00-privileged"
 realtime = "embodied-first-exam/robodojo-yam-play-tic-tac-toe-i00-realtime"
 realtime_sim = "embodied-first-exam/robodojo-yam-play-tic-tac-toe-i00-realtime-sim"
+
+[metadata.versions]   # the four versions of this task, folders of tasks/robodojo/ (docs/protocol/tasks.md, "Versions")
+real = "robodojo-play-tic-tac-toe-real"
+real_practice = "robodojo-play-tic-tac-toe-real-practice"
+realtime = "robodojo-yam-play-tic-tac-toe-i00-realtime"
+realtime_practice = "robodojo-yam-play-tic-tac-toe-i00-realtime-practice"
 
 [verifier]
 timeout_sec = 600.0

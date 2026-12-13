@@ -30,8 +30,11 @@ AI with Harbor; ends the trial if the AI's session ends without `/finish` (reaso
 
 - `oracle` instead of an agent and model: the dry run with the scripted test agent.
 - `RW_BOARD_PORT=8090`: also the live board (below). Other settings: `python3 scripts/run_trial.py --help`.
-- `RW_PRACTICE_URL=http://<host>:<port>`: a trial with simulator access, for a task with a realtime-sim twin: the AI
-  gets `instruction.with_sim.md` and the twin's practice service at that address (the task SOP's section 5).
+- A task's `-real-practice` folder: the version with simulator practice before the live episode. The operator starts
+  the robot service with that folder, and `RW_PRACTICE_URL=http://<host>:<port>` gives the twin's practice service (the
+  folder's SOP, section 5); `run_trial.py` refuses a `-real-practice` task without it and any other task with it, and
+  checks that it answers. `RW_PRACTICE_CLOSE` is the command that closes the practice service; `run_trial.py` runs it
+  at the AI's first request to the robot (the console's `first_request`), or else tells the operator to close it then.
 - Harbor's reward is 0 for every real-robot trial, a placeholder (`pending_judges`): the judges decide.
 - A lab's own implementation of the API has no console: `run_trial.py` cannot wait for "Reset done" or collect the
   trial folder there. Run `make_task.py --spec-url ... --out` and `harbor run` by hand, and agree on the hand-in.
@@ -39,7 +42,8 @@ AI with Harbor; ends the trial if the AI's session ends without `/finish` (reaso
 ## Judging
 
 Give the judges each trial folder, named by trial id only, and run the task's own checks on it if it has any (e.g.
-`python3 <task>/files/tools/arms_back_check.py runs/<trial id>/trial`). What they get and how they score:
+`python3 <task>/files/tools/arms_back_check.py runs/<trial id>/trial`; a `-real-practice` trial uses its `-real`
+sibling's `files/`). What they get and how they score:
 [sop.md §5](protocol/sop.md#5-judging). Their verdicts go in the trial sheet.
 
 ## The live board
@@ -61,13 +65,16 @@ A MuJoCo stand-in for a robot PC, to run the whole pipeline without a robot: [te
 
 ## Tasks and checks
 
-- A task's `SOP.md` and `instruction.md` are generated from its `template/` and `sites/reference.md`. After editing
-  them: `python3 scripts/make_task.py <task> --spec <reference /spec> --in-place`; the reference `/spec` is the task's
-  `sites/reference_spec.json`, else `testbed/spec.json`. The task format and the check of each rule:
-  [protocol/tasks.md](protocol/tasks.md).
+- A task's `SOP.md` and `instruction.md`, and its whole `-real-practice` folder, are generated from its `template/`,
+  `sites/reference.md` and `task.toml`. After editing them: `python3 scripts/make_task.py <task>-real --spec
+  <reference /spec> --in-place`; the reference `/spec` is the task's `sites/reference_spec.json`, else
+  `testbed/spec.json`. The task format and the check of each rule: [protocol/tasks.md](protocol/tasks.md).
+- The simulated twins (`-realtime`, `-realtime-practice`) are copies from Embodied First Exam and change only by a new
+  copy: [twins/README.md](../twins/README.md).
 - Before merging a change to the service, the tools or a task, run `scripts/check_repo.sh`: one protocol id
-  (`eai-standard/3.0`), `/spec.timing.deviations` as robot_api.md section 6 lists them, every task's structure
-  (`scripts/check_tasks.py`), every task's generated files fresh, `service.py --check` passing with the fake robot
+  (`eai-standard/3.0`), `/spec.timing.deviations` as robot_api.md section 6 lists them, every task's structure and its
+  four versions (`scripts/check_tasks.py`), every twin byte-identical to its source (`scripts/check_twins.py`), every
+  relative Markdown link, every task's generated files fresh, `service.py --check` passing with the fake robot
   for every task (it serves the task's cameras), `robot_service/test_end_paths.py`: every end of an episode and
   `/reset` with its 503 window, with the fake robot, and `agent_side/test_mcp.py`: every MCP tool against it. For the
   whole pipeline: `testbed/run_pipeline.sh`.

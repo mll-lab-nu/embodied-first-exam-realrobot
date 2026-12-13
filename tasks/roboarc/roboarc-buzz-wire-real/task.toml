@@ -20,11 +20,17 @@ service_config = "service.json"   # time limit, steps, resets, cameras: read by 
 initial_conditions = "one start state (SOP section 1)"
 judging_tool = "files/tools/touch_log_check.py"
 
-[metadata.sim_twins]   # the simulated YAM twin in each mode of Embodied First Exam
+[metadata.sim_twins]   # the simulated YAM twin in each mode of Embodied First Exam, by its name there
 standard = "embodied-first-exam/roboarc-buzz-wire-3d-01-i01-standard"
 privileged = "embodied-first-exam/roboarc-buzz-wire-3d-01-i01-privileged"
 realtime = "embodied-first-exam/roboarc-buzz-wire-3d-01-i01-realtime"
 realtime_sim = "embodied-first-exam/roboarc-buzz-wire-3d-01-i01-realtime-sim"
+
+[metadata.versions]   # the four versions of this task, folders of tasks/roboarc/ (docs/protocol/tasks.md, "Versions")
+real = "roboarc-buzz-wire-real"
+real_practice = "roboarc-buzz-wire-real-practice"
+realtime = "roboarc-buzz-wire-3d-01-i01-realtime"
+realtime_practice = "roboarc-buzz-wire-3d-01-i01-realtime-practice"
 
 [verifier]
 timeout_sec = 600.0

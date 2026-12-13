@@ -19,11 +19,17 @@ sim_twin_robot = "i2rt-yam"
 service_config = "service.json"   # time limit, steps, resets, cameras: read by the robot service
 target_picture = "environment/target.png"   # copied into the AI container as /app/task/target.png
 
-[metadata.sim_twins]   # the simulated YAM twin in each mode of Embodied First Exam
+[metadata.sim_twins]   # the simulated YAM twin in each mode of Embodied First Exam, by its name there
 standard = "embodied-first-exam/robopaint-xingshu-nian-yam-i01-standard"
 privileged = "embodied-first-exam/robopaint-xingshu-nian-yam-i01-privileged"
 realtime = "embodied-first-exam/robopaint-xingshu-nian-yam-i01-realtime"
 realtime_sim = "embodied-first-exam/robopaint-xingshu-nian-yam-i01-realtime-sim"
+
+[metadata.versions]   # the four versions of this task, folders of tasks/robopaint/ (docs/protocol/tasks.md, "Versions")
+real = "robopaint-xingshu-nian-real"
+real_practice = "robopaint-xingshu-nian-real-practice"
+realtime = "robopaint-xingshu-nian-yam-i01-realtime"
+realtime_practice = "robopaint-xingshu-nian-yam-i01-realtime-practice"
 
 [verifier]
 timeout_sec = 600.0

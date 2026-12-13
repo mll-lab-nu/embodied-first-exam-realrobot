@@ -305,6 +305,16 @@ a pause inside the judged part, or a scene set up wrong voids a trial; it is run
 
 ## Tasks
 
+Each task below has four versions, folders of this one, named in its `task.toml` `[metadata.versions]`: `-real` (the
+task on real hardware, listed here), `-real-practice` (the same with simulator practice), and its simulated twins
+`<name>-i00-realtime` (`<name>`: the task's folder name without `-real`) and the same with `-realtime-practice`, copied
+from Embodied First Exam ([twins/README.md](../../twins/README.md)). real = the hardware task, realtime = its simulated
+twin, and a `-practice` suffix = the version with simulator practice: before the live episode, the agent may practise as
+often as it likes on a perturbed simulated copy of the task. The copy never says whether a try succeeded and is never
+graded. It closes for good when the live episode starts (the agent's first request to the live robot; on a twin, its
+first live `submit`); a live reset does not reopen it. Practice time counts against the same time limit and is recorded
+separately.
+
 | Task | Family | Goal | Arms | Step limit | end_judgement |
 |---|---|---|---|---|---|
 | [`pandadyn-d01-reciprocal-cup-relay-real`](pandadyn-d01-reciprocal-cup-relay-real/README.md) | `d01_reciprocal_cup_relay` | catch a dropped ball in the left cup, throw it to the moving right cup and back from a second point, then drop it into a moving cart | 2 | 15000 | `history` |
