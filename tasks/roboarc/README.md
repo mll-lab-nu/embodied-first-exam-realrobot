@@ -212,6 +212,16 @@ camera or network fault, or a scene set up wrong, voids a trial; it is run again
 
 ## Tasks
 
+Each task below has four versions, folders of this one, named in its `task.toml` `[metadata.versions]`: `-real` (the
+task on real hardware, listed here), `-real-practice` (the same with simulator practice), and its simulated twins
+`roboarc-<family>-01-i01-realtime` (cast keyhole: `roboarc-cast-keyhole-01-yam-i01-realtime`; IKEA 365+:
+`roboarc-ikea-ikea365-i00-realtime`) and the same with `-realtime-practice`, copied from Embodied First Exam
+([twins/README.md](../../twins/README.md)). real = the hardware task, realtime = its simulated twin, and a `-practice`
+suffix = the version with simulator practice: before the live episode, the agent may practise as often as it likes on a
+perturbed simulated copy of the task. The copy never says whether a try succeeded and is never graded. It closes for
+good when the live episode starts (the agent's first request to the live robot; on a twin, its first live `submit`); a
+live reset does not reopen it. Practice time counts against the same time limit and is recorded separately.
+
 | Task | RoboARC family | Goal | Step limit | end_judgement |
 |---|---|---|---|---|
 | [`roboarc-blanket-flatten-real`](roboarc-blanket-flatten-real/README.md) | `blanket_flatten` | unfold a blanket with one corner folded over, leave it flat, unstretched and still, let go | 16200 | `end` |

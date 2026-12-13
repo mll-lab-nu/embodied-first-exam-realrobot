@@ -1,0 +1,10 @@
+# Where this folder comes from (twins/README.md). Every file in it but this one is byte-identical to the
+# folder `path` of Embodied First Exam at `commit`; `tree` is that folder's git tree id
+# (scripts/check_twins.py). Paths named in its files (docs/, scripts/, images/, embodied_first_exam/,
+# tasks/<suite>/README.md) are paths of that repository.
+repo = "https://github.com/mll-lab-nu/embodied-first-exam"
+commit = "b56a00bc2f1ee2920f771bd729d7999590049119"
+path = "tasks/pandadyn/pandadyn-s02-plate-catch-transport-release-i00-realtime-sim"
+tree = "997af93b11625706256af6eb0ac9d0629c9998cc"
+real_task = "pandadyn-s02-plate-catch-transport-release-real"
+version = "realtime-practice"

@@ -123,18 +123,3 @@ The order of the bowls is not checked, and the stack may stand anywhere on the t
 - a condition above does not hold at the end of the trial.
 
 A bowl that falls onto the table, even upside down or on its side, is not a failure: the AI may pick it up again.
-
-## 5. With simulator access
-
-Only in a trial with simulator access, where the AI first practises on a simulated copy of this task. Everything else is
-as in every trial.
-
-1. Start the practice service of the twin `robodojo-yam-stack-bowls-i00-realtime-sim` (Embodied First Exam), where the
-   AI container can reach it, and give its address to the trial: `RW_PRACTICE_URL` for `scripts/run_trial.py`.
-2. The AI gets `instruction.with_sim.md` as its prompt instead of `instruction.md` (`run_trial.py` does this when
-   `RW_PRACTICE_URL` is set). It may practise on the twin for as long as it likes, within its time limit.
-3. Then the real clock: set the scene and press "Reset done" as in every trial; the live clock starts at the AI's first
-   request to the robot service. Once it has started, stop the practice service.
-4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice
-   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's
-   `agent_time_s`.

@@ -69,15 +69,16 @@ Caps per container.
   run by the judges outside the AI container, once per episode.
 - Lab: a robot PC with Python 3.11+, an AI computer with Docker on the same network, an operator at every trial; the
   riser, writing board, printed main and practice sheets, corner jig, ink dish, inking cup, bottled calligraphy ink and
-  numbered brushes of SOP §3. A trial with simulator access also runs the twin's practice service (SOP §5).
+  numbered brushes of SOP §3. The task's `-real-practice` version also runs the twin's practice service (its SOP,
+  section 5).
 
 ## Others
 The operator's procedure is [SOP.md](SOP.md); the scene's values are in [sites/reference.md](sites/reference.md); the
 reference `/spec` that the repository's `instruction.md` is rendered from is
 [sites/reference_spec.json](sites/reference_spec.json); the files for the operator and the judges, with their sources,
 are listed in [files/README.md](files/README.md). `files/judges/` never goes into the AI container. The AI gets the
-target picture at `/app/task/target.png` (`environment/target.png`). A trial with simulator access gives the AI
-`instruction.with_sim.md` instead of `instruction.md`.
+target picture at `/app/task/target.png` (`environment/target.png`). Its `-real-practice` version, a folder of its own,
+gives the AI the prompt with the practice simulator.
 
 ## License
 The task follows the RoboPaint suite of Embodied First Exam (MIT License): its scene, brush model and picture scorer.

@@ -3,6 +3,7 @@
 
   python3 scripts/run_trial.py TASK ROBOT_PC AGENT [MODEL]
   e.g.    python3 scripts/run_trial.py tasks/robodojo/robodojo-cover-blocks-real 192.168.1.20 codex openai/gpt-6-astra
+  TASK a -real-practice folder: the version with simulator practice before the live episode (needs RW_PRACTICE_URL).
   AGENT oracle: a dry run with the scripted test agent (agent_side/test_agent.py) instead of a model.
 
   1. finds the trial the operator started on the robot PC, and checks that it runs TASK;
@@ -16,8 +17,11 @@ Environment:
   RW_ROBOT_URL      the AI's API, default http://ROBOT_PC:8000;  RW_CONSOLE_URL  the console, default http://ROBOT_PC:8080
   RW_RUNS           default runs;  RW_HARBOR_ARGS  more `harbor run` arguments, e.g. "--ak reasoning_summary=detailed"
   RW_BOARD_PORT     also start the live board (live_board/live_board.py) on this port, e.g. 8090
-  RW_PRACTICE_URL   a trial with simulator access: the twin's practice service (the task SOP's section "With simulator
-                    access"); the AI gets instruction.with_sim.md and this address as PRACTICE_URL
+  RW_PRACTICE_URL   required for a -real-practice task, refused for any other: the twin's practice service (that task's
+                    SOP, section 5); the AI gets it as PRACTICE_URL. Checked before the trial (GET /spec).
+  RW_PRACTICE_CLOSE a -real-practice task: the shell command that closes the practice service for good, run at the AI's
+                    first request to the robot (SOP section 5), e.g. "docker exec rw-practice touch
+                    /data/practice/.live_started"; unset, run_trial.py tells the operator to close it then
 Standard library only.
 """
 import argparse, csv, json, os, secrets, shlex, shutil, subprocess, sys, tarfile, threading, time, urllib.error, urllib.request
@@ -60,6 +64,20 @@ def main():
     robot = os.environ.get("RW_ROBOT_URL") or f"http://{a.robot_pc}:8000"
     con = Console(os.environ.get("RW_CONSOLE_URL") or f"http://{a.robot_pc}:8080", token)
     name = json.load(open(os.path.join(a.task, "service.json")))["name"]
+    practice = os.environ.get("RW_PRACTICE_URL")
+    if name.endswith("-real-practice") and not practice:
+        sys.exit(f"{name} is the version with simulator practice: set RW_PRACTICE_URL to the twin's practice service "
+                 "(the task's SOP, section 5)")
+    if practice and not name.endswith("-real-practice"):
+        sys.exit(f"RW_PRACTICE_URL is set, but {name} has no practice simulator: its version with practice is the "
+                 "folder ending in -real-practice")
+    if practice:
+        try:
+            with urllib.request.urlopen(practice.rstrip("/") + "/spec", timeout=10) as r:
+                json.load(r)
+        except (OSError, ValueError) as e:
+            sys.exit(f"the practice service at {practice} does not answer GET /spec ({e}): start it as the task's SOP, "
+                     "section 5, says (a closed one answers 409: start a new one)")
 
     # 1. the trial the operator started
     try:
@@ -80,7 +98,7 @@ def main():
     # 2. the task, from this robot's /spec
     subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "make_task.py"), a.task, "--spec-url", robot + "/spec",
                     "--out", os.path.join(W, "task")] + (["--test-agent"] if a.agent == "oracle" else [])
-                   + (["--practice-url", os.environ["RW_PRACTICE_URL"]] if os.environ.get("RW_PRACTICE_URL") else []), check=True)
+                   + (["--practice-url", practice] if practice else []), check=True)
 
     board = None
     if os.environ.get("RW_BOARD_PORT"):
@@ -98,6 +116,25 @@ def main():
             time.sleep(2)
         t0 = time.localtime()
         got = threading.Event()
+        if practice:                                  # the practice simulator closes at the AI's first request to the robot
+            def close_practice():
+                while not got.is_set():
+                    try:
+                        if con.json("/api/state").get("first_request"):
+                            break
+                    except (OSError, ValueError):
+                        pass
+                    time.sleep(0.5)
+                else:
+                    return
+                cmd = os.environ.get("RW_PRACTICE_CLOSE")
+                if not cmd:
+                    return print("[trial] the AI's first request to the robot: CLOSE THE PRACTICE SERVICE NOW "
+                                 "(SOP section 5)", flush=True)
+                r = subprocess.run(cmd, shell=True)
+                print(f"[trial] the AI's first request to the robot: practice service closed ({cmd})" if r.returncode == 0
+                      else f"[trial] RW_PRACTICE_CLOSE failed (exit {r.returncode}): CLOSE THE PRACTICE SERVICE NOW", flush=True)
+            threading.Thread(target=close_practice, daemon=True).start()
 
         def early():                                  # a first copy as soon as the trial folder is complete
             while not got.is_set():
@@ -139,7 +176,7 @@ def main():
     row = {"trial_id": trial, "task": name, "date": time.strftime("%Y-%m-%d", t0), "start_time": time.strftime("%H:%M", t0),
            "agent": a.agent, "model": a.model or "", "assistance": final.get("assistance", ""), "end_reason": final.get("reason", ""),
            "operator_verdict": final.get("operator_verdict") or "", "operator_note": final.get("operator_note") or "",
-           "notes": "with simulator access" if os.environ.get("RW_PRACTICE_URL") else ""}
+           "notes": ""}
     new = not os.path.exists(sheet)
     with open(sheet, "a", newline="") as f:
         w = csv.DictWriter(f, cols, extrasaction="ignore")
