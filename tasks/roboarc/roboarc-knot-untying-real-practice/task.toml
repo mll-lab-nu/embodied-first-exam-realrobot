@@ -29,8 +29,8 @@ realtime_sim = "embodied-first-exam/roboarc-knot-untying-01-i01-realtime-sim"
 [metadata.versions]   # the four versions of this task, folders of tasks/roboarc/ (docs/protocol/tasks.md, "Versions")
 real = "roboarc-knot-untying-real"
 real_practice = "roboarc-knot-untying-real-practice"
-realtime = "roboarc-knot-untying-01-i01-realtime"
-realtime_practice = "roboarc-knot-untying-01-i01-realtime-practice"
+sim = "roboarc-knot-untying-01-i01-sim"
+sim_practice = "roboarc-knot-untying-01-i01-sim-practice"
 
 [verifier]
 timeout_sec = 600.0

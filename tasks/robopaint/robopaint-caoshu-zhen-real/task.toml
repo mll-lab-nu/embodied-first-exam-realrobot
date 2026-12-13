@@ -28,8 +28,8 @@ realtime_sim = "embodied-first-exam/robopaint-caoshu-zhen-yam-i01-realtime-sim"
 [metadata.versions]   # the four versions of this task, folders of tasks/robopaint/ (docs/protocol/tasks.md, "Versions")
 real = "robopaint-caoshu-zhen-real"
 real_practice = "robopaint-caoshu-zhen-real-practice"
-realtime = "robopaint-caoshu-zhen-yam-i01-realtime"
-realtime_practice = "robopaint-caoshu-zhen-yam-i01-realtime-practice"
+sim = "robopaint-caoshu-zhen-yam-i01-sim"
+sim_practice = "robopaint-caoshu-zhen-yam-i01-sim-practice"
 
 [verifier]
 timeout_sec = 600.0

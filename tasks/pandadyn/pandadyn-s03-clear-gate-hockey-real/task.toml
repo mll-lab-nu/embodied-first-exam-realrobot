@@ -29,8 +29,8 @@ realtime_sim = "embodied-first-exam/pandadyn-s03-clear-gate-hockey-i00-realtime-
 [metadata.versions]   # the four versions of this task, folders of tasks/pandadyn/ (docs/protocol/tasks.md, "Versions")
 real = "pandadyn-s03-clear-gate-hockey-real"
 real_practice = "pandadyn-s03-clear-gate-hockey-real-practice"
-realtime = "pandadyn-s03-clear-gate-hockey-i00-realtime"
-realtime_practice = "pandadyn-s03-clear-gate-hockey-i00-realtime-practice"
+sim = "pandadyn-s03-clear-gate-hockey-i00-sim"
+sim_practice = "pandadyn-s03-clear-gate-hockey-i00-sim-practice"
 
 [verifier]
 timeout_sec = 600.0

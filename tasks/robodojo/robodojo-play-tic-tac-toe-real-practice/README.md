@@ -24,7 +24,7 @@ Repeat until the board is full: your fifth ring goes on the last empty cell.
 
 ## Practice
 Before the live episode, the AI may practise as often as it likes on a perturbed simulated copy of the task, the twin
-[`tasks/robodojo/robodojo-yam-play-tic-tac-toe-i00-realtime-practice`](../robodojo-yam-play-tic-tac-toe-i00-realtime-practice/README.md).
+[`tasks/robodojo/robodojo-yam-play-tic-tac-toe-i00-sim-practice`](../robodojo-yam-play-tic-tac-toe-i00-sim-practice/README.md).
 The copy never says whether a try succeeded and is never graded. It closes for good at the AI's first request to the
 robot; a reset does not reopen it. Practice time counts against the same time limit and is recorded separately.
 

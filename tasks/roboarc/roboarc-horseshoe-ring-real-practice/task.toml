@@ -29,8 +29,8 @@ realtime_sim = "embodied-first-exam/roboarc-horseshoe-ring-01-i01-realtime-sim"
 [metadata.versions]   # the four versions of this task, folders of tasks/roboarc/ (docs/protocol/tasks.md, "Versions")
 real = "roboarc-horseshoe-ring-real"
 real_practice = "roboarc-horseshoe-ring-real-practice"
-realtime = "roboarc-horseshoe-ring-01-i01-realtime"
-realtime_practice = "roboarc-horseshoe-ring-01-i01-realtime-practice"
+sim = "roboarc-horseshoe-ring-01-i01-sim"
+sim_practice = "roboarc-horseshoe-ring-01-i01-sim-practice"
 
 [verifier]
 timeout_sec = 600.0

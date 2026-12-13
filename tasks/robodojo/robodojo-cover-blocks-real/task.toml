@@ -28,8 +28,8 @@ realtime_sim = "embodied-first-exam/robodojo-yam-cover-blocks-i00-realtime-sim"
 [metadata.versions]   # the four versions of this task, folders of tasks/robodojo/ (docs/protocol/tasks.md, "Versions")
 real = "robodojo-cover-blocks-real"
 real_practice = "robodojo-cover-blocks-real-practice"
-realtime = "robodojo-yam-cover-blocks-i00-realtime"
-realtime_practice = "robodojo-yam-cover-blocks-i00-realtime-practice"
+sim = "robodojo-yam-cover-blocks-i00-sim"
+sim_practice = "robodojo-yam-cover-blocks-i00-sim-practice"
 
 [verifier]
 timeout_sec = 600.0

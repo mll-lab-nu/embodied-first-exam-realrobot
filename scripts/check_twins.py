@@ -4,7 +4,7 @@ folder of Embodied First Exam, byte for byte.
 
   python3 scripts/check_twins.py                  every twin: its files (all but SOURCE) hash to the git tree id its
                                                   SOURCE records, compared by content, not by name; its folder name is
-                                                  the source's, or the source's -realtime-sim as -realtime-practice
+                                                  the source's with -realtime as -sim and -realtime-sim as -sim-practice
   python3 scripts/check_twins.py --core CLONE     also: that tree id is the source folder's at the recorded commit, in
                                                   a clone of Embodied First Exam that has the commit
   python3 scripts/check_twins.py --core-fetch     the same, from a blobless fetch of that commit from GitHub (network)
@@ -16,7 +16,7 @@ import argparse, hashlib, os, stat, subprocess, sys, tempfile, tomllib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEYS = ("repo", "commit", "path", "tree", "real_task", "version")
-RENAME = ("-realtime-sim", "-realtime-practice")       # core's mode suffix -> this repository's
+RENAME = (("-realtime-sim", "-sim-practice"), ("-realtime", "-sim"))   # core's mode suffix -> this repository's
 JUNK = ("__pycache__", ".DS_Store")                    # never tracked here (.gitignore), so never part of a twin
 
 
@@ -74,8 +74,10 @@ def main():
         if miss:
             fails.append(f"{W}: SOURCE lacks {miss}"); continue
         src = os.path.basename(s["path"].rstrip("/"))
-        if name not in (src, src[: -len(RENAME[0])] + RENAME[1] if src.endswith(RENAME[0]) else None):
-            fails.append(f"{W}: the folder's name is neither its source's ({src}) nor that with {RENAME[0]} as {RENAME[1]}")
+        want = next((src[: -len(a)] + b for a, b in RENAME if src.endswith(a)), None)
+        if name != want:
+            fails.append(f"{W}: the folder's name is not its source's ({src}) with -realtime as -sim, -realtime-sim as "
+                         f"-sim-practice ({want})")
         if s["path"] != f"tasks/{os.path.basename(os.path.dirname(t))}/{src}":
             fails.append(f"{W}: SOURCE path {s['path']} is not in the same suite folder")
         got = git_tree(t)

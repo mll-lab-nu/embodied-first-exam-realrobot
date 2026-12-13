@@ -69,8 +69,8 @@ A MuJoCo stand-in for a robot PC, to run the whole pipeline without a robot: [te
   `sites/reference.md` and `task.toml`. After editing them: `python3 scripts/make_task.py <task>-real --spec
   <reference /spec> --in-place`; the reference `/spec` is the task's `sites/reference_spec.json`, else
   `testbed/spec.json`. The task format and the check of each rule: [protocol/tasks.md](protocol/tasks.md).
-- The simulated twins (`-realtime`, `-realtime-practice`) are copies from Embodied First Exam and change only by a new
-  copy: [twins/README.md](../twins/README.md).
+- The simulated twins (`-sim`, `-sim-practice`) are copies from Embodied First Exam and change only by a new copy:
+  [twins/README.md](../twins/README.md).
 - Before merging a change to the service, the tools or a task, run `scripts/check_repo.sh`: one protocol id
   (`eai-standard/3.0`), `/spec.timing.deviations` as robot_api.md section 6 lists them, every task's structure and its
   four versions (`scripts/check_tasks.py`), every twin byte-identical to its source (`scripts/check_twins.py`), every

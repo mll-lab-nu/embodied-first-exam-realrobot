@@ -29,8 +29,8 @@ realtime_sim = "embodied-first-exam/pandadyn-d09-lever-launch-catch-reload-i00-r
 [metadata.versions]   # the four versions of this task, folders of tasks/pandadyn/ (docs/protocol/tasks.md, "Versions")
 real = "pandadyn-d09-lever-launch-catch-reload-real"
 real_practice = "pandadyn-d09-lever-launch-catch-reload-real-practice"
-realtime = "pandadyn-d09-lever-launch-catch-reload-i00-realtime"
-realtime_practice = "pandadyn-d09-lever-launch-catch-reload-i00-realtime-practice"
+sim = "pandadyn-d09-lever-launch-catch-reload-i00-sim"
+sim_practice = "pandadyn-d09-lever-launch-catch-reload-i00-sim-practice"
 
 [verifier]
 timeout_sec = 600.0

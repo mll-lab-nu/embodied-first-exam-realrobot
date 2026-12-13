@@ -161,13 +161,13 @@ LIMITS_FINISH = ("if you never send `/finish`, the episode is graded when the st
 
 # Versions (docs/protocol/tasks.md, "Versions"): a real task's four versions are sibling folders of its suite folder,
 # named in its task.toml [metadata.versions]: -real (this folder), -real-practice (the same task with simulator practice
-# before the live episode), and its simulated twins -realtime and -realtime-practice, copied from Embodied First Exam
+# before the live episode), and its simulated twins -sim and -sim-practice (run in real time), copied from core
 # (twins/README.md). The -real-practice folder is generated from its -real sibling, the one source of its templates,
 # values and files/: its prompt is the -real prompt with a ### Practice simulator section, as in the twin's own
-# realtime-practice prompt (Embodied First Exam's scripts/realtime_sim_twin.py, practice_section()).
-VERSIONS = ("real", "real_practice", "realtime", "realtime_practice")     # [metadata.versions] keys, in this order
-VERSION_SUFFIX = {"real": "-real", "real_practice": "-real-practice", "realtime": "-realtime",
-                  "realtime_practice": "-realtime-practice"}             # each version's folder suffix
+# sim-practice prompt (Embodied First Exam's scripts/realtime_sim_twin.py, practice_section()).
+VERSIONS = ("real", "real_practice", "sim", "sim_practice")     # [metadata.versions] keys, in this order
+VERSION_SUFFIX = {"real": "-real", "real_practice": "-real-practice", "sim": "-sim",
+                  "sim_practice": "-sim-practice"}             # each version's folder suffix
 PRACTICE_SUFFIX = VERSION_SUFFIX["real_practice"]
 PRACTICE_HEADING = "### Practice simulator"          # in Robot Interface, just before ### Client
 PRACTICE = ("Before the live episode you may practise on a simulated copy of this task, the twin `{twin}`. It is "
@@ -236,8 +236,8 @@ def with_practice(ins, twin):
 
 def sop_practice(twin_path):
     steps = [f"Start the practice copy of the twin `{twin_path}` where the AI container can reach it: the practice "
-             "service of its `sim` service alone, on port 8001, on a computer with an NVIDIA GPU. For example, in the "
-             "twin's `environment/` folder: `docker compose run -d --rm --name rw-practice -p 8001:8001 sim python "
+             "service of its docker-compose service `sim` alone, on port 8001, on a computer with an NVIDIA GPU. For "
+             "example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice -p 8001:8001 sim python "
              "/srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that closes it: "
              "`RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch "
              "/data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for "
@@ -564,11 +564,11 @@ def practice_files(real, prac, site, site_path, spec):
     """Every file of the -real-practice folder PRAC, generated from its -real sibling REAL: {relative path: bytes}."""
     r, name = os.path.basename(real), os.path.basename(prac)
     v = versions(read_toml(real).get("metadata"))
-    if not v.get("realtime_practice"):
-        sys.exit(f"{real}/task.toml: [metadata.versions] names no realtime_practice twin")
-    twin_path = f"tasks/{os.path.basename(os.path.dirname(real))}/{v['realtime_practice']}"
+    if not v.get("sim_practice"):
+        sys.exit(f"{real}/task.toml: [metadata.versions] names no sim_practice twin")
+    twin_path = f"tasks/{os.path.basename(os.path.dirname(real))}/{v['sim_practice']}"
     ins = instruction(real, site, spec)
-    files = {"instruction.md": with_practice(ins, v["realtime_practice"]),
+    files = {"instruction.md": with_practice(ins, v["sim_practice"]),
              "SOP.md": sop(real, site, site_path, twin_path, at=prac),
              "task.toml": practice_toml(open(os.path.join(real, "task.toml"), encoding="utf-8").read(), r, name),
              "README.md": practice_readme(real, name, twin_path, ins.split("\n", 1)[0])}
@@ -701,7 +701,7 @@ def main():
     if is_prac:                                  # the -real-practice task: its prompt, and the -real task's files/
         shutil.copytree(os.path.join(real, "files"), os.path.join(a.out, "files"), ignore=ignore)
         files = {f: pfiles[f].decode() for f in ("instruction.md", MCP_MANIFEST)}
-        tw = versions(read_toml(real).get("metadata"))["realtime_practice"]   # the SOP's links: files/ is copied in
+        tw = versions(read_toml(real).get("metadata"))["sim_practice"]   # the SOP's links: files/ is copied in
         files["SOP.md"] = sop(real, site, a.site, f"tasks/{os.path.basename(os.path.dirname(real))}/{tw}")
         comp = os.path.join(a.out, "environment", "docker-compose.yaml"); y = open(comp).read()
         line = next(ln for ln in y.split("\n") if ln.strip().startswith("ROBOT_URL:"))
@@ -728,7 +728,7 @@ def main():
         open(os.path.join(sol, "solve.sh"), "w").write("#!/bin/bash\npython3 /solution/test_agent.py\n")
         os.chmod(os.path.join(sol, "solve.sh"), 0o755)
     print(f"{a.out}: site {site['site']['name']}, robot {spec['robot']}"
-          + (f"; with simulator practice: {versions(read_toml(real).get('metadata')).get('realtime_practice')} at "
+          + (f"; with simulator practice: {versions(read_toml(real).get('metadata')).get('sim_practice')} at "
              f"{a.practice_url}" if a.practice_url else "")
           + ("" if host else "; put the robot PC's address in task.toml [agent] allowed_hosts"))
 

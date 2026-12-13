@@ -29,8 +29,8 @@ realtime_sim = "embodied-first-exam/pandadyn-d02-strike-catch-merge-i00-realtime
 [metadata.versions]   # the four versions of this task, folders of tasks/pandadyn/ (docs/protocol/tasks.md, "Versions")
 real = "pandadyn-d02-strike-catch-merge-real"
 real_practice = "pandadyn-d02-strike-catch-merge-real-practice"
-realtime = "pandadyn-d02-strike-catch-merge-i00-realtime"
-realtime_practice = "pandadyn-d02-strike-catch-merge-i00-realtime-practice"
+sim = "pandadyn-d02-strike-catch-merge-i00-sim"
+sim_practice = "pandadyn-d02-strike-catch-merge-i00-sim-practice"
 
 [verifier]
 timeout_sec = 600.0

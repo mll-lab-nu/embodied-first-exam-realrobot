@@ -1,213 +1,213 @@
 suite	real_task	version	dir	core_path
 pandadyn	pandadyn-d01-reciprocal-cup-relay-real	real	pandadyn-d01-reciprocal-cup-relay-real	
 pandadyn	pandadyn-d01-reciprocal-cup-relay-real	real-practice	pandadyn-d01-reciprocal-cup-relay-real-practice	
-pandadyn	pandadyn-d01-reciprocal-cup-relay-real	realtime	pandadyn-d01-reciprocal-cup-relay-i00-realtime	tasks/pandadyn/pandadyn-d01-reciprocal-cup-relay-i00-realtime
-pandadyn	pandadyn-d01-reciprocal-cup-relay-real	realtime-practice	pandadyn-d01-reciprocal-cup-relay-i00-realtime-practice	tasks/pandadyn/pandadyn-d01-reciprocal-cup-relay-i00-realtime-sim
+pandadyn	pandadyn-d01-reciprocal-cup-relay-real	sim	pandadyn-d01-reciprocal-cup-relay-i00-sim	tasks/pandadyn/pandadyn-d01-reciprocal-cup-relay-i00-realtime
+pandadyn	pandadyn-d01-reciprocal-cup-relay-real	sim-practice	pandadyn-d01-reciprocal-cup-relay-i00-sim-practice	tasks/pandadyn/pandadyn-d01-reciprocal-cup-relay-i00-realtime-sim
 pandadyn	pandadyn-d02-strike-catch-merge-real	real	pandadyn-d02-strike-catch-merge-real	
 pandadyn	pandadyn-d02-strike-catch-merge-real	real-practice	pandadyn-d02-strike-catch-merge-real-practice	
-pandadyn	pandadyn-d02-strike-catch-merge-real	realtime	pandadyn-d02-strike-catch-merge-i00-realtime	tasks/pandadyn/pandadyn-d02-strike-catch-merge-i00-realtime
-pandadyn	pandadyn-d02-strike-catch-merge-real	realtime-practice	pandadyn-d02-strike-catch-merge-i00-realtime-practice	tasks/pandadyn/pandadyn-d02-strike-catch-merge-i00-realtime-sim
+pandadyn	pandadyn-d02-strike-catch-merge-real	sim	pandadyn-d02-strike-catch-merge-i00-sim	tasks/pandadyn/pandadyn-d02-strike-catch-merge-i00-realtime
+pandadyn	pandadyn-d02-strike-catch-merge-real	sim-practice	pandadyn-d02-strike-catch-merge-i00-sim-practice	tasks/pandadyn/pandadyn-d02-strike-catch-merge-i00-realtime-sim
 pandadyn	pandadyn-d03-cooperative-puck-course-real	real	pandadyn-d03-cooperative-puck-course-real	
 pandadyn	pandadyn-d03-cooperative-puck-course-real	real-practice	pandadyn-d03-cooperative-puck-course-real-practice	
-pandadyn	pandadyn-d03-cooperative-puck-course-real	realtime	pandadyn-d03-cooperative-puck-course-i00-realtime	tasks/pandadyn/pandadyn-d03-cooperative-puck-course-i00-realtime
-pandadyn	pandadyn-d03-cooperative-puck-course-real	realtime-practice	pandadyn-d03-cooperative-puck-course-i00-realtime-practice	tasks/pandadyn/pandadyn-d03-cooperative-puck-course-i00-realtime-sim
+pandadyn	pandadyn-d03-cooperative-puck-course-real	sim	pandadyn-d03-cooperative-puck-course-i00-sim	tasks/pandadyn/pandadyn-d03-cooperative-puck-course-i00-realtime
+pandadyn	pandadyn-d03-cooperative-puck-course-real	sim-practice	pandadyn-d03-cooperative-puck-course-i00-sim-practice	tasks/pandadyn/pandadyn-d03-cooperative-puck-course-i00-realtime-sim
 pandadyn	pandadyn-d04-shared-tray-transport-discharge-real	real	pandadyn-d04-shared-tray-transport-discharge-real	
 pandadyn	pandadyn-d04-shared-tray-transport-discharge-real	real-practice	pandadyn-d04-shared-tray-transport-discharge-real-practice	
-pandadyn	pandadyn-d04-shared-tray-transport-discharge-real	realtime	pandadyn-d04-shared-tray-transport-discharge-i00-realtime	tasks/pandadyn/pandadyn-d04-shared-tray-transport-discharge-i00-realtime
-pandadyn	pandadyn-d04-shared-tray-transport-discharge-real	realtime-practice	pandadyn-d04-shared-tray-transport-discharge-i00-realtime-practice	tasks/pandadyn/pandadyn-d04-shared-tray-transport-discharge-i00-realtime-sim
+pandadyn	pandadyn-d04-shared-tray-transport-discharge-real	sim	pandadyn-d04-shared-tray-transport-discharge-i00-sim	tasks/pandadyn/pandadyn-d04-shared-tray-transport-discharge-i00-realtime
+pandadyn	pandadyn-d04-shared-tray-transport-discharge-real	sim-practice	pandadyn-d04-shared-tray-transport-discharge-i00-sim-practice	tasks/pandadyn/pandadyn-d04-shared-tray-transport-discharge-i00-realtime-sim
 pandadyn	pandadyn-d05-moving-ramp-relay-real	real	pandadyn-d05-moving-ramp-relay-real	
 pandadyn	pandadyn-d05-moving-ramp-relay-real	real-practice	pandadyn-d05-moving-ramp-relay-real-practice	
-pandadyn	pandadyn-d05-moving-ramp-relay-real	realtime	pandadyn-d05-moving-ramp-relay-i00-realtime	tasks/pandadyn/pandadyn-d05-moving-ramp-relay-i00-realtime
-pandadyn	pandadyn-d05-moving-ramp-relay-real	realtime-practice	pandadyn-d05-moving-ramp-relay-i00-realtime-practice	tasks/pandadyn/pandadyn-d05-moving-ramp-relay-i00-realtime-sim
+pandadyn	pandadyn-d05-moving-ramp-relay-real	sim	pandadyn-d05-moving-ramp-relay-i00-sim	tasks/pandadyn/pandadyn-d05-moving-ramp-relay-i00-realtime
+pandadyn	pandadyn-d05-moving-ramp-relay-real	sim-practice	pandadyn-d05-moving-ramp-relay-i00-sim-practice	tasks/pandadyn/pandadyn-d05-moving-ramp-relay-i00-realtime-sim
 pandadyn	pandadyn-d06-moving-bank-relay-real	real	pandadyn-d06-moving-bank-relay-real	
 pandadyn	pandadyn-d06-moving-bank-relay-real	real-practice	pandadyn-d06-moving-bank-relay-real-practice	
-pandadyn	pandadyn-d06-moving-bank-relay-real	realtime	pandadyn-d06-moving-bank-relay-i00-realtime	tasks/pandadyn/pandadyn-d06-moving-bank-relay-i00-realtime
-pandadyn	pandadyn-d06-moving-bank-relay-real	realtime-practice	pandadyn-d06-moving-bank-relay-i00-realtime-practice	tasks/pandadyn/pandadyn-d06-moving-bank-relay-i00-realtime-sim
+pandadyn	pandadyn-d06-moving-bank-relay-real	sim	pandadyn-d06-moving-bank-relay-i00-sim	tasks/pandadyn/pandadyn-d06-moving-bank-relay-i00-realtime
+pandadyn	pandadyn-d06-moving-bank-relay-real	sim-practice	pandadyn-d06-moving-bank-relay-i00-sim-practice	tasks/pandadyn/pandadyn-d06-moving-bank-relay-i00-realtime-sim
 pandadyn	pandadyn-d07-spring-gate-switchyard-real	real	pandadyn-d07-spring-gate-switchyard-real	
 pandadyn	pandadyn-d07-spring-gate-switchyard-real	real-practice	pandadyn-d07-spring-gate-switchyard-real-practice	
-pandadyn	pandadyn-d07-spring-gate-switchyard-real	realtime	pandadyn-d07-spring-gate-switchyard-i00-realtime	tasks/pandadyn/pandadyn-d07-spring-gate-switchyard-i00-realtime
-pandadyn	pandadyn-d07-spring-gate-switchyard-real	realtime-practice	pandadyn-d07-spring-gate-switchyard-i00-realtime-practice	tasks/pandadyn/pandadyn-d07-spring-gate-switchyard-i00-realtime-sim
+pandadyn	pandadyn-d07-spring-gate-switchyard-real	sim	pandadyn-d07-spring-gate-switchyard-i00-sim	tasks/pandadyn/pandadyn-d07-spring-gate-switchyard-i00-realtime
+pandadyn	pandadyn-d07-spring-gate-switchyard-real	sim-practice	pandadyn-d07-spring-gate-switchyard-i00-sim-practice	tasks/pandadyn/pandadyn-d07-spring-gate-switchyard-i00-realtime-sim
 pandadyn	pandadyn-d08-pendulum-energy-relay-real	real	pandadyn-d08-pendulum-energy-relay-real	
 pandadyn	pandadyn-d08-pendulum-energy-relay-real	real-practice	pandadyn-d08-pendulum-energy-relay-real-practice	
-pandadyn	pandadyn-d08-pendulum-energy-relay-real	realtime	pandadyn-d08-pendulum-energy-relay-i00-realtime	tasks/pandadyn/pandadyn-d08-pendulum-energy-relay-i00-realtime
-pandadyn	pandadyn-d08-pendulum-energy-relay-real	realtime-practice	pandadyn-d08-pendulum-energy-relay-i00-realtime-practice	tasks/pandadyn/pandadyn-d08-pendulum-energy-relay-i00-realtime-sim
+pandadyn	pandadyn-d08-pendulum-energy-relay-real	sim	pandadyn-d08-pendulum-energy-relay-i00-sim	tasks/pandadyn/pandadyn-d08-pendulum-energy-relay-i00-realtime
+pandadyn	pandadyn-d08-pendulum-energy-relay-real	sim-practice	pandadyn-d08-pendulum-energy-relay-i00-sim-practice	tasks/pandadyn/pandadyn-d08-pendulum-energy-relay-i00-realtime-sim
 pandadyn	pandadyn-d09-lever-launch-catch-reload-real	real	pandadyn-d09-lever-launch-catch-reload-real	
 pandadyn	pandadyn-d09-lever-launch-catch-reload-real	real-practice	pandadyn-d09-lever-launch-catch-reload-real-practice	
-pandadyn	pandadyn-d09-lever-launch-catch-reload-real	realtime	pandadyn-d09-lever-launch-catch-reload-i00-realtime	tasks/pandadyn/pandadyn-d09-lever-launch-catch-reload-i00-realtime
-pandadyn	pandadyn-d09-lever-launch-catch-reload-real	realtime-practice	pandadyn-d09-lever-launch-catch-reload-i00-realtime-practice	tasks/pandadyn/pandadyn-d09-lever-launch-catch-reload-i00-realtime-sim
+pandadyn	pandadyn-d09-lever-launch-catch-reload-real	sim	pandadyn-d09-lever-launch-catch-reload-i00-sim	tasks/pandadyn/pandadyn-d09-lever-launch-catch-reload-i00-realtime
+pandadyn	pandadyn-d09-lever-launch-catch-reload-real	sim-practice	pandadyn-d09-lever-launch-catch-reload-i00-sim-practice	tasks/pandadyn/pandadyn-d09-lever-launch-catch-reload-i00-realtime-sim
 pandadyn	pandadyn-d10-moving-grasp-handover-real	real	pandadyn-d10-moving-grasp-handover-real	
 pandadyn	pandadyn-d10-moving-grasp-handover-real	real-practice	pandadyn-d10-moving-grasp-handover-real-practice	
-pandadyn	pandadyn-d10-moving-grasp-handover-real	realtime	pandadyn-d10-moving-grasp-handover-i00-realtime	tasks/pandadyn/pandadyn-d10-moving-grasp-handover-i00-realtime
-pandadyn	pandadyn-d10-moving-grasp-handover-real	realtime-practice	pandadyn-d10-moving-grasp-handover-i00-realtime-practice	tasks/pandadyn/pandadyn-d10-moving-grasp-handover-i00-realtime-sim
+pandadyn	pandadyn-d10-moving-grasp-handover-real	sim	pandadyn-d10-moving-grasp-handover-i00-sim	tasks/pandadyn/pandadyn-d10-moving-grasp-handover-i00-realtime
+pandadyn	pandadyn-d10-moving-grasp-handover-real	sim-practice	pandadyn-d10-moving-grasp-handover-i00-sim-practice	tasks/pandadyn/pandadyn-d10-moving-grasp-handover-i00-realtime-sim
 pandadyn	pandadyn-d11-moving-fixture-unlock-real	real	pandadyn-d11-moving-fixture-unlock-real	
 pandadyn	pandadyn-d11-moving-fixture-unlock-real	real-practice	pandadyn-d11-moving-fixture-unlock-real-practice	
-pandadyn	pandadyn-d11-moving-fixture-unlock-real	realtime	pandadyn-d11-moving-fixture-unlock-i00-realtime	tasks/pandadyn/pandadyn-d11-moving-fixture-unlock-i00-realtime
-pandadyn	pandadyn-d11-moving-fixture-unlock-real	realtime-practice	pandadyn-d11-moving-fixture-unlock-i00-realtime-practice	tasks/pandadyn/pandadyn-d11-moving-fixture-unlock-i00-realtime-sim
+pandadyn	pandadyn-d11-moving-fixture-unlock-real	sim	pandadyn-d11-moving-fixture-unlock-i00-sim	tasks/pandadyn/pandadyn-d11-moving-fixture-unlock-i00-realtime
+pandadyn	pandadyn-d11-moving-fixture-unlock-real	sim-practice	pandadyn-d11-moving-fixture-unlock-i00-sim-practice	tasks/pandadyn/pandadyn-d11-moving-fixture-unlock-i00-realtime-sim
 pandadyn	pandadyn-d12-reciprocal-sliding-transfer-real	real	pandadyn-d12-reciprocal-sliding-transfer-real	
 pandadyn	pandadyn-d12-reciprocal-sliding-transfer-real	real-practice	pandadyn-d12-reciprocal-sliding-transfer-real-practice	
-pandadyn	pandadyn-d12-reciprocal-sliding-transfer-real	realtime	pandadyn-d12-reciprocal-sliding-transfer-i00-realtime	tasks/pandadyn/pandadyn-d12-reciprocal-sliding-transfer-i00-realtime
-pandadyn	pandadyn-d12-reciprocal-sliding-transfer-real	realtime-practice	pandadyn-d12-reciprocal-sliding-transfer-i00-realtime-practice	tasks/pandadyn/pandadyn-d12-reciprocal-sliding-transfer-i00-realtime-sim
+pandadyn	pandadyn-d12-reciprocal-sliding-transfer-real	sim	pandadyn-d12-reciprocal-sliding-transfer-i00-sim	tasks/pandadyn/pandadyn-d12-reciprocal-sliding-transfer-i00-realtime
+pandadyn	pandadyn-d12-reciprocal-sliding-transfer-real	sim-practice	pandadyn-d12-reciprocal-sliding-transfer-i00-sim-practice	tasks/pandadyn/pandadyn-d12-reciprocal-sliding-transfer-i00-realtime-sim
 pandadyn	pandadyn-d13-supported-cube-flip-relay-real	real	pandadyn-d13-supported-cube-flip-relay-real	
 pandadyn	pandadyn-d13-supported-cube-flip-relay-real	real-practice	pandadyn-d13-supported-cube-flip-relay-real-practice	
-pandadyn	pandadyn-d13-supported-cube-flip-relay-real	realtime	pandadyn-d13-supported-cube-flip-relay-i00-realtime	tasks/pandadyn/pandadyn-d13-supported-cube-flip-relay-i00-realtime
-pandadyn	pandadyn-d13-supported-cube-flip-relay-real	realtime-practice	pandadyn-d13-supported-cube-flip-relay-i00-realtime-practice	tasks/pandadyn/pandadyn-d13-supported-cube-flip-relay-i00-realtime-sim
+pandadyn	pandadyn-d13-supported-cube-flip-relay-real	sim	pandadyn-d13-supported-cube-flip-relay-i00-sim	tasks/pandadyn/pandadyn-d13-supported-cube-flip-relay-i00-realtime
+pandadyn	pandadyn-d13-supported-cube-flip-relay-real	sim-practice	pandadyn-d13-supported-cube-flip-relay-i00-sim-practice	tasks/pandadyn/pandadyn-d13-supported-cube-flip-relay-i00-realtime-sim
 pandadyn	pandadyn-s01-cup-route-delivery-real	real	pandadyn-s01-cup-route-delivery-real	
 pandadyn	pandadyn-s01-cup-route-delivery-real	real-practice	pandadyn-s01-cup-route-delivery-real-practice	
-pandadyn	pandadyn-s01-cup-route-delivery-real	realtime	pandadyn-s01-cup-route-delivery-i00-realtime	tasks/pandadyn/pandadyn-s01-cup-route-delivery-i00-realtime
-pandadyn	pandadyn-s01-cup-route-delivery-real	realtime-practice	pandadyn-s01-cup-route-delivery-i00-realtime-practice	tasks/pandadyn/pandadyn-s01-cup-route-delivery-i00-realtime-sim
+pandadyn	pandadyn-s01-cup-route-delivery-real	sim	pandadyn-s01-cup-route-delivery-i00-sim	tasks/pandadyn/pandadyn-s01-cup-route-delivery-i00-realtime
+pandadyn	pandadyn-s01-cup-route-delivery-real	sim-practice	pandadyn-s01-cup-route-delivery-i00-sim-practice	tasks/pandadyn/pandadyn-s01-cup-route-delivery-i00-realtime-sim
 pandadyn	pandadyn-s02-plate-catch-transport-release-real	real	pandadyn-s02-plate-catch-transport-release-real	
 pandadyn	pandadyn-s02-plate-catch-transport-release-real	real-practice	pandadyn-s02-plate-catch-transport-release-real-practice	
-pandadyn	pandadyn-s02-plate-catch-transport-release-real	realtime	pandadyn-s02-plate-catch-transport-release-i00-realtime	tasks/pandadyn/pandadyn-s02-plate-catch-transport-release-i00-realtime
-pandadyn	pandadyn-s02-plate-catch-transport-release-real	realtime-practice	pandadyn-s02-plate-catch-transport-release-i00-realtime-practice	tasks/pandadyn/pandadyn-s02-plate-catch-transport-release-i00-realtime-sim
+pandadyn	pandadyn-s02-plate-catch-transport-release-real	sim	pandadyn-s02-plate-catch-transport-release-i00-sim	tasks/pandadyn/pandadyn-s02-plate-catch-transport-release-i00-realtime
+pandadyn	pandadyn-s02-plate-catch-transport-release-real	sim-practice	pandadyn-s02-plate-catch-transport-release-i00-sim-practice	tasks/pandadyn/pandadyn-s02-plate-catch-transport-release-i00-realtime-sim
 pandadyn	pandadyn-s03-clear-gate-hockey-real	real	pandadyn-s03-clear-gate-hockey-real	
 pandadyn	pandadyn-s03-clear-gate-hockey-real	real-practice	pandadyn-s03-clear-gate-hockey-real-practice	
-pandadyn	pandadyn-s03-clear-gate-hockey-real	realtime	pandadyn-s03-clear-gate-hockey-i00-realtime	tasks/pandadyn/pandadyn-s03-clear-gate-hockey-i00-realtime
-pandadyn	pandadyn-s03-clear-gate-hockey-real	realtime-practice	pandadyn-s03-clear-gate-hockey-i00-realtime-practice	tasks/pandadyn/pandadyn-s03-clear-gate-hockey-i00-realtime-sim
+pandadyn	pandadyn-s03-clear-gate-hockey-real	sim	pandadyn-s03-clear-gate-hockey-i00-sim	tasks/pandadyn/pandadyn-s03-clear-gate-hockey-i00-realtime
+pandadyn	pandadyn-s03-clear-gate-hockey-real	sim-practice	pandadyn-s03-clear-gate-hockey-i00-sim-practice	tasks/pandadyn/pandadyn-s03-clear-gate-hockey-i00-realtime-sim
 pandadyn	pandadyn-s04-impact-release-relay-real	real	pandadyn-s04-impact-release-relay-real	
 pandadyn	pandadyn-s04-impact-release-relay-real	real-practice	pandadyn-s04-impact-release-relay-real-practice	
-pandadyn	pandadyn-s04-impact-release-relay-real	realtime	pandadyn-s04-impact-release-relay-i00-realtime	tasks/pandadyn/pandadyn-s04-impact-release-relay-i00-realtime
-pandadyn	pandadyn-s04-impact-release-relay-real	realtime-practice	pandadyn-s04-impact-release-relay-i00-realtime-practice	tasks/pandadyn/pandadyn-s04-impact-release-relay-i00-realtime-sim
+pandadyn	pandadyn-s04-impact-release-relay-real	sim	pandadyn-s04-impact-release-relay-i00-sim	tasks/pandadyn/pandadyn-s04-impact-release-relay-i00-realtime
+pandadyn	pandadyn-s04-impact-release-relay-real	sim-practice	pandadyn-s04-impact-release-relay-i00-sim-practice	tasks/pandadyn/pandadyn-s04-impact-release-relay-i00-realtime-sim
 pandadyn	pandadyn-s05-sliding-receive-align-deliver-real	real	pandadyn-s05-sliding-receive-align-deliver-real	
 pandadyn	pandadyn-s05-sliding-receive-align-deliver-real	real-practice	pandadyn-s05-sliding-receive-align-deliver-real-practice	
-pandadyn	pandadyn-s05-sliding-receive-align-deliver-real	realtime	pandadyn-s05-sliding-receive-align-deliver-i00-realtime	tasks/pandadyn/pandadyn-s05-sliding-receive-align-deliver-i00-realtime
-pandadyn	pandadyn-s05-sliding-receive-align-deliver-real	realtime-practice	pandadyn-s05-sliding-receive-align-deliver-i00-realtime-practice	tasks/pandadyn/pandadyn-s05-sliding-receive-align-deliver-i00-realtime-sim
+pandadyn	pandadyn-s05-sliding-receive-align-deliver-real	sim	pandadyn-s05-sliding-receive-align-deliver-i00-sim	tasks/pandadyn/pandadyn-s05-sliding-receive-align-deliver-i00-realtime
+pandadyn	pandadyn-s05-sliding-receive-align-deliver-real	sim-practice	pandadyn-s05-sliding-receive-align-deliver-i00-sim-practice	tasks/pandadyn/pandadyn-s05-sliding-receive-align-deliver-i00-realtime-sim
 pandadyn	pandadyn-s06-cube-flip-route-recover-real	real	pandadyn-s06-cube-flip-route-recover-real	
 pandadyn	pandadyn-s06-cube-flip-route-recover-real	real-practice	pandadyn-s06-cube-flip-route-recover-real-practice	
-pandadyn	pandadyn-s06-cube-flip-route-recover-real	realtime	pandadyn-s06-cube-flip-route-recover-i00-realtime	tasks/pandadyn/pandadyn-s06-cube-flip-route-recover-i00-realtime
-pandadyn	pandadyn-s06-cube-flip-route-recover-real	realtime-practice	pandadyn-s06-cube-flip-route-recover-i00-realtime-practice	tasks/pandadyn/pandadyn-s06-cube-flip-route-recover-i00-realtime-sim
+pandadyn	pandadyn-s06-cube-flip-route-recover-real	sim	pandadyn-s06-cube-flip-route-recover-i00-sim	tasks/pandadyn/pandadyn-s06-cube-flip-route-recover-i00-realtime
+pandadyn	pandadyn-s06-cube-flip-route-recover-real	sim-practice	pandadyn-s06-cube-flip-route-recover-i00-sim-practice	tasks/pandadyn/pandadyn-s06-cube-flip-route-recover-i00-realtime-sim
 pandadyn	pandadyn-s07-conveyor-load-brake-unload-real	real	pandadyn-s07-conveyor-load-brake-unload-real	
 pandadyn	pandadyn-s07-conveyor-load-brake-unload-real	real-practice	pandadyn-s07-conveyor-load-brake-unload-real-practice	
-pandadyn	pandadyn-s07-conveyor-load-brake-unload-real	realtime	pandadyn-s07-conveyor-load-brake-unload-i00-realtime	tasks/pandadyn/pandadyn-s07-conveyor-load-brake-unload-i00-realtime
-pandadyn	pandadyn-s07-conveyor-load-brake-unload-real	realtime-practice	pandadyn-s07-conveyor-load-brake-unload-i00-realtime-practice	tasks/pandadyn/pandadyn-s07-conveyor-load-brake-unload-i00-realtime-sim
+pandadyn	pandadyn-s07-conveyor-load-brake-unload-real	sim	pandadyn-s07-conveyor-load-brake-unload-i00-sim	tasks/pandadyn/pandadyn-s07-conveyor-load-brake-unload-i00-realtime
+pandadyn	pandadyn-s07-conveyor-load-brake-unload-real	sim-practice	pandadyn-s07-conveyor-load-brake-unload-i00-sim-practice	tasks/pandadyn/pandadyn-s07-conveyor-load-brake-unload-i00-realtime-sim
 pandadyn	pandadyn-s08-load-switch-recover-real	real	pandadyn-s08-load-switch-recover-real	
 pandadyn	pandadyn-s08-load-switch-recover-real	real-practice	pandadyn-s08-load-switch-recover-real-practice	
-pandadyn	pandadyn-s08-load-switch-recover-real	realtime	pandadyn-s08-load-switch-recover-i00-realtime	tasks/pandadyn/pandadyn-s08-load-switch-recover-i00-realtime
-pandadyn	pandadyn-s08-load-switch-recover-real	realtime-practice	pandadyn-s08-load-switch-recover-i00-realtime-practice	tasks/pandadyn/pandadyn-s08-load-switch-recover-i00-realtime-sim
+pandadyn	pandadyn-s08-load-switch-recover-real	sim	pandadyn-s08-load-switch-recover-i00-sim	tasks/pandadyn/pandadyn-s08-load-switch-recover-i00-realtime
+pandadyn	pandadyn-s08-load-switch-recover-real	sim-practice	pandadyn-s08-load-switch-recover-i00-sim-practice	tasks/pandadyn/pandadyn-s08-load-switch-recover-i00-realtime-sim
 pandadyn	pandadyn-s09-toss-recatch-delivery-real	real	pandadyn-s09-toss-recatch-delivery-real	
 pandadyn	pandadyn-s09-toss-recatch-delivery-real	real-practice	pandadyn-s09-toss-recatch-delivery-real-practice	
-pandadyn	pandadyn-s09-toss-recatch-delivery-real	realtime	pandadyn-s09-toss-recatch-delivery-i00-realtime	tasks/pandadyn/pandadyn-s09-toss-recatch-delivery-i00-realtime
-pandadyn	pandadyn-s09-toss-recatch-delivery-real	realtime-practice	pandadyn-s09-toss-recatch-delivery-i00-realtime-practice	tasks/pandadyn/pandadyn-s09-toss-recatch-delivery-i00-realtime-sim
+pandadyn	pandadyn-s09-toss-recatch-delivery-real	sim	pandadyn-s09-toss-recatch-delivery-i00-sim	tasks/pandadyn/pandadyn-s09-toss-recatch-delivery-i00-realtime
+pandadyn	pandadyn-s09-toss-recatch-delivery-real	sim-practice	pandadyn-s09-toss-recatch-delivery-i00-sim-practice	tasks/pandadyn/pandadyn-s09-toss-recatch-delivery-i00-realtime-sim
 pandadyn	pandadyn-s10-swinging-load-transit-dock-real	real	pandadyn-s10-swinging-load-transit-dock-real	
 pandadyn	pandadyn-s10-swinging-load-transit-dock-real	real-practice	pandadyn-s10-swinging-load-transit-dock-real-practice	
-pandadyn	pandadyn-s10-swinging-load-transit-dock-real	realtime	pandadyn-s10-swinging-load-transit-dock-i00-realtime	tasks/pandadyn/pandadyn-s10-swinging-load-transit-dock-i00-realtime
-pandadyn	pandadyn-s10-swinging-load-transit-dock-real	realtime-practice	pandadyn-s10-swinging-load-transit-dock-i00-realtime-practice	tasks/pandadyn/pandadyn-s10-swinging-load-transit-dock-i00-realtime-sim
+pandadyn	pandadyn-s10-swinging-load-transit-dock-real	sim	pandadyn-s10-swinging-load-transit-dock-i00-sim	tasks/pandadyn/pandadyn-s10-swinging-load-transit-dock-i00-realtime
+pandadyn	pandadyn-s10-swinging-load-transit-dock-real	sim-practice	pandadyn-s10-swinging-load-transit-dock-i00-sim-practice	tasks/pandadyn/pandadyn-s10-swinging-load-transit-dock-i00-realtime-sim
 pandadyn	pandadyn-s11-cylinder-rescue-route-deliver-real	real	pandadyn-s11-cylinder-rescue-route-deliver-real	
 pandadyn	pandadyn-s11-cylinder-rescue-route-deliver-real	real-practice	pandadyn-s11-cylinder-rescue-route-deliver-real-practice	
-pandadyn	pandadyn-s11-cylinder-rescue-route-deliver-real	realtime	pandadyn-s11-cylinder-rescue-route-deliver-i00-realtime	tasks/pandadyn/pandadyn-s11-cylinder-rescue-route-deliver-i00-realtime
-pandadyn	pandadyn-s11-cylinder-rescue-route-deliver-real	realtime-practice	pandadyn-s11-cylinder-rescue-route-deliver-i00-realtime-practice	tasks/pandadyn/pandadyn-s11-cylinder-rescue-route-deliver-i00-realtime-sim
+pandadyn	pandadyn-s11-cylinder-rescue-route-deliver-real	sim	pandadyn-s11-cylinder-rescue-route-deliver-i00-sim	tasks/pandadyn/pandadyn-s11-cylinder-rescue-route-deliver-i00-realtime
+pandadyn	pandadyn-s11-cylinder-rescue-route-deliver-real	sim-practice	pandadyn-s11-cylinder-rescue-route-deliver-i00-sim-practice	tasks/pandadyn/pandadyn-s11-cylinder-rescue-route-deliver-i00-realtime-sim
 pandadyn	pandadyn-s12-moving-bridge-puck-relay-real	real	pandadyn-s12-moving-bridge-puck-relay-real	
 pandadyn	pandadyn-s12-moving-bridge-puck-relay-real	real-practice	pandadyn-s12-moving-bridge-puck-relay-real-practice	
-pandadyn	pandadyn-s12-moving-bridge-puck-relay-real	realtime	pandadyn-s12-moving-bridge-puck-relay-i00-realtime	tasks/pandadyn/pandadyn-s12-moving-bridge-puck-relay-i00-realtime
-pandadyn	pandadyn-s12-moving-bridge-puck-relay-real	realtime-practice	pandadyn-s12-moving-bridge-puck-relay-i00-realtime-practice	tasks/pandadyn/pandadyn-s12-moving-bridge-puck-relay-i00-realtime-sim
+pandadyn	pandadyn-s12-moving-bridge-puck-relay-real	sim	pandadyn-s12-moving-bridge-puck-relay-i00-sim	tasks/pandadyn/pandadyn-s12-moving-bridge-puck-relay-i00-realtime
+pandadyn	pandadyn-s12-moving-bridge-puck-relay-real	sim-practice	pandadyn-s12-moving-bridge-puck-relay-i00-sim-practice	tasks/pandadyn/pandadyn-s12-moving-bridge-puck-relay-i00-realtime-sim
 roboarc	roboarc-blanket-flatten-real	real	roboarc-blanket-flatten-real	
 roboarc	roboarc-blanket-flatten-real	real-practice	roboarc-blanket-flatten-real-practice	
-roboarc	roboarc-blanket-flatten-real	realtime	roboarc-blanket-flatten-01-i01-realtime	tasks/roboarc/roboarc-blanket-flatten-01-i01-realtime
-roboarc	roboarc-blanket-flatten-real	realtime-practice	roboarc-blanket-flatten-01-i01-realtime-practice	tasks/roboarc/roboarc-blanket-flatten-01-i01-realtime-sim
+roboarc	roboarc-blanket-flatten-real	sim	roboarc-blanket-flatten-01-i01-sim	tasks/roboarc/roboarc-blanket-flatten-01-i01-realtime
+roboarc	roboarc-blanket-flatten-real	sim-practice	roboarc-blanket-flatten-01-i01-sim-practice	tasks/roboarc/roboarc-blanket-flatten-01-i01-realtime-sim
 roboarc	roboarc-buzz-wire-real	real	roboarc-buzz-wire-real	
 roboarc	roboarc-buzz-wire-real	real-practice	roboarc-buzz-wire-real-practice	
-roboarc	roboarc-buzz-wire-real	realtime	roboarc-buzz-wire-3d-01-i01-realtime	tasks/roboarc/roboarc-buzz-wire-3d-01-i01-realtime
-roboarc	roboarc-buzz-wire-real	realtime-practice	roboarc-buzz-wire-3d-01-i01-realtime-practice	tasks/roboarc/roboarc-buzz-wire-3d-01-i01-realtime-sim
+roboarc	roboarc-buzz-wire-real	sim	roboarc-buzz-wire-3d-01-i01-sim	tasks/roboarc/roboarc-buzz-wire-3d-01-i01-realtime
+roboarc	roboarc-buzz-wire-real	sim-practice	roboarc-buzz-wire-3d-01-i01-sim-practice	tasks/roboarc/roboarc-buzz-wire-3d-01-i01-realtime-sim
 roboarc	roboarc-cast-coil-real	real	roboarc-cast-coil-real	
 roboarc	roboarc-cast-coil-real	real-practice	roboarc-cast-coil-real-practice	
-roboarc	roboarc-cast-coil-real	realtime	roboarc-cast-coil-01-i01-realtime	tasks/roboarc/roboarc-cast-coil-01-i01-realtime
-roboarc	roboarc-cast-coil-real	realtime-practice	roboarc-cast-coil-01-i01-realtime-practice	tasks/roboarc/roboarc-cast-coil-01-i01-realtime-sim
+roboarc	roboarc-cast-coil-real	sim	roboarc-cast-coil-01-i01-sim	tasks/roboarc/roboarc-cast-coil-01-i01-realtime
+roboarc	roboarc-cast-coil-real	sim-practice	roboarc-cast-coil-01-i01-sim-practice	tasks/roboarc/roboarc-cast-coil-01-i01-realtime-sim
 roboarc	roboarc-cast-keyhole-real	real	roboarc-cast-keyhole-real	
 roboarc	roboarc-cast-keyhole-real	real-practice	roboarc-cast-keyhole-real-practice	
-roboarc	roboarc-cast-keyhole-real	realtime	roboarc-cast-keyhole-01-yam-i01-realtime	tasks/roboarc/roboarc-cast-keyhole-01-yam-i01-realtime
-roboarc	roboarc-cast-keyhole-real	realtime-practice	roboarc-cast-keyhole-01-yam-i01-realtime-practice	tasks/roboarc/roboarc-cast-keyhole-01-yam-i01-realtime-sim
+roboarc	roboarc-cast-keyhole-real	sim	roboarc-cast-keyhole-01-yam-i01-sim	tasks/roboarc/roboarc-cast-keyhole-01-yam-i01-realtime
+roboarc	roboarc-cast-keyhole-real	sim-practice	roboarc-cast-keyhole-01-yam-i01-sim-practice	tasks/roboarc/roboarc-cast-keyhole-01-yam-i01-realtime-sim
 roboarc	roboarc-fiber-bundling-real	real	roboarc-fiber-bundling-real	
 roboarc	roboarc-fiber-bundling-real	real-practice	roboarc-fiber-bundling-real-practice	
-roboarc	roboarc-fiber-bundling-real	realtime	roboarc-fiber-bundling-01-i01-realtime	tasks/roboarc/roboarc-fiber-bundling-01-i01-realtime
-roboarc	roboarc-fiber-bundling-real	realtime-practice	roboarc-fiber-bundling-01-i01-realtime-practice	tasks/roboarc/roboarc-fiber-bundling-01-i01-realtime-sim
+roboarc	roboarc-fiber-bundling-real	sim	roboarc-fiber-bundling-01-i01-sim	tasks/roboarc/roboarc-fiber-bundling-01-i01-realtime
+roboarc	roboarc-fiber-bundling-real	sim-practice	roboarc-fiber-bundling-01-i01-sim-practice	tasks/roboarc/roboarc-fiber-bundling-01-i01-realtime-sim
 roboarc	roboarc-hedgehog-in-cage-real	real	roboarc-hedgehog-in-cage-real	
 roboarc	roboarc-hedgehog-in-cage-real	real-practice	roboarc-hedgehog-in-cage-real-practice	
-roboarc	roboarc-hedgehog-in-cage-real	realtime	roboarc-hedgehog-in-cage-01-i01-realtime	tasks/roboarc/roboarc-hedgehog-in-cage-01-i01-realtime
-roboarc	roboarc-hedgehog-in-cage-real	realtime-practice	roboarc-hedgehog-in-cage-01-i01-realtime-practice	tasks/roboarc/roboarc-hedgehog-in-cage-01-i01-realtime-sim
+roboarc	roboarc-hedgehog-in-cage-real	sim	roboarc-hedgehog-in-cage-01-i01-sim	tasks/roboarc/roboarc-hedgehog-in-cage-01-i01-realtime
+roboarc	roboarc-hedgehog-in-cage-real	sim-practice	roboarc-hedgehog-in-cage-01-i01-sim-practice	tasks/roboarc/roboarc-hedgehog-in-cage-01-i01-realtime-sim
 roboarc	roboarc-horseshoe-ring-real	real	roboarc-horseshoe-ring-real	
 roboarc	roboarc-horseshoe-ring-real	real-practice	roboarc-horseshoe-ring-real-practice	
-roboarc	roboarc-horseshoe-ring-real	realtime	roboarc-horseshoe-ring-01-i01-realtime	tasks/roboarc/roboarc-horseshoe-ring-01-i01-realtime
-roboarc	roboarc-horseshoe-ring-real	realtime-practice	roboarc-horseshoe-ring-01-i01-realtime-practice	tasks/roboarc/roboarc-horseshoe-ring-01-i01-realtime-sim
+roboarc	roboarc-horseshoe-ring-real	sim	roboarc-horseshoe-ring-01-i01-sim	tasks/roboarc/roboarc-horseshoe-ring-01-i01-realtime
+roboarc	roboarc-horseshoe-ring-real	sim-practice	roboarc-horseshoe-ring-01-i01-sim-practice	tasks/roboarc/roboarc-horseshoe-ring-01-i01-realtime-sim
 roboarc	roboarc-ikea365-real	real	roboarc-ikea365-real	
 roboarc	roboarc-ikea365-real	real-practice	roboarc-ikea365-real-practice	
-roboarc	roboarc-ikea365-real	realtime	roboarc-ikea-ikea365-i00-realtime	tasks/roboarc/roboarc-ikea-ikea365-i00-realtime
-roboarc	roboarc-ikea365-real	realtime-practice	roboarc-ikea-ikea365-i00-realtime-practice	tasks/roboarc/roboarc-ikea-ikea365-i00-realtime-sim
+roboarc	roboarc-ikea365-real	sim	roboarc-ikea-ikea365-i00-sim	tasks/roboarc/roboarc-ikea-ikea365-i00-realtime
+roboarc	roboarc-ikea365-real	sim-practice	roboarc-ikea-ikea365-i00-sim-practice	tasks/roboarc/roboarc-ikea-ikea365-i00-realtime-sim
 roboarc	roboarc-interlocked-claws-real	real	roboarc-interlocked-claws-real	
 roboarc	roboarc-interlocked-claws-real	real-practice	roboarc-interlocked-claws-real-practice	
-roboarc	roboarc-interlocked-claws-real	realtime	roboarc-interlocked-claws-01-i01-realtime	tasks/roboarc/roboarc-interlocked-claws-01-i01-realtime
-roboarc	roboarc-interlocked-claws-real	realtime-practice	roboarc-interlocked-claws-01-i01-realtime-practice	tasks/roboarc/roboarc-interlocked-claws-01-i01-realtime-sim
+roboarc	roboarc-interlocked-claws-real	sim	roboarc-interlocked-claws-01-i01-sim	tasks/roboarc/roboarc-interlocked-claws-01-i01-realtime
+roboarc	roboarc-interlocked-claws-real	sim-practice	roboarc-interlocked-claws-01-i01-sim-practice	tasks/roboarc/roboarc-interlocked-claws-01-i01-realtime-sim
 roboarc	roboarc-knot-untying-real	real	roboarc-knot-untying-real	
 roboarc	roboarc-knot-untying-real	real-practice	roboarc-knot-untying-real-practice	
-roboarc	roboarc-knot-untying-real	realtime	roboarc-knot-untying-01-i01-realtime	tasks/roboarc/roboarc-knot-untying-01-i01-realtime
-roboarc	roboarc-knot-untying-real	realtime-practice	roboarc-knot-untying-01-i01-realtime-practice	tasks/roboarc/roboarc-knot-untying-01-i01-realtime-sim
+roboarc	roboarc-knot-untying-real	sim	roboarc-knot-untying-01-i01-sim	tasks/roboarc/roboarc-knot-untying-01-i01-realtime
+roboarc	roboarc-knot-untying-real	sim-practice	roboarc-knot-untying-01-i01-sim-practice	tasks/roboarc/roboarc-knot-untying-01-i01-realtime-sim
 roboarc	roboarc-lock-picking-real	real	roboarc-lock-picking-real	
 roboarc	roboarc-lock-picking-real	real-practice	roboarc-lock-picking-real-practice	
-roboarc	roboarc-lock-picking-real	realtime	roboarc-lock-picking-01-i01-realtime	tasks/roboarc/roboarc-lock-picking-01-i01-realtime
-roboarc	roboarc-lock-picking-real	realtime-practice	roboarc-lock-picking-01-i01-realtime-practice	tasks/roboarc/roboarc-lock-picking-01-i01-realtime-sim
+roboarc	roboarc-lock-picking-real	sim	roboarc-lock-picking-01-i01-sim	tasks/roboarc/roboarc-lock-picking-01-i01-realtime
+roboarc	roboarc-lock-picking-real	sim-practice	roboarc-lock-picking-01-i01-sim-practice	tasks/roboarc/roboarc-lock-picking-01-i01-realtime-sim
 roboarc	roboarc-orbits-real	real	roboarc-orbits-real	
 roboarc	roboarc-orbits-real	real-practice	roboarc-orbits-real-practice	
-roboarc	roboarc-orbits-real	realtime	roboarc-orbits-01-i01-realtime	tasks/roboarc/roboarc-orbits-01-i01-realtime
-roboarc	roboarc-orbits-real	realtime-practice	roboarc-orbits-01-i01-realtime-practice	tasks/roboarc/roboarc-orbits-01-i01-realtime-sim
+roboarc	roboarc-orbits-real	sim	roboarc-orbits-01-i01-sim	tasks/roboarc/roboarc-orbits-01-i01-realtime
+roboarc	roboarc-orbits-real	sim-practice	roboarc-orbits-01-i01-sim-practice	tasks/roboarc/roboarc-orbits-01-i01-realtime-sim
 roboarc	roboarc-slotted-post-ring-real	real	roboarc-slotted-post-ring-real	
 roboarc	roboarc-slotted-post-ring-real	real-practice	roboarc-slotted-post-ring-real-practice	
-roboarc	roboarc-slotted-post-ring-real	realtime	roboarc-slotted-post-ring-01-i01-realtime	tasks/roboarc/roboarc-slotted-post-ring-01-i01-realtime
-roboarc	roboarc-slotted-post-ring-real	realtime-practice	roboarc-slotted-post-ring-01-i01-realtime-practice	tasks/roboarc/roboarc-slotted-post-ring-01-i01-realtime-sim
+roboarc	roboarc-slotted-post-ring-real	sim	roboarc-slotted-post-ring-01-i01-sim	tasks/roboarc/roboarc-slotted-post-ring-01-i01-realtime
+roboarc	roboarc-slotted-post-ring-real	sim-practice	roboarc-slotted-post-ring-01-i01-sim-practice	tasks/roboarc/roboarc-slotted-post-ring-01-i01-realtime-sim
 robodojo	robodojo-arrange-largest-number-real	real	robodojo-arrange-largest-number-real	
 robodojo	robodojo-arrange-largest-number-real	real-practice	robodojo-arrange-largest-number-real-practice	
-robodojo	robodojo-arrange-largest-number-real	realtime	robodojo-yam-arrange-largest-number-i00-realtime	tasks/robodojo/robodojo-yam-arrange-largest-number-i00-realtime
-robodojo	robodojo-arrange-largest-number-real	realtime-practice	robodojo-yam-arrange-largest-number-i00-realtime-practice	tasks/robodojo/robodojo-yam-arrange-largest-number-i00-realtime-sim
+robodojo	robodojo-arrange-largest-number-real	sim	robodojo-yam-arrange-largest-number-i00-sim	tasks/robodojo/robodojo-yam-arrange-largest-number-i00-realtime
+robodojo	robodojo-arrange-largest-number-real	sim-practice	robodojo-yam-arrange-largest-number-i00-sim-practice	tasks/robodojo/robodojo-yam-arrange-largest-number-i00-realtime-sim
 robodojo	robodojo-cover-blocks-real	real	robodojo-cover-blocks-real	
 robodojo	robodojo-cover-blocks-real	real-practice	robodojo-cover-blocks-real-practice	
-robodojo	robodojo-cover-blocks-real	realtime	robodojo-yam-cover-blocks-i00-realtime	tasks/robodojo/robodojo-yam-cover-blocks-i00-realtime
-robodojo	robodojo-cover-blocks-real	realtime-practice	robodojo-yam-cover-blocks-i00-realtime-practice	tasks/robodojo/robodojo-yam-cover-blocks-i00-realtime-sim
+robodojo	robodojo-cover-blocks-real	sim	robodojo-yam-cover-blocks-i00-sim	tasks/robodojo/robodojo-yam-cover-blocks-i00-realtime
+robodojo	robodojo-cover-blocks-real	sim-practice	robodojo-yam-cover-blocks-i00-sim-practice	tasks/robodojo/robodojo-yam-cover-blocks-i00-realtime-sim
 robodojo	robodojo-play-tic-tac-toe-real	real	robodojo-play-tic-tac-toe-real	
 robodojo	robodojo-play-tic-tac-toe-real	real-practice	robodojo-play-tic-tac-toe-real-practice	
-robodojo	robodojo-play-tic-tac-toe-real	realtime	robodojo-yam-play-tic-tac-toe-i00-realtime	tasks/robodojo/robodojo-yam-play-tic-tac-toe-i00-realtime
-robodojo	robodojo-play-tic-tac-toe-real	realtime-practice	robodojo-yam-play-tic-tac-toe-i00-realtime-practice	tasks/robodojo/robodojo-yam-play-tic-tac-toe-i00-realtime-sim
+robodojo	robodojo-play-tic-tac-toe-real	sim	robodojo-yam-play-tic-tac-toe-i00-sim	tasks/robodojo/robodojo-yam-play-tic-tac-toe-i00-realtime
+robodojo	robodojo-play-tic-tac-toe-real	sim-practice	robodojo-yam-play-tic-tac-toe-i00-sim-practice	tasks/robodojo/robodojo-yam-play-tic-tac-toe-i00-realtime-sim
 robodojo	robodojo-push-t-real	real	robodojo-push-t-real	
 robodojo	robodojo-push-t-real	real-practice	robodojo-push-t-real-practice	
-robodojo	robodojo-push-t-real	realtime	robodojo-yam-push-t-i00-realtime	tasks/robodojo/robodojo-yam-push-t-i00-realtime
-robodojo	robodojo-push-t-real	realtime-practice	robodojo-yam-push-t-i00-realtime-practice	tasks/robodojo/robodojo-yam-push-t-i00-realtime-sim
+robodojo	robodojo-push-t-real	sim	robodojo-yam-push-t-i00-sim	tasks/robodojo/robodojo-yam-push-t-i00-realtime
+robodojo	robodojo-push-t-real	sim-practice	robodojo-yam-push-t-i00-sim-practice	tasks/robodojo/robodojo-yam-push-t-i00-realtime-sim
 robodojo	robodojo-stack-blocks-real	real	robodojo-stack-blocks-real	
 robodojo	robodojo-stack-blocks-real	real-practice	robodojo-stack-blocks-real-practice	
-robodojo	robodojo-stack-blocks-real	realtime	robodojo-yam-stack-blocks-i00-realtime	tasks/robodojo/robodojo-yam-stack-blocks-i00-realtime
-robodojo	robodojo-stack-blocks-real	realtime-practice	robodojo-yam-stack-blocks-i00-realtime-practice	tasks/robodojo/robodojo-yam-stack-blocks-i00-realtime-sim
+robodojo	robodojo-stack-blocks-real	sim	robodojo-yam-stack-blocks-i00-sim	tasks/robodojo/robodojo-yam-stack-blocks-i00-realtime
+robodojo	robodojo-stack-blocks-real	sim-practice	robodojo-yam-stack-blocks-i00-sim-practice	tasks/robodojo/robodojo-yam-stack-blocks-i00-realtime-sim
 robodojo	robodojo-stack-bowls-real	real	robodojo-stack-bowls-real	
 robodojo	robodojo-stack-bowls-real	real-practice	robodojo-stack-bowls-real-practice	
-robodojo	robodojo-stack-bowls-real	realtime	robodojo-yam-stack-bowls-i00-realtime	tasks/robodojo/robodojo-yam-stack-bowls-i00-realtime
-robodojo	robodojo-stack-bowls-real	realtime-practice	robodojo-yam-stack-bowls-i00-realtime-practice	tasks/robodojo/robodojo-yam-stack-bowls-i00-realtime-sim
+robodojo	robodojo-stack-bowls-real	sim	robodojo-yam-stack-bowls-i00-sim	tasks/robodojo/robodojo-yam-stack-bowls-i00-realtime
+robodojo	robodojo-stack-bowls-real	sim-practice	robodojo-yam-stack-bowls-i00-sim-practice	tasks/robodojo/robodojo-yam-stack-bowls-i00-realtime-sim
 robodojo	robodojo-swap-blocks-real	real	robodojo-swap-blocks-real	
 robodojo	robodojo-swap-blocks-real	real-practice	robodojo-swap-blocks-real-practice	
-robodojo	robodojo-swap-blocks-real	realtime	robodojo-yam-swap-blocks-i00-realtime	tasks/robodojo/robodojo-yam-swap-blocks-i00-realtime
-robodojo	robodojo-swap-blocks-real	realtime-practice	robodojo-yam-swap-blocks-i00-realtime-practice	tasks/robodojo/robodojo-yam-swap-blocks-i00-realtime-sim
+robodojo	robodojo-swap-blocks-real	sim	robodojo-yam-swap-blocks-i00-sim	tasks/robodojo/robodojo-yam-swap-blocks-i00-realtime
+robodojo	robodojo-swap-blocks-real	sim-practice	robodojo-yam-swap-blocks-i00-sim-practice	tasks/robodojo/robodojo-yam-swap-blocks-i00-realtime-sim
 robopaint	robopaint-caoshu-wen-real	real	robopaint-caoshu-wen-real	
 robopaint	robopaint-caoshu-wen-real	real-practice	robopaint-caoshu-wen-real-practice	
-robopaint	robopaint-caoshu-wen-real	realtime	robopaint-caoshu-wen-yam-i01-realtime	tasks/robopaint/robopaint-caoshu-wen-yam-i01-realtime
-robopaint	robopaint-caoshu-wen-real	realtime-practice	robopaint-caoshu-wen-yam-i01-realtime-practice	tasks/robopaint/robopaint-caoshu-wen-yam-i01-realtime-sim
+robopaint	robopaint-caoshu-wen-real	sim	robopaint-caoshu-wen-yam-i01-sim	tasks/robopaint/robopaint-caoshu-wen-yam-i01-realtime
+robopaint	robopaint-caoshu-wen-real	sim-practice	robopaint-caoshu-wen-yam-i01-sim-practice	tasks/robopaint/robopaint-caoshu-wen-yam-i01-realtime-sim
 robopaint	robopaint-caoshu-zhen-real	real	robopaint-caoshu-zhen-real	
 robopaint	robopaint-caoshu-zhen-real	real-practice	robopaint-caoshu-zhen-real-practice	
-robopaint	robopaint-caoshu-zhen-real	realtime	robopaint-caoshu-zhen-yam-i01-realtime	tasks/robopaint/robopaint-caoshu-zhen-yam-i01-realtime
-robopaint	robopaint-caoshu-zhen-real	realtime-practice	robopaint-caoshu-zhen-yam-i01-realtime-practice	tasks/robopaint/robopaint-caoshu-zhen-yam-i01-realtime-sim
+robopaint	robopaint-caoshu-zhen-real	sim	robopaint-caoshu-zhen-yam-i01-sim	tasks/robopaint/robopaint-caoshu-zhen-yam-i01-realtime
+robopaint	robopaint-caoshu-zhen-real	sim-practice	robopaint-caoshu-zhen-yam-i01-sim-practice	tasks/robopaint/robopaint-caoshu-zhen-yam-i01-realtime-sim
 robopaint	robopaint-enso-taido-real	real	robopaint-enso-taido-real	
 robopaint	robopaint-enso-taido-real	real-practice	robopaint-enso-taido-real-practice	
-robopaint	robopaint-enso-taido-real	realtime	robopaint-enso-taido-yam-i01-realtime	tasks/robopaint/robopaint-enso-taido-yam-i01-realtime
-robopaint	robopaint-enso-taido-real	realtime-practice	robopaint-enso-taido-yam-i01-realtime-practice	tasks/robopaint/robopaint-enso-taido-yam-i01-realtime-sim
+robopaint	robopaint-enso-taido-real	sim	robopaint-enso-taido-yam-i01-sim	tasks/robopaint/robopaint-enso-taido-yam-i01-realtime
+robopaint	robopaint-enso-taido-real	sim-practice	robopaint-enso-taido-yam-i01-sim-practice	tasks/robopaint/robopaint-enso-taido-yam-i01-realtime-sim
 robopaint	robopaint-kaishu-yong-real	real	robopaint-kaishu-yong-real	
 robopaint	robopaint-kaishu-yong-real	real-practice	robopaint-kaishu-yong-real-practice	
-robopaint	robopaint-kaishu-yong-real	realtime	robopaint-kaishu-yong-yam-i01-realtime	tasks/robopaint/robopaint-kaishu-yong-yam-i01-realtime
-robopaint	robopaint-kaishu-yong-real	realtime-practice	robopaint-kaishu-yong-yam-i01-realtime-practice	tasks/robopaint/robopaint-kaishu-yong-yam-i01-realtime-sim
+robopaint	robopaint-kaishu-yong-real	sim	robopaint-kaishu-yong-yam-i01-sim	tasks/robopaint/robopaint-kaishu-yong-yam-i01-realtime
+robopaint	robopaint-kaishu-yong-real	sim-practice	robopaint-kaishu-yong-yam-i01-sim-practice	tasks/robopaint/robopaint-kaishu-yong-yam-i01-realtime-sim
 robopaint	robopaint-xingshu-feng-real	real	robopaint-xingshu-feng-real	
 robopaint	robopaint-xingshu-feng-real	real-practice	robopaint-xingshu-feng-real-practice	
-robopaint	robopaint-xingshu-feng-real	realtime	robopaint-xingshu-feng-yam-i01-realtime	tasks/robopaint/robopaint-xingshu-feng-yam-i01-realtime
-robopaint	robopaint-xingshu-feng-real	realtime-practice	robopaint-xingshu-feng-yam-i01-realtime-practice	tasks/robopaint/robopaint-xingshu-feng-yam-i01-realtime-sim
+robopaint	robopaint-xingshu-feng-real	sim	robopaint-xingshu-feng-yam-i01-sim	tasks/robopaint/robopaint-xingshu-feng-yam-i01-realtime
+robopaint	robopaint-xingshu-feng-real	sim-practice	robopaint-xingshu-feng-yam-i01-sim-practice	tasks/robopaint/robopaint-xingshu-feng-yam-i01-realtime-sim
 robopaint	robopaint-xingshu-he-real	real	robopaint-xingshu-he-real	
 robopaint	robopaint-xingshu-he-real	real-practice	robopaint-xingshu-he-real-practice	
-robopaint	robopaint-xingshu-he-real	realtime	robopaint-xingshu-he-yam-i01-realtime	tasks/robopaint/robopaint-xingshu-he-yam-i01-realtime
-robopaint	robopaint-xingshu-he-real	realtime-practice	robopaint-xingshu-he-yam-i01-realtime-practice	tasks/robopaint/robopaint-xingshu-he-yam-i01-realtime-sim
+robopaint	robopaint-xingshu-he-real	sim	robopaint-xingshu-he-yam-i01-sim	tasks/robopaint/robopaint-xingshu-he-yam-i01-realtime
+robopaint	robopaint-xingshu-he-real	sim-practice	robopaint-xingshu-he-yam-i01-sim-practice	tasks/robopaint/robopaint-xingshu-he-yam-i01-realtime-sim
 robopaint	robopaint-xingshu-nian-real	real	robopaint-xingshu-nian-real	
 robopaint	robopaint-xingshu-nian-real	real-practice	robopaint-xingshu-nian-real-practice	
-robopaint	robopaint-xingshu-nian-real	realtime	robopaint-xingshu-nian-yam-i01-realtime	tasks/robopaint/robopaint-xingshu-nian-yam-i01-realtime
-robopaint	robopaint-xingshu-nian-real	realtime-practice	robopaint-xingshu-nian-yam-i01-realtime-practice	tasks/robopaint/robopaint-xingshu-nian-yam-i01-realtime-sim
+robopaint	robopaint-xingshu-nian-real	sim	robopaint-xingshu-nian-yam-i01-sim	tasks/robopaint/robopaint-xingshu-nian-yam-i01-realtime
+robopaint	robopaint-xingshu-nian-real	sim-practice	robopaint-xingshu-nian-yam-i01-sim-practice	tasks/robopaint/robopaint-xingshu-nian-yam-i01-realtime-sim
 robopaint	robopaint-xingshu-shan-real	real	robopaint-xingshu-shan-real	
 robopaint	robopaint-xingshu-shan-real	real-practice	robopaint-xingshu-shan-real-practice	
-robopaint	robopaint-xingshu-shan-real	realtime	robopaint-xingshu-shan-yam-i01-realtime	tasks/robopaint/robopaint-xingshu-shan-yam-i01-realtime
-robopaint	robopaint-xingshu-shan-real	realtime-practice	robopaint-xingshu-shan-yam-i01-realtime-practice	tasks/robopaint/robopaint-xingshu-shan-yam-i01-realtime-sim
+robopaint	robopaint-xingshu-shan-real	sim	robopaint-xingshu-shan-yam-i01-sim	tasks/robopaint/robopaint-xingshu-shan-yam-i01-realtime
+robopaint	robopaint-xingshu-shan-real	sim-practice	robopaint-xingshu-shan-yam-i01-sim-practice	tasks/robopaint/robopaint-xingshu-shan-yam-i01-realtime-sim
