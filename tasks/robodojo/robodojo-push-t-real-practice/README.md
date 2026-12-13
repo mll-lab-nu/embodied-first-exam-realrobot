@@ -18,9 +18,9 @@ Two real I2RT YAM arms, each with a linear_4310 parallel two-finger gripper, sta
 
 ## Practice
 Before the live episode, the AI may practise as often as it likes on a perturbed simulated copy of the task, the twin
-[`tasks/robodojo/robodojo-yam-push-t-i00-realtime-practice`](../robodojo-yam-push-t-i00-realtime-practice/README.md).
-The copy never says whether a try succeeded and is never graded. It closes for good at the AI's first request to the
-robot; a reset does not reopen it. Practice time counts against the same time limit and is recorded separately.
+[`tasks/robodojo/robodojo-yam-push-t-i00-sim-practice`](../robodojo-yam-push-t-i00-sim-practice/README.md). The copy
+never says whether a try succeeded and is never graded. It closes for good at the AI's first request to the robot; a
+reset does not reopen it. Practice time counts against the same time limit and is recorded separately.
 
 ## Others
 Everything else (the scene, the robot, the objects, the success criteria, the judging, the resources, the files and

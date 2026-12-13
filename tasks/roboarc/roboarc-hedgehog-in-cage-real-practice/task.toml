@@ -29,8 +29,8 @@ realtime_sim = "embodied-first-exam/roboarc-hedgehog-in-cage-01-i01-realtime-sim
 [metadata.versions]   # the four versions of this task, folders of tasks/roboarc/ (docs/protocol/tasks.md, "Versions")
 real = "roboarc-hedgehog-in-cage-real"
 real_practice = "roboarc-hedgehog-in-cage-real-practice"
-realtime = "roboarc-hedgehog-in-cage-01-i01-realtime"
-realtime_practice = "roboarc-hedgehog-in-cage-01-i01-realtime-practice"
+sim = "roboarc-hedgehog-in-cage-01-i01-sim"
+sim_practice = "roboarc-hedgehog-in-cage-01-i01-sim-practice"
 
 [verifier]
 timeout_sec = 600.0

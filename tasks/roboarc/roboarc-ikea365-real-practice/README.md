@@ -22,9 +22,9 @@ and a cross-head screwdriver. Rebuild the stand, in this order:
 
 ## Practice
 Before the live episode, the AI may practise as often as it likes on a perturbed simulated copy of the task, the twin
-[`tasks/roboarc/roboarc-ikea-ikea365-i00-realtime-practice`](../roboarc-ikea-ikea365-i00-realtime-practice/README.md).
-The copy never says whether a try succeeded and is never graded. It closes for good at the AI's first request to the
-robot; a reset does not reopen it. Practice time counts against the same time limit and is recorded separately.
+[`tasks/roboarc/roboarc-ikea-ikea365-i00-sim-practice`](../roboarc-ikea-ikea365-i00-sim-practice/README.md). The copy
+never says whether a try succeeded and is never graded. It closes for good at the AI's first request to the robot; a
+reset does not reopen it. Practice time counts against the same time limit and is recorded separately.
 
 ## Others
 Everything else (the scene, the robot, the objects, the success criteria, the judging, the resources, the files and

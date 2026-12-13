@@ -1,0 +1,10 @@
+# Where this folder comes from (twins/README.md). Every file in it but this one is byte-identical to the
+# folder `path` of Embodied First Exam at `commit`; `tree` is that folder's git tree id
+# (scripts/check_twins.py). Paths named in its files (docs/, scripts/, images/, embodied_first_exam/,
+# tasks/<suite>/README.md) are paths of that repository.
+repo = "https://github.com/mll-lab-nu/embodied-first-exam"
+commit = "b56a00bc2f1ee2920f771bd729d7999590049119"
+path = "tasks/robodojo/robodojo-yam-stack-bowls-i00-realtime"
+tree = "b28bc80bdd625087f64a900c5d001cbd118d62f2"
+real_task = "robodojo-stack-bowls-real"
+version = "sim"

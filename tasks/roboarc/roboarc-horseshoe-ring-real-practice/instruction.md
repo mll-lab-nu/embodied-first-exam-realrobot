@@ -70,12 +70,12 @@ The robot is real hardware, run as a service you reach through its client or its
 
 ### Practice simulator
 Before the live episode you may practise on a simulated copy of this task, the twin
-`roboarc-horseshoe-ring-01-i01-realtime-practice`. It is perturbed and it is a simulation, so it does not match this
-scene exactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and
-`reset` starts a new practice episode as often as you like. It never shows whether you succeeded and is never graded.
-Reach it with the same client at `$PRACTICE_URL`: `Robot(os.environ["PRACTICE_URL"])`; its `/spec` is its own. It closes
-for good when the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it.
-Practising counts against your time limit; your practice time and your live time are recorded apart.
+`roboarc-horseshoe-ring-01-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene
+exactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`
+starts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it
+with the same client at `$PRACTICE_URL`: `Robot(os.environ["PRACTICE_URL"])`; its `/spec` is its own. It closes for good
+when the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts
+against your time limit; your practice time and your live time are recorded apart.
 
 ### Client
 `/opt/tools/rw_client.py` (protocol `eai-standard/3.0`):

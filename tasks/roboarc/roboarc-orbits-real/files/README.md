@@ -21,6 +21,6 @@ drawn and labelled in the same frame.
   under the MIT licence, copyright 2025 i2rt robotics; which version of the model the render used is not recorded.
 - The scene is the RoboARC task placed in front of two YAM arms. Its YAM twins in Embodied First Exam are
   `roboarc-orbits-01-i01` in the modes `-standard`, `-privileged`, `-realtime` and `-realtime-sim` (`../task.toml`,
-  `[metadata.sim_twins]`). The `-realtime` and `-realtime-sim` twins are also in this repository, beside this task, the
-  latter as `-realtime-practice` (`[metadata.versions]`). The differences are listed in the benchmark's
+  `[metadata.sim_twins]`). The `-realtime` and `-realtime-sim` twins are also in this repository, beside this task, as
+  `-sim` and `-sim-practice` (`[metadata.versions]`). The differences are listed in the benchmark's
   [README](../../README.md), "Changes from upstream".

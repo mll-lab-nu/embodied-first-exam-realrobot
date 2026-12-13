@@ -30,8 +30,8 @@ realtime_sim = "embodied-first-exam/pandadyn-s09-toss-recatch-delivery-i00-realt
 [metadata.versions]   # the four versions of this task, folders of tasks/pandadyn/ (docs/protocol/tasks.md, "Versions")
 real = "pandadyn-s09-toss-recatch-delivery-real"
 real_practice = "pandadyn-s09-toss-recatch-delivery-real-practice"
-realtime = "pandadyn-s09-toss-recatch-delivery-i00-realtime"
-realtime_practice = "pandadyn-s09-toss-recatch-delivery-i00-realtime-practice"
+sim = "pandadyn-s09-toss-recatch-delivery-i00-sim"
+sim_practice = "pandadyn-s09-toss-recatch-delivery-i00-sim-practice"
 
 [verifier]
 timeout_sec = 600.0

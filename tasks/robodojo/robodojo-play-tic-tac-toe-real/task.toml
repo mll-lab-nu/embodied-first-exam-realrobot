@@ -29,8 +29,8 @@ realtime_sim = "embodied-first-exam/robodojo-yam-play-tic-tac-toe-i00-realtime-s
 [metadata.versions]   # the four versions of this task, folders of tasks/robodojo/ (docs/protocol/tasks.md, "Versions")
 real = "robodojo-play-tic-tac-toe-real"
 real_practice = "robodojo-play-tic-tac-toe-real-practice"
-realtime = "robodojo-yam-play-tic-tac-toe-i00-realtime"
-realtime_practice = "robodojo-yam-play-tic-tac-toe-i00-realtime-practice"
+sim = "robodojo-yam-play-tic-tac-toe-i00-sim"
+sim_practice = "robodojo-yam-play-tic-tac-toe-i00-sim-practice"
 
 [verifier]
 timeout_sec = 600.0

@@ -30,8 +30,8 @@ realtime_sim = "embodied-first-exam/pandadyn-s05-sliding-receive-align-deliver-i
 [metadata.versions]   # the four versions of this task, folders of tasks/pandadyn/ (docs/protocol/tasks.md, "Versions")
 real = "pandadyn-s05-sliding-receive-align-deliver-real"
 real_practice = "pandadyn-s05-sliding-receive-align-deliver-real-practice"
-realtime = "pandadyn-s05-sliding-receive-align-deliver-i00-realtime"
-realtime_practice = "pandadyn-s05-sliding-receive-align-deliver-i00-realtime-practice"
+sim = "pandadyn-s05-sliding-receive-align-deliver-i00-sim"
+sim_practice = "pandadyn-s05-sliding-receive-align-deliver-i00-sim-practice"
 
 [verifier]
 timeout_sec = 600.0

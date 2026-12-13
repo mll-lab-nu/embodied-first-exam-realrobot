@@ -24,7 +24,7 @@ sheet can be removed. After a reset the main and practice sheets are new and the
 
 ## Practice
 Before the live episode, the AI may practise as often as it likes on a perturbed simulated copy of the task, the twin
-[`tasks/robopaint/robopaint-enso-taido-yam-i01-realtime-practice`](../robopaint-enso-taido-yam-i01-realtime-practice/README.md).
+[`tasks/robopaint/robopaint-enso-taido-yam-i01-sim-practice`](../robopaint-enso-taido-yam-i01-sim-practice/README.md).
 The copy never says whether a try succeeded and is never graded. It closes for good at the AI's first request to the
 robot; a reset does not reopen it. Practice time counts against the same time limit and is recorded separately.
 

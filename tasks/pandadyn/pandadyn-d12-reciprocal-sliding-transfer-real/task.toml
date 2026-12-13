@@ -29,8 +29,8 @@ realtime_sim = "embodied-first-exam/pandadyn-d12-reciprocal-sliding-transfer-i00
 [metadata.versions]   # the four versions of this task, folders of tasks/pandadyn/ (docs/protocol/tasks.md, "Versions")
 real = "pandadyn-d12-reciprocal-sliding-transfer-real"
 real_practice = "pandadyn-d12-reciprocal-sliding-transfer-real-practice"
-realtime = "pandadyn-d12-reciprocal-sliding-transfer-i00-realtime"
-realtime_practice = "pandadyn-d12-reciprocal-sliding-transfer-i00-realtime-practice"
+sim = "pandadyn-d12-reciprocal-sliding-transfer-i00-sim"
+sim_practice = "pandadyn-d12-reciprocal-sliding-transfer-i00-sim-practice"
 
 [verifier]
 timeout_sec = 600.0

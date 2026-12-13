@@ -168,11 +168,11 @@ once by hand (the test press after the end) and stop the logger.
 This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is
 as in every trial of the task.
 
-1. Start the practice copy of the twin `tasks/robodojo/robodojo-yam-swap-blocks-i00-realtime-practice` where the AI
-   container can reach it: the practice service of its `sim` service alone, on port 8001, on a computer with an NVIDIA
-   GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice -p 8001:8001
-   sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that closes it:
-   `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE="docker exec rw-practice touch
+1. Start the practice copy of the twin `tasks/robodojo/robodojo-yam-swap-blocks-i00-sim-practice` where the AI container
+   can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer with an
+   NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice -p
+   8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that
+   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE="docker exec rw-practice touch
    /data/practice/.live_started"` (with `ssh <that computer>` in front when it is not the AI computer), for
    `scripts/run_trial.py`, which checks the address first.
 2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice

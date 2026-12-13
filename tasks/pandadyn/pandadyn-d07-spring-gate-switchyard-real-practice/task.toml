@@ -30,8 +30,8 @@ realtime_sim = "embodied-first-exam/pandadyn-d07-spring-gate-switchyard-i00-real
 [metadata.versions]   # the four versions of this task, folders of tasks/pandadyn/ (docs/protocol/tasks.md, "Versions")
 real = "pandadyn-d07-spring-gate-switchyard-real"
 real_practice = "pandadyn-d07-spring-gate-switchyard-real-practice"
-realtime = "pandadyn-d07-spring-gate-switchyard-i00-realtime"
-realtime_practice = "pandadyn-d07-spring-gate-switchyard-i00-realtime-practice"
+sim = "pandadyn-d07-spring-gate-switchyard-i00-sim"
+sim_practice = "pandadyn-d07-spring-gate-switchyard-i00-sim-practice"
 
 [verifier]
 timeout_sec = 600.0

@@ -21,7 +21,7 @@ must hold at the end:
 
 ## Practice
 Before the live episode, the AI may practise as often as it likes on a perturbed simulated copy of the task, the twin
-[`tasks/roboarc/roboarc-interlocked-claws-01-i01-realtime-practice`](../roboarc-interlocked-claws-01-i01-realtime-practice/README.md).
+[`tasks/roboarc/roboarc-interlocked-claws-01-i01-sim-practice`](../roboarc-interlocked-claws-01-i01-sim-practice/README.md).
 The copy never says whether a try succeeded and is never graded. It closes for good at the AI's first request to the
 robot; a reset does not reopen it. Practice time counts against the same time limit and is recorded separately.
 

@@ -7,14 +7,14 @@ Every real-robot task here has four versions, sibling folders of its suite folde
 |---|---|---|
 | real | `<task>-real` | the task on real hardware |
 | real-practice | `<task>-real-practice` | the same, with simulator practice before the live episode |
-| realtime | `<twin>-realtime` | its simulated twin: the same scene in simulation, live on a clock that does not stop |
-| realtime-practice | `<twin>-realtime-practice` | the twin, with simulator practice before the live episode |
+| sim | `<twin>-sim` | its simulated twin: the same scene in simulation, run in real time (live on a clock that does not stop) |
+| sim-practice | `<twin>-sim-practice` | the twin, with simulator practice before the live episode |
 
-real = the hardware task, realtime = its simulated twin, and a `-practice` suffix = the version with simulator practice.
-Before the live episode, the agent may practise as often as it likes on a perturbed simulated copy of the task. The copy
-never says whether a try succeeded and is never graded. It closes for good when the live episode starts (the agent's
-first request to the live robot; on a twin, its first live `submit`); a live reset does not reopen it. Practice time
-counts against the same time limit and is recorded separately.
+real = the hardware task, sim = its simulated twin (run in real time), a `-practice` suffix = with simulator practice
+before the live episode. Before the live episode, the agent may practise as often as it likes on a perturbed simulated
+copy of the task. The copy never says whether a try succeeded and is never graded. It closes for good when the live
+episode starts (the agent's first request to the live robot; on a twin, its first live `submit`); a live reset does not
+reopen it. Practice time counts against the same time limit and is recorded separately.
 
 The 106 twin folders of the 53 tasks are copies of task folders of
 [Embodied First Exam](https://github.com/mll-lab-nu/embodied-first-exam) (MIT License), from one commit,
@@ -27,15 +27,16 @@ This folder holds their alias table; this page says what was copied and how to u
   same names, contents and executable bits. Its `task.toml` `[task] name`, its `DIGEST` (the digest results are
   attributed by) and its images are therefore those of Embodied First Exam, and a twin's results there are its results
   here.
-- **Names.** A realtime twin keeps its folder name. A twin in Embodied First Exam's `-realtime-sim` mode, the realtime
-  mode with simulator practice, is the folder `-realtime-practice` here; only the folder is renamed. Its files keep the
-  mode's name of Embodied First Exam (`realtime_sim` in `[metadata.sim_twins]`, `-realtime-sim` in its `[task] name`).
-- **`SOURCE`** in each twin folder: the repository, the commit, the source folder's path (`-realtime-sim` for a
-  realtime-practice twin), that folder's git tree id, the real task and the version. Paths named in a twin's files
-  (`docs/`, `scripts/`, `images/`, `embodied_first_exam/`, `tasks/<suite>/README.md`) are paths of Embodied First Exam at
-  that commit.
+- **Names.** Only the folder is renamed: Embodied First Exam's `<twin>-realtime` (its realtime mode) is `<twin>-sim`
+  here, and `<twin>-realtime-sim` (the realtime mode with simulator practice) is `<twin>-sim-practice`. Its files keep
+  the names of Embodied First Exam (`realtime` and `realtime_sim` in `[metadata.sim_twins]`, `-realtime` and
+  `-realtime-sim` in its `[task] name`).
+- **`SOURCE`** in each twin folder: the repository, the commit, the source folder's path (its name in Embodied First
+  Exam: `-realtime` for a sim twin, `-realtime-sim` for a sim-practice twin), that folder's git tree id, the real task
+  and the version. Paths named in a twin's files (`docs/`, `scripts/`, `images/`, `embodied_first_exam/`,
+  `tasks/<suite>/README.md`) are paths of Embodied First Exam at that commit.
 - **[ALIASES.tsv](ALIASES.tsv)**: one row per version of every task (212 rows): `suite`, `real_task`, `version`
-  (`real`, `real-practice`, `realtime`, `realtime-practice`), `dir` (the folder in `tasks/<suite>/`) and `core_path`
+  (`real`, `real-practice`, `sim`, `sim-practice`), `dir` (the folder in `tasks/<suite>/`) and `core_path`
   (for a twin, its source folder in Embodied First Exam: results recorded under that name are this folder's). It is
   derived from the tasks' `[metadata.versions]` and the twins' `SOURCE`; `scripts/check_tasks.py --write-aliases`
   rewrites it.

@@ -30,8 +30,8 @@ realtime_sim = "embodied-first-exam/pandadyn-d03-cooperative-puck-course-i00-rea
 [metadata.versions]   # the four versions of this task, folders of tasks/pandadyn/ (docs/protocol/tasks.md, "Versions")
 real = "pandadyn-d03-cooperative-puck-course-real"
 real_practice = "pandadyn-d03-cooperative-puck-course-real-practice"
-realtime = "pandadyn-d03-cooperative-puck-course-i00-realtime"
-realtime_practice = "pandadyn-d03-cooperative-puck-course-i00-realtime-practice"
+sim = "pandadyn-d03-cooperative-puck-course-i00-sim"
+sim_practice = "pandadyn-d03-cooperative-puck-course-i00-sim-practice"
 
 [verifier]
 timeout_sec = 600.0

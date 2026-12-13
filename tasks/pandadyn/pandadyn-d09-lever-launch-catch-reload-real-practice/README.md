@@ -24,7 +24,7 @@ The mallet must never touch the ball. All six must be done within **30 s of the 
 
 ## Practice
 Before the live episode, the AI may practise as often as it likes on a perturbed simulated copy of the task, the twin
-[`tasks/pandadyn/pandadyn-d09-lever-launch-catch-reload-i00-realtime-practice`](../pandadyn-d09-lever-launch-catch-reload-i00-realtime-practice/README.md).
+[`tasks/pandadyn/pandadyn-d09-lever-launch-catch-reload-i00-sim-practice`](../pandadyn-d09-lever-launch-catch-reload-i00-sim-practice/README.md).
 The copy never says whether a try succeeded and is never graded. It closes for good at the AI's first request to the
 robot; a reset does not reopen it. Practice time counts against the same time limit and is recorded separately.
 

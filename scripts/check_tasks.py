@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The task-structure check of the real-robot tasks (docs/protocol/tasks.md, "Checks"): files, names, task.toml,
 service.json, instruction.md, template/task.md, README.md, SOP.md, the benchmark README, and each task's four versions
-([metadata.versions]: -real, -real-practice and the simulated twins -realtime and -realtime-practice). The twins'
+([metadata.versions]: -real, -real-practice and the simulated twins -sim and -sim-practice). The twins'
 content is scripts/check_twins.py's.
 
   python3 scripts/check_tasks.py [TASK_DIR ...]      default: every tasks/<benchmark>/*-real and *-real-practice
@@ -113,7 +113,8 @@ def check_versions(md, t, kind, fail):
         if not os.path.isdir(os.path.join(top, v[k])):
             fail("versions", f"[metadata.versions] {k}: no folder {v[k]} next to this one")
     tw = md.get("sim_twins") if isinstance(md.get("sim_twins"), dict) else {}
-    core = {"realtime": tw.get("realtime", ""), "realtime_practice": tw.get("realtime_sim", "")}
+    CORE_KEY = {"sim": "realtime", "sim_practice": "realtime_sim"}
+    core = {"sim": tw.get("realtime", ""), "sim_practice": tw.get("realtime_sim", "")}   # their names in core
     for k, want in core.items():
         src = os.path.join(top, v[k], "SOURCE")
         if not os.path.isfile(src):
@@ -124,7 +125,7 @@ def check_versions(md, t, kind, fail):
         except tomllib.TOMLDecodeError as e:
             fail("versions", f"{v[k]}/SOURCE is not TOML: {e}"); continue
         if os.path.basename(str(so.get("path", ""))) != want.split("/")[-1]:
-            fail("versions", f"{v[k]}/SOURCE path is not the [metadata.sim_twins] {'realtime_sim' if k != 'realtime' else k} "
+            fail("versions", f"{v[k]}/SOURCE path is not the [metadata.sim_twins] {CORE_KEY[k]} "
                              f"twin {want}")
         if so.get("real_task") != v["real"] or so.get("version") != k.replace("_", "-"):
             fail("versions", f"{v[k]}/SOURCE: real_task must be {v['real']} and version {k.replace('_', '-')}")
@@ -332,7 +333,7 @@ def check_task(t, out, all_tasks):
 
     # ---- instruction.md; a -real-practice one is the -real one with the practice simulator
     ins = read("instruction.md"); title = None; ins_task = None
-    twin = M.versions(md).get("realtime_practice")
+    twin = M.versions(md).get("sim_practice")
     if ins is not None:
         title, ins_task = check_instruction("instruction.md", ins, md, ag, resets, fail)
         subs = re.findall(r"^### .*$", ins, re.M)
@@ -405,6 +406,8 @@ def check_task(t, out, all_tasks):
         sims = set(EFE_TASK_NAME.findall(rd))
         twins = [md.get("sim_twin")] + list((md.get("sim_twins") if isinstance(md.get("sim_twins"), dict) else {}).values())
         sims |= {t.split("/")[-1] for t in twins if isinstance(t, str) and t.split("/")[-1] in rd}
+        local = [M.versions(md).get(k) for k in ("sim", "sim_practice")]     # the twins' folders here
+        sims |= {t for t in local if isinstance(t, str) and t in rd}
         if sims:
             fail("readme", f"names simulation tasks: {sorted(set(sims))}")
         if re.search(r"eai-standard/|efe-robot/\d", rd):
@@ -488,7 +491,7 @@ def check_layout(base, out):
                 if k in v:
                     owner.setdefault(v[k], []).append(r)
                     src = ""
-                    if k in ("realtime", "realtime_practice") and os.path.isfile(os.path.join(bd, v[k], "SOURCE")):
+                    if k in ("sim", "sim_practice") and os.path.isfile(os.path.join(bd, v[k], "SOURCE")):
                         try:
                             src = str(tomllib.load(open(os.path.join(bd, v[k], "SOURCE"), "rb")).get("path", ""))
                         except tomllib.TOMLDecodeError as e:

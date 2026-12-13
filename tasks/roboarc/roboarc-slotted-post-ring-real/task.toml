@@ -28,8 +28,8 @@ realtime_sim = "embodied-first-exam/roboarc-slotted-post-ring-01-i01-realtime-si
 [metadata.versions]   # the four versions of this task, folders of tasks/roboarc/ (docs/protocol/tasks.md, "Versions")
 real = "roboarc-slotted-post-ring-real"
 real_practice = "roboarc-slotted-post-ring-real-practice"
-realtime = "roboarc-slotted-post-ring-01-i01-realtime"
-realtime_practice = "roboarc-slotted-post-ring-01-i01-realtime-practice"
+sim = "roboarc-slotted-post-ring-01-i01-sim"
+sim_practice = "roboarc-slotted-post-ring-01-i01-sim-practice"
 
 [verifier]
 timeout_sec = 600.0
