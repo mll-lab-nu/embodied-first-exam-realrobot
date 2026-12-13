@@ -210,10 +210,10 @@ The scorer shifts the ink as a whole by at most 5 mm to fit, without rotation. S
 print-and-scans of the reference (600 dpi PNG and 300 dpi JPEG, both rotated): every verdict equalled the
 simulation's, IoU within 0.001, the worst part within 0.003.
 
-**Episodes**: the AI may reset up to 3 times; each reset starts a new episode on a new main sheet. The trial's
-verdict is the last episode's (success within the budget). Write in the trial sheet's `notes`, next to the practice
-times when there are any: `first <success|failure>; resets <n>` (the first episode's verdict and the resets used). A
-first episode the AI ended with `/reset` is scored like any other.
+**Episodes**: the AI may reset up to 3 times; each reset starts a new episode on a new main sheet. The trial's verdict
+is the last episode's (success within the budget). Write in the trial sheet's `notes`:
+`first <success|failure>; resets <n>` (the first episode's verdict and the resets used). A first episode the AI ended
+with `/reset` is scored like any other.
 
 **Failure**
 - more than 6 strokes, or any check above not met;

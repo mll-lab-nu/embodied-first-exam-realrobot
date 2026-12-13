@@ -15,7 +15,7 @@ each of these tasks has a twin on the same YAM, brush and adapter.
 |---|---|
 | upstream | [RoboPaint](https://www.embodied-first-exam.ai/suite/robopaint/) (Wang et al., 2026), in `mll-lab-nu/embodied-first-exam` at `b2280d8` |
 | robot | one 6-joint arm with a parallel gripper that meets each task's SOP §2; reference an I2RT YAM whose linear 4310 gripper clamps a printed brush adapter; 6-value joint action at 20 Hz (the gripper is not part of it) |
-| mode | `real`: live episodes on the robot, up to 3 resets, ended by the AI; the `-real-practice` version adds practice on the simulated twin before the live episode |
+| mode | `real`: live episodes on the robot, up to 3 resets, ended by the AI |
 | instance | one start state per task: the brush inked, fresh sheets, the arm at its start pose (SOP §1) |
 | score | the scan scorer and the stroke and path-rule tool in `files/judges/`, checked by two blind judges, by the task's SOP §4 |
 
@@ -58,10 +58,6 @@ What every task shares:
   at least 255 mm above the board; deeper rows are refused.
 - **Resets.** Up to 3: new main and practice sheets, the brush inked again, the arm back at its start pose. The last
   episode is the verdict (success within the budget); the first episode's verdict and the resets used are recorded too.
-- **Simulator practice.** Each task's `-real-practice` version gives the AI, before the live episode, a perturbed
-  simulated copy of the task to practise on (the twin's practice service), which closes for good at its first request
-  to the robot; practice and the live episode share the time limit and are timed apart. The operator's steps are in
-  that version's SOP, section 5.
 - **Judging.** Every episode's main sheet is dried and scanned at 600 dpi; the scorer rectifies the scan onto the
   target's raster, measures paper and ink on the sheet itself and scores with the simulation's own scorer functions
   (checked on simulated print-and-scan images of every task's reference: every verdict equalled the simulation's).
@@ -149,15 +145,9 @@ or network fault, or a scene set up wrong, voids a trial; it is run again.
 
 ## Tasks
 
-Each task below has four versions, folders of this one, named in its `task.toml` `[metadata.versions]`: `-real` (the
-task on real hardware, listed here), `-real-practice` (the same with simulator practice), and its simulated twins
-`robopaint-<family>-yam-i01-sim` and `robopaint-<family>-yam-i01-sim-practice`, copied from Embodied First Exam
-([twins/README.md](../../twins/README.md)). real = the hardware task, sim = its simulated twin (run in real time), a
-`-practice` suffix = with simulator practice before the live episode. Before the live episode, the agent may practise as
-often as it likes on a perturbed simulated copy of the task. The copy never says whether a try succeeded and is never
-graded. It closes for good when the live episode starts (the agent's first request to the live robot; on a twin, its
-first live `submit`); a live reset does not reopen it. Practice time counts against the same time limit and is recorded
-separately.
+Each task below has two versions, folders of this one, named in its `task.toml` `[metadata.versions]`: `-real` (the task
+on real hardware, listed here) and its simulated twin `robopaint-<family>-yam-i01-sim`, copied from Embodied First Exam
+([twins/README.md](../../twins/README.md)). real = the hardware task, sim = its simulated twin (run in real time).
 
 | Task | Family | Goal | Strokes | Step limit | end_judgement |
 |---|---|---|---|---|---|

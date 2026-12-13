@@ -212,15 +212,10 @@ camera or network fault, or a scene set up wrong, voids a trial; it is run again
 
 ## Tasks
 
-Each task below has four versions, folders of this one, named in its `task.toml` `[metadata.versions]`: `-real` (the
-task on real hardware, listed here), `-real-practice` (the same with simulator practice), and its simulated twins
-`roboarc-<family>-01-i01-sim` and `-sim-practice` (cast keyhole: `roboarc-cast-keyhole-01-yam-i01-sim`; IKEA 365+:
-`roboarc-ikea-ikea365-i00-sim`), copied from Embodied First Exam ([twins/README.md](../../twins/README.md)). real = the
-hardware task, sim = its simulated twin (run in real time), a `-practice` suffix = with simulator practice before the
-live episode. Before the live episode, the agent may practise as often as it likes on a perturbed simulated copy of the
-task. The copy never says whether a try succeeded and is never graded. It closes for good when the live episode starts
-(the agent's first request to the live robot; on a twin, its first live `submit`); a live reset does not reopen it.
-Practice time counts against the same time limit and is recorded separately.
+Each task below has two versions, folders of this one, named in its `task.toml` `[metadata.versions]`: `-real` (the task
+on real hardware, listed here) and its simulated twin `roboarc-<family>-01-i01-sim` (cast keyhole:
+`roboarc-cast-keyhole-01-yam-i01-sim`; IKEA 365+: `roboarc-ikea-ikea365-i00-sim`), copied from Embodied First Exam
+([twins/README.md](../../twins/README.md)). real = the hardware task, sim = its simulated twin (run in real time).
 
 | Task | RoboARC family | Goal | Step limit | end_judgement |
 |---|---|---|---|---|

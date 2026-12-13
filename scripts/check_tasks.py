@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The task-structure check of the real-robot tasks (docs/protocol/tasks.md, "Checks"): files, names, task.toml,
-service.json, instruction.md, template/task.md, README.md, SOP.md, the benchmark README, and each task's four versions
-([metadata.versions]: -real, -real-practice and the simulated twins -sim and -sim-practice). The twins'
+service.json, instruction.md, template/task.md, README.md, SOP.md, the benchmark README, and each task's versions
+([metadata.versions]: -real and its simulated twin -sim; in pandadyn also -real-practice and -sim-practice). The twins'
 content is scripts/check_twins.py's.
 
   python3 scripts/check_tasks.py [TASK_DIR ...]      default: every tasks/<benchmark>/*-real and *-real-practice
@@ -93,21 +93,24 @@ def check_sim_twins(md, fail):
 
 
 def check_versions(md, t, kind, fail):
-    """[metadata.versions] (docs/protocol/tasks.md, "Versions"): the four sibling folders of a task, the twins' among
-    them with their SOURCE (twins/README.md)."""
+    """[metadata.versions] (docs/protocol/tasks.md, "Versions"): the sibling folders of a task, four in a suite of
+    make_task.PRACTICE_SUITES and two in any other, the twins' among them with their SOURCE (twins/README.md)."""
     v = md.get("versions"); name = os.path.basename(t); top = os.path.dirname(t)
     if v is None:
         if kind == "practice" or md.get("sim_twins") is not None:
-            fail("versions", "[metadata.versions] missing (a task with simulated twins names its four versions)")
+            fail("versions", "[metadata.versions] missing (a task with simulated twins names its versions)")
         return
-    if not isinstance(v, dict) or list(v) != list(M.VERSIONS) or not all(isinstance(x, str) for x in v.values()):
-        return fail("versions", f"[metadata.versions] must name exactly {list(M.VERSIONS)}, in that order, as strings")
+    keys = M.suite_versions(os.path.basename(top))
+    if not isinstance(v, dict) or list(v) != list(keys) or not all(isinstance(x, str) for x in v.values()):
+        return fail("versions", f"[metadata.versions] must name exactly {list(keys)}, in that order, as strings "
+                                f"(practice versions only in the suites {list(M.PRACTICE_SUITES)})")
     me = "real_practice" if kind == "practice" else "real"
     if v[me] != name:
         fail("versions", f"[metadata.versions] {me} must be this folder, {name}")
-    if v["real_practice"] != v["real"] + "-practice":
+    if "real_practice" in v and v["real_practice"] != v["real"] + "-practice":
         fail("versions", "[metadata.versions] real_practice must be real + \"-practice\"")
-    for k, suf in M.VERSION_SUFFIX.items():
+    for k in keys:
+        suf = M.VERSION_SUFFIX[k]
         if not v[k].endswith(suf):
             fail("versions", f"[metadata.versions] {k} must end in {suf}")
         if not os.path.isdir(os.path.join(top, v[k])):
@@ -115,7 +118,7 @@ def check_versions(md, t, kind, fail):
     tw = md.get("sim_twins") if isinstance(md.get("sim_twins"), dict) else {}
     CORE_KEY = {"sim": "realtime", "sim_practice": "realtime_sim"}
     core = {"sim": tw.get("realtime", ""), "sim_practice": tw.get("realtime_sim", "")}   # their names in core
-    for k, want in core.items():
+    for k, want in ((k, w) for k, w in core.items() if k in keys):
         src = os.path.join(top, v[k], "SOURCE")
         if not os.path.isfile(src):
             fail("versions", f"{v[k]}: no SOURCE (a twin is a copy from Embodied First Exam, twins/README.md)")
@@ -473,7 +476,7 @@ def check_benchmark(b, out):
 
 
 def check_layout(base, out):
-    """Every folder of tasks/<benchmark>/ is one of the four versions of exactly one -real task, and twins/ALIASES.tsv
+    """Every folder of tasks/<benchmark>/ is one of the versions (make_task.suite_versions) of exactly one -real task, and twins/ALIASES.tsv
     lists them all (docs/protocol/tasks.md, "Versions")."""
     rows = []
     for b in sorted(os.listdir(base)):
@@ -497,8 +500,8 @@ def check_layout(base, out):
                         except tomllib.TOMLDecodeError as e:
                             out.add("FAIL", W, "versions", f"{v[k]}/SOURCE is not TOML: {e}")
                     rows.append([b, r, k.replace("_", "-"), v[k], src])
-            if len(v) != len(M.VERSIONS):
-                out.add("FAIL", W, "versions", f"{r} does not name its four versions")
+            if list(v) != list(M.suite_versions(b)):
+                out.add("FAIL", W, "versions", f"{r} does not name exactly the versions {list(M.suite_versions(b))}")
         for d in dirs:
             if len(owner.get(d, [])) != 1:
                 out.add("FAIL", W, "versions", f"{d} is a version of {len(owner.get(d, []))} -real tasks, not one")

@@ -100,114 +100,58 @@ pandadyn	pandadyn-s12-moving-bridge-puck-relay-real	real-practice	pandadyn-s12-m
 pandadyn	pandadyn-s12-moving-bridge-puck-relay-real	sim	pandadyn-s12-moving-bridge-puck-relay-i00-sim	tasks/pandadyn/pandadyn-s12-moving-bridge-puck-relay-i00-realtime
 pandadyn	pandadyn-s12-moving-bridge-puck-relay-real	sim-practice	pandadyn-s12-moving-bridge-puck-relay-i00-sim-practice	tasks/pandadyn/pandadyn-s12-moving-bridge-puck-relay-i00-realtime-sim
 roboarc	roboarc-blanket-flatten-real	real	roboarc-blanket-flatten-real	
-roboarc	roboarc-blanket-flatten-real	real-practice	roboarc-blanket-flatten-real-practice	
 roboarc	roboarc-blanket-flatten-real	sim	roboarc-blanket-flatten-01-i01-sim	tasks/roboarc/roboarc-blanket-flatten-01-i01-realtime
-roboarc	roboarc-blanket-flatten-real	sim-practice	roboarc-blanket-flatten-01-i01-sim-practice	tasks/roboarc/roboarc-blanket-flatten-01-i01-realtime-sim
 roboarc	roboarc-buzz-wire-real	real	roboarc-buzz-wire-real	
-roboarc	roboarc-buzz-wire-real	real-practice	roboarc-buzz-wire-real-practice	
 roboarc	roboarc-buzz-wire-real	sim	roboarc-buzz-wire-3d-01-i01-sim	tasks/roboarc/roboarc-buzz-wire-3d-01-i01-realtime
-roboarc	roboarc-buzz-wire-real	sim-practice	roboarc-buzz-wire-3d-01-i01-sim-practice	tasks/roboarc/roboarc-buzz-wire-3d-01-i01-realtime-sim
 roboarc	roboarc-cast-coil-real	real	roboarc-cast-coil-real	
-roboarc	roboarc-cast-coil-real	real-practice	roboarc-cast-coil-real-practice	
 roboarc	roboarc-cast-coil-real	sim	roboarc-cast-coil-01-i01-sim	tasks/roboarc/roboarc-cast-coil-01-i01-realtime
-roboarc	roboarc-cast-coil-real	sim-practice	roboarc-cast-coil-01-i01-sim-practice	tasks/roboarc/roboarc-cast-coil-01-i01-realtime-sim
 roboarc	roboarc-cast-keyhole-real	real	roboarc-cast-keyhole-real	
-roboarc	roboarc-cast-keyhole-real	real-practice	roboarc-cast-keyhole-real-practice	
 roboarc	roboarc-cast-keyhole-real	sim	roboarc-cast-keyhole-01-yam-i01-sim	tasks/roboarc/roboarc-cast-keyhole-01-yam-i01-realtime
-roboarc	roboarc-cast-keyhole-real	sim-practice	roboarc-cast-keyhole-01-yam-i01-sim-practice	tasks/roboarc/roboarc-cast-keyhole-01-yam-i01-realtime-sim
 roboarc	roboarc-fiber-bundling-real	real	roboarc-fiber-bundling-real	
-roboarc	roboarc-fiber-bundling-real	real-practice	roboarc-fiber-bundling-real-practice	
 roboarc	roboarc-fiber-bundling-real	sim	roboarc-fiber-bundling-01-i01-sim	tasks/roboarc/roboarc-fiber-bundling-01-i01-realtime
-roboarc	roboarc-fiber-bundling-real	sim-practice	roboarc-fiber-bundling-01-i01-sim-practice	tasks/roboarc/roboarc-fiber-bundling-01-i01-realtime-sim
 roboarc	roboarc-hedgehog-in-cage-real	real	roboarc-hedgehog-in-cage-real	
-roboarc	roboarc-hedgehog-in-cage-real	real-practice	roboarc-hedgehog-in-cage-real-practice	
 roboarc	roboarc-hedgehog-in-cage-real	sim	roboarc-hedgehog-in-cage-01-i01-sim	tasks/roboarc/roboarc-hedgehog-in-cage-01-i01-realtime
-roboarc	roboarc-hedgehog-in-cage-real	sim-practice	roboarc-hedgehog-in-cage-01-i01-sim-practice	tasks/roboarc/roboarc-hedgehog-in-cage-01-i01-realtime-sim
 roboarc	roboarc-horseshoe-ring-real	real	roboarc-horseshoe-ring-real	
-roboarc	roboarc-horseshoe-ring-real	real-practice	roboarc-horseshoe-ring-real-practice	
 roboarc	roboarc-horseshoe-ring-real	sim	roboarc-horseshoe-ring-01-i01-sim	tasks/roboarc/roboarc-horseshoe-ring-01-i01-realtime
-roboarc	roboarc-horseshoe-ring-real	sim-practice	roboarc-horseshoe-ring-01-i01-sim-practice	tasks/roboarc/roboarc-horseshoe-ring-01-i01-realtime-sim
 roboarc	roboarc-ikea365-real	real	roboarc-ikea365-real	
-roboarc	roboarc-ikea365-real	real-practice	roboarc-ikea365-real-practice	
 roboarc	roboarc-ikea365-real	sim	roboarc-ikea-ikea365-i00-sim	tasks/roboarc/roboarc-ikea-ikea365-i00-realtime
-roboarc	roboarc-ikea365-real	sim-practice	roboarc-ikea-ikea365-i00-sim-practice	tasks/roboarc/roboarc-ikea-ikea365-i00-realtime-sim
 roboarc	roboarc-interlocked-claws-real	real	roboarc-interlocked-claws-real	
-roboarc	roboarc-interlocked-claws-real	real-practice	roboarc-interlocked-claws-real-practice	
 roboarc	roboarc-interlocked-claws-real	sim	roboarc-interlocked-claws-01-i01-sim	tasks/roboarc/roboarc-interlocked-claws-01-i01-realtime
-roboarc	roboarc-interlocked-claws-real	sim-practice	roboarc-interlocked-claws-01-i01-sim-practice	tasks/roboarc/roboarc-interlocked-claws-01-i01-realtime-sim
 roboarc	roboarc-knot-untying-real	real	roboarc-knot-untying-real	
-roboarc	roboarc-knot-untying-real	real-practice	roboarc-knot-untying-real-practice	
 roboarc	roboarc-knot-untying-real	sim	roboarc-knot-untying-01-i01-sim	tasks/roboarc/roboarc-knot-untying-01-i01-realtime
-roboarc	roboarc-knot-untying-real	sim-practice	roboarc-knot-untying-01-i01-sim-practice	tasks/roboarc/roboarc-knot-untying-01-i01-realtime-sim
 roboarc	roboarc-lock-picking-real	real	roboarc-lock-picking-real	
-roboarc	roboarc-lock-picking-real	real-practice	roboarc-lock-picking-real-practice	
 roboarc	roboarc-lock-picking-real	sim	roboarc-lock-picking-01-i01-sim	tasks/roboarc/roboarc-lock-picking-01-i01-realtime
-roboarc	roboarc-lock-picking-real	sim-practice	roboarc-lock-picking-01-i01-sim-practice	tasks/roboarc/roboarc-lock-picking-01-i01-realtime-sim
 roboarc	roboarc-orbits-real	real	roboarc-orbits-real	
-roboarc	roboarc-orbits-real	real-practice	roboarc-orbits-real-practice	
 roboarc	roboarc-orbits-real	sim	roboarc-orbits-01-i01-sim	tasks/roboarc/roboarc-orbits-01-i01-realtime
-roboarc	roboarc-orbits-real	sim-practice	roboarc-orbits-01-i01-sim-practice	tasks/roboarc/roboarc-orbits-01-i01-realtime-sim
 roboarc	roboarc-slotted-post-ring-real	real	roboarc-slotted-post-ring-real	
-roboarc	roboarc-slotted-post-ring-real	real-practice	roboarc-slotted-post-ring-real-practice	
 roboarc	roboarc-slotted-post-ring-real	sim	roboarc-slotted-post-ring-01-i01-sim	tasks/roboarc/roboarc-slotted-post-ring-01-i01-realtime
-roboarc	roboarc-slotted-post-ring-real	sim-practice	roboarc-slotted-post-ring-01-i01-sim-practice	tasks/roboarc/roboarc-slotted-post-ring-01-i01-realtime-sim
 robodojo	robodojo-arrange-largest-number-real	real	robodojo-arrange-largest-number-real	
-robodojo	robodojo-arrange-largest-number-real	real-practice	robodojo-arrange-largest-number-real-practice	
 robodojo	robodojo-arrange-largest-number-real	sim	robodojo-yam-arrange-largest-number-i00-sim	tasks/robodojo/robodojo-yam-arrange-largest-number-i00-realtime
-robodojo	robodojo-arrange-largest-number-real	sim-practice	robodojo-yam-arrange-largest-number-i00-sim-practice	tasks/robodojo/robodojo-yam-arrange-largest-number-i00-realtime-sim
 robodojo	robodojo-cover-blocks-real	real	robodojo-cover-blocks-real	
-robodojo	robodojo-cover-blocks-real	real-practice	robodojo-cover-blocks-real-practice	
 robodojo	robodojo-cover-blocks-real	sim	robodojo-yam-cover-blocks-i00-sim	tasks/robodojo/robodojo-yam-cover-blocks-i00-realtime
-robodojo	robodojo-cover-blocks-real	sim-practice	robodojo-yam-cover-blocks-i00-sim-practice	tasks/robodojo/robodojo-yam-cover-blocks-i00-realtime-sim
 robodojo	robodojo-play-tic-tac-toe-real	real	robodojo-play-tic-tac-toe-real	
-robodojo	robodojo-play-tic-tac-toe-real	real-practice	robodojo-play-tic-tac-toe-real-practice	
 robodojo	robodojo-play-tic-tac-toe-real	sim	robodojo-yam-play-tic-tac-toe-i00-sim	tasks/robodojo/robodojo-yam-play-tic-tac-toe-i00-realtime
-robodojo	robodojo-play-tic-tac-toe-real	sim-practice	robodojo-yam-play-tic-tac-toe-i00-sim-practice	tasks/robodojo/robodojo-yam-play-tic-tac-toe-i00-realtime-sim
 robodojo	robodojo-push-t-real	real	robodojo-push-t-real	
-robodojo	robodojo-push-t-real	real-practice	robodojo-push-t-real-practice	
 robodojo	robodojo-push-t-real	sim	robodojo-yam-push-t-i00-sim	tasks/robodojo/robodojo-yam-push-t-i00-realtime
-robodojo	robodojo-push-t-real	sim-practice	robodojo-yam-push-t-i00-sim-practice	tasks/robodojo/robodojo-yam-push-t-i00-realtime-sim
 robodojo	robodojo-stack-blocks-real	real	robodojo-stack-blocks-real	
-robodojo	robodojo-stack-blocks-real	real-practice	robodojo-stack-blocks-real-practice	
 robodojo	robodojo-stack-blocks-real	sim	robodojo-yam-stack-blocks-i00-sim	tasks/robodojo/robodojo-yam-stack-blocks-i00-realtime
-robodojo	robodojo-stack-blocks-real	sim-practice	robodojo-yam-stack-blocks-i00-sim-practice	tasks/robodojo/robodojo-yam-stack-blocks-i00-realtime-sim
 robodojo	robodojo-stack-bowls-real	real	robodojo-stack-bowls-real	
-robodojo	robodojo-stack-bowls-real	real-practice	robodojo-stack-bowls-real-practice	
 robodojo	robodojo-stack-bowls-real	sim	robodojo-yam-stack-bowls-i00-sim	tasks/robodojo/robodojo-yam-stack-bowls-i00-realtime
-robodojo	robodojo-stack-bowls-real	sim-practice	robodojo-yam-stack-bowls-i00-sim-practice	tasks/robodojo/robodojo-yam-stack-bowls-i00-realtime-sim
 robodojo	robodojo-swap-blocks-real	real	robodojo-swap-blocks-real	
-robodojo	robodojo-swap-blocks-real	real-practice	robodojo-swap-blocks-real-practice	
 robodojo	robodojo-swap-blocks-real	sim	robodojo-yam-swap-blocks-i00-sim	tasks/robodojo/robodojo-yam-swap-blocks-i00-realtime
-robodojo	robodojo-swap-blocks-real	sim-practice	robodojo-yam-swap-blocks-i00-sim-practice	tasks/robodojo/robodojo-yam-swap-blocks-i00-realtime-sim
 robopaint	robopaint-caoshu-wen-real	real	robopaint-caoshu-wen-real	
-robopaint	robopaint-caoshu-wen-real	real-practice	robopaint-caoshu-wen-real-practice	
 robopaint	robopaint-caoshu-wen-real	sim	robopaint-caoshu-wen-yam-i01-sim	tasks/robopaint/robopaint-caoshu-wen-yam-i01-realtime
-robopaint	robopaint-caoshu-wen-real	sim-practice	robopaint-caoshu-wen-yam-i01-sim-practice	tasks/robopaint/robopaint-caoshu-wen-yam-i01-realtime-sim
 robopaint	robopaint-caoshu-zhen-real	real	robopaint-caoshu-zhen-real	
-robopaint	robopaint-caoshu-zhen-real	real-practice	robopaint-caoshu-zhen-real-practice	
 robopaint	robopaint-caoshu-zhen-real	sim	robopaint-caoshu-zhen-yam-i01-sim	tasks/robopaint/robopaint-caoshu-zhen-yam-i01-realtime
-robopaint	robopaint-caoshu-zhen-real	sim-practice	robopaint-caoshu-zhen-yam-i01-sim-practice	tasks/robopaint/robopaint-caoshu-zhen-yam-i01-realtime-sim
 robopaint	robopaint-enso-taido-real	real	robopaint-enso-taido-real	
-robopaint	robopaint-enso-taido-real	real-practice	robopaint-enso-taido-real-practice	
 robopaint	robopaint-enso-taido-real	sim	robopaint-enso-taido-yam-i01-sim	tasks/robopaint/robopaint-enso-taido-yam-i01-realtime
-robopaint	robopaint-enso-taido-real	sim-practice	robopaint-enso-taido-yam-i01-sim-practice	tasks/robopaint/robopaint-enso-taido-yam-i01-realtime-sim
 robopaint	robopaint-kaishu-yong-real	real	robopaint-kaishu-yong-real	
-robopaint	robopaint-kaishu-yong-real	real-practice	robopaint-kaishu-yong-real-practice	
 robopaint	robopaint-kaishu-yong-real	sim	robopaint-kaishu-yong-yam-i01-sim	tasks/robopaint/robopaint-kaishu-yong-yam-i01-realtime
-robopaint	robopaint-kaishu-yong-real	sim-practice	robopaint-kaishu-yong-yam-i01-sim-practice	tasks/robopaint/robopaint-kaishu-yong-yam-i01-realtime-sim
 robopaint	robopaint-xingshu-feng-real	real	robopaint-xingshu-feng-real	
-robopaint	robopaint-xingshu-feng-real	real-practice	robopaint-xingshu-feng-real-practice	
 robopaint	robopaint-xingshu-feng-real	sim	robopaint-xingshu-feng-yam-i01-sim	tasks/robopaint/robopaint-xingshu-feng-yam-i01-realtime
-robopaint	robopaint-xingshu-feng-real	sim-practice	robopaint-xingshu-feng-yam-i01-sim-practice	tasks/robopaint/robopaint-xingshu-feng-yam-i01-realtime-sim
 robopaint	robopaint-xingshu-he-real	real	robopaint-xingshu-he-real	
-robopaint	robopaint-xingshu-he-real	real-practice	robopaint-xingshu-he-real-practice	
 robopaint	robopaint-xingshu-he-real	sim	robopaint-xingshu-he-yam-i01-sim	tasks/robopaint/robopaint-xingshu-he-yam-i01-realtime
-robopaint	robopaint-xingshu-he-real	sim-practice	robopaint-xingshu-he-yam-i01-sim-practice	tasks/robopaint/robopaint-xingshu-he-yam-i01-realtime-sim
 robopaint	robopaint-xingshu-nian-real	real	robopaint-xingshu-nian-real	
-robopaint	robopaint-xingshu-nian-real	real-practice	robopaint-xingshu-nian-real-practice	
 robopaint	robopaint-xingshu-nian-real	sim	robopaint-xingshu-nian-yam-i01-sim	tasks/robopaint/robopaint-xingshu-nian-yam-i01-realtime
-robopaint	robopaint-xingshu-nian-real	sim-practice	robopaint-xingshu-nian-yam-i01-sim-practice	tasks/robopaint/robopaint-xingshu-nian-yam-i01-realtime-sim
 robopaint	robopaint-xingshu-shan-real	real	robopaint-xingshu-shan-real	
-robopaint	robopaint-xingshu-shan-real	real-practice	robopaint-xingshu-shan-real-practice	
 robopaint	robopaint-xingshu-shan-real	sim	robopaint-xingshu-shan-yam-i01-sim	tasks/robopaint/robopaint-xingshu-shan-yam-i01-realtime
-robopaint	robopaint-xingshu-shan-real	sim-practice	robopaint-xingshu-shan-yam-i01-sim-practice	tasks/robopaint/robopaint-xingshu-shan-yam-i01-realtime-sim

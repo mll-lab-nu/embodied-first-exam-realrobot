@@ -2,12 +2,13 @@
 # The repository's checks, before merging a change to the service, the tools or a task (docs/maintainers.md;
 # each rule and its check: docs/protocol/tasks.md, "Checks"):
 #   1. one protocol id, eai-standard/3.0, in every tracked file, and /spec.timing.deviations as robot_api.md lists them;
-#   2. every task's structure and its four versions (scripts/check_tasks.py); every simulated twin byte-identical to its
-#      source in Embodied First Exam (scripts/check_twins.py); every relative link of the Markdown files resolves;
-#   3. every task's generated SOP.md and instruction.md, and its generated -real-practice folder, are up to date
-#      (make_task.py --check, with its reference /spec);
+#   2. every task's structure and its versions, four in pandadyn and two elsewhere (scripts/check_tasks.py); every
+#      simulated twin byte-identical to its source in Embodied First Exam (scripts/check_twins.py); every relative link
+#      of the Markdown files resolves;
+#   3. every task's generated SOP.md and instruction.md, and its generated -real-practice folder (pandadyn), are up to
+#      date (make_task.py --check, with its reference /spec);
 #   4. the robot service's self-check and conformance test pass with the fake robot, alone and for every real-robot task,
-#      -real and -real-practice (the fake robot serves the task's cameras);
+#      -real and -real-practice (pandadyn) (the fake robot serves the task's cameras);
 #   5. every end of an episode, and /reset with its 503 window, with the fake robot (robot_service/test_end_paths.py),
 #      also with the service.json of every task that has a reset budget;
 #   6. the MCP server efe-robot: every tool against the service with the fake robot (agent_side/test_mcp.py).

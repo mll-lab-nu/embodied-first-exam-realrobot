@@ -309,11 +309,12 @@ Each task below has four versions, folders of this one, named in its `task.toml`
 task on real hardware, listed here), `-real-practice` (the same with simulator practice), and its simulated twins
 `<name>-i00-sim` and `<name>-i00-sim-practice` (`<name>`: the task's folder name without `-real`), copied from Embodied
 First Exam ([twins/README.md](../../twins/README.md)). real = the hardware task, sim = its simulated twin (run in real
-time), a `-practice` suffix = with simulator practice before the live episode. Before the live episode, the agent may
-practise as often as it likes on a perturbed simulated copy of the task. The copy never says whether a try succeeded and
-is never graded. It closes for good when the live episode starts (the agent's first request to the live robot; on a
-twin, its first live `submit`); a live reset does not reopen it. Practice time counts against the same time limit and is
-recorded separately.
+time), a `-practice` suffix = with simulator practice before the live episode. Practice versions exist only in this
+suite, RoboDynamicExam, since its tasks are dynamic ([README](../../README.md#versions)). Before the live episode, the
+agent may practise as often as it likes on a perturbed simulated copy of the task. The copy never says whether a try
+succeeded and is never graded. It closes for good when the live episode starts (the agent's first request to the live
+robot; on a twin, its first live `submit`); a live reset does not reopen it. Practice time counts against the same time
+limit and is recorded separately.
 
 | Task | Family | Goal | Arms | Step limit | end_judgement |
 |---|---|---|---|---|---|

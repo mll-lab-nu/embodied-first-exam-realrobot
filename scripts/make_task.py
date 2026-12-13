@@ -159,13 +159,14 @@ LIMITS_FINISH = ("if you never send `/finish`, the episode is graded when the st
                  "reached or your session ends; that ends the whole trial, and no reset is possible after it.")
 
 
-# Versions (docs/protocol/tasks.md, "Versions"): a real task's four versions are sibling folders of its suite folder,
-# named in its task.toml [metadata.versions]: -real (this folder), -real-practice (the same task with simulator practice
-# before the live episode), and its simulated twins -sim and -sim-practice (run in real time), copied from core
-# (twins/README.md). The -real-practice folder is generated from its -real sibling, the one source of its templates,
-# values and files/: its prompt is the -real prompt with a ### Practice simulator section, as in the twin's own
-# sim-practice prompt (Embodied First Exam's scripts/realtime_sim_twin.py, practice_section()).
+# Versions (docs/protocol/tasks.md, "Versions"): a real task's versions are sibling folders of its suite folder, named
+# in its task.toml [metadata.versions]: -real (this folder) and its simulated twin -sim (run in real time), copied from
+# core (twins/README.md); in a suite of PRACTICE_SUITES also -real-practice and -sim-practice, the same two with
+# simulator practice before the live episode. The -real-practice folder is generated from its -real sibling, the one
+# source of its templates, values and files/: its prompt is the -real prompt with a ### Practice simulator section, as
+# in the twin's own sim-practice prompt (Embodied First Exam's scripts/realtime_sim_twin.py, practice_section()).
 VERSIONS = ("real", "real_practice", "sim", "sim_practice")     # [metadata.versions] keys, in this order
+PRACTICE_SUITES = ("pandadyn",)      # the suites with practice versions: RoboDynamicExam, whose tasks are dynamic
 VERSION_SUFFIX = {"real": "-real", "real_practice": "-real-practice", "sim": "-sim",
                   "sim_practice": "-sim-practice"}             # each version's folder suffix
 PRACTICE_SUFFIX = VERSION_SUFFIX["real_practice"]
@@ -194,6 +195,12 @@ def versions(md):
     return {k: x for k, x in v.items() if isinstance(x, str)} if isinstance(v, dict) else {}
 
 
+def suite_versions(suite):
+    """The [metadata.versions] keys of a task of SUITE (a folder name of tasks/), in order. The suite is the name of the
+    task folder's parent: a task copied outside tasks/<suite>/ is checked and built in its own repository folder."""
+    return VERSIONS if suite in PRACTICE_SUITES else tuple(k for k in VERSIONS if not k.endswith("_practice"))
+
+
 def read_toml(task):
     return tomllib.load(open(os.path.join(task, "task.toml"), "rb"))
 
@@ -206,6 +213,9 @@ def version_dirs(task):
         sys.exit(f"{task} is a simulated twin, a copy from Embodied First Exam (twins/README.md): make_task.py builds the "
                  "real-robot tasks only")
     v = versions(read_toml(task).get("metadata")); top = os.path.dirname(task)
+    if v.get("real_practice") and os.path.basename(top) not in PRACTICE_SUITES:
+        sys.exit(f"{task}: [metadata.versions] names real_practice, but only the suites {list(PRACTICE_SUITES)} have "
+                 "practice versions")
     if os.path.basename(task).endswith(PRACTICE_SUFFIX):
         if not v.get("real"):
             sys.exit(f"{task}: a -real-practice folder needs [metadata.versions] real")
