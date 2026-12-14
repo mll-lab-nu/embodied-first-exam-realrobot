@@ -1,7 +1,7 @@
 # Reciprocal sliding transfer (real robot): operator SOP
 
 Site: `{{ site.name }}`. This task's scene, robot, objects and success criteria. The procedure shared by all tasks
-(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md).
+(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md).
 
 **The task in one paragraph.** Two YAM arms face each other, each carrying a flat scoop open towards the other; their
 open edges almost meet. A slippery cube lies on the left scoop. Without tilting the scoops, the arms must let the cube

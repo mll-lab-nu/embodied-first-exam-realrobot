@@ -2,7 +2,7 @@
 # Clear the blocker, recover and bank into the goal (real robot): operator SOP
 
 Site: `reference`. This task's scene, robot, objects and success criteria. The procedure shared by all tasks
-(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md).
+(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md).
 
 **The task in one paragraph.** One YAM beside an air table holds an upright paddle. A puck waits in a cradle at the far
 end of the table. When the robot first breaks a light beam across the table, a small controller releases a striker that

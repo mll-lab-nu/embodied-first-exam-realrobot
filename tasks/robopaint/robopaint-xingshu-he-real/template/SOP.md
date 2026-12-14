@@ -1,7 +1,7 @@
 # Brush calligraphy: 和 in running script (real robot): operator SOP
 
 Site: `{{ site.name }}`. This task's scene, robot, objects and success criteria. The procedure shared by all tasks
-(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md).
+(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md).
 
 ## 1. Scene
 
@@ -159,7 +159,7 @@ Ink is permanent: cover the robot base and nearby equipment, wear gloves, keep c
 ## 4. Success
 
 The judges' material is in this task's folder of the repository,
-[`files/judges/`](https://github.com/mll-lab-nu/embodied-first-exam-realworld/tree/main/tasks/robopaint/robopaint-xingshu-he-real/files/judges):
+[`files/judges/`](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/tree/main/tasks/robopaint/robopaint-xingshu-he-real/files/judges):
 the scan scorer, the stroke and path-rule tool, the graders' instance with the outlines of the target's 7 parts and the reference solution.
 **It never goes into the AI container**: the task folder a trial runs (`make_task.py --out`) leaves it out, so the
 judges take it from the repository (`pip install -r files/judges/requirements.txt`).

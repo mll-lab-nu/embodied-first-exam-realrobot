@@ -2,7 +2,7 @@
 # Sliding receive, align and deliver (real robot): operator SOP
 
 Site: `reference`. This task's scene, robot, objects and success criteria. The procedure shared by all tasks
-(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md).
+(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md).
 
 **The task in one paragraph.** One YAM on the table holds a shallow tray, open on one side. A small cube waits at the
 top of a slippery lane that slopes down by about 6°. When the robot first breaks a light beam under the tray, a small
