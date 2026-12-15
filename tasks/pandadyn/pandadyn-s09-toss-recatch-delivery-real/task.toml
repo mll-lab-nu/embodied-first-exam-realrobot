@@ -2,7 +2,7 @@ schema_version = "1.3"
 artifacts = ["/app/output/"]   # the trial's records stay on the robot PC (docs/protocol/robot_api.md §2)
 
 [task]
-name = "embodied-first-exam-realworld/pandadyn-s09-toss-recatch-delivery-real"
+name = "embodied-first-exam-realrobot/pandadyn-s09-toss-recatch-delivery-real"
 description = "REAL ROBOT: Panda Dynamic Scenes S09 toss, recatch and delivery on one I2RT YAM arm. The AI talks to the robot service on the robot PC directly; two blind judges score the recordings."
 keywords = ["robotics", "pandadyn", "real-robot", "single-arm", "i2rt-yam", "dynamic-manipulation"]
 
