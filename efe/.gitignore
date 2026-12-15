@@ -1,0 +1,2 @@
+# build contexts that efe/scripts stage (as in Embodied First Exam: images/<name>/BUILD_CONTEXT, files_image.py fetch)
+/images/*/context/

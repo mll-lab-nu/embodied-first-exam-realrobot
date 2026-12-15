@@ -1,0 +1,57 @@
+# The YAMLab station's three cameras, 640 x 480, 30 fps: `top` on the station's gate, `left_wrist` and `right_wrist` on
+# each arm's link_6. Poses and fields of view are NOT set here: topogym/robot/yam/station.py fills pos / lookat / up /
+# fov of every camera from the station's hardware facts (env_configs/world_tabletop_yam_v1.yaml `station.cameras`) and
+# from where the station stands. The values below are only the shape of the entries.
+camera_rig:
+  id: yamlab_station
+  observation_cameras:
+  - top
+  - left_wrist
+  - right_wrist
+  preview_cameras:
+  - top
+  - left_wrist
+  - right_wrist
+  record_fps: 30
+cameras:
+  top:
+    label: "top view / top"
+    res: [640, 480]
+    pos: [0.0, 0.0, 2.0]
+    lookat: [0.0, 0.0, 0.0]
+    up: [1.0, 0.0, 0.0]
+    fov: 60.0
+    near: 0.01
+    far: 5.0
+  left_wrist:
+    label: "left wrist view / left_wrist"
+    res: [640, 480]
+    pos: [0.0, 0.3, 1.25]
+    lookat: [0.5, 0.0, 0.95]
+    up: [0.0, 0.0, 1.0]
+    fov: 60.0
+    near: 0.01
+    far: 3.0
+    attach:
+      enabled: true
+      entity: robot
+      link: left/link_6
+      offset_pos: [0.0, 0.0, 0.0]
+      offset_lookat: [0.0, 0.0, 1.0]
+      offset_up: [0.0, -1.0, 0.0]
+  right_wrist:
+    label: "right wrist view / right_wrist"
+    res: [640, 480]
+    pos: [0.0, -0.3, 1.25]
+    lookat: [0.5, 0.0, 0.95]
+    up: [0.0, 0.0, 1.0]
+    fov: 60.0
+    near: 0.01
+    far: 3.0
+    attach:
+      enabled: true
+      entity: robot
+      link: right/link_6
+      offset_pos: [0.0, 0.0, 0.0]
+      offset_lookat: [0.0, 0.0, 1.0]
+      offset_up: [0.0, -1.0, 0.0]

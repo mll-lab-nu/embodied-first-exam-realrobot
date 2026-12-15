@@ -1,0 +1,5 @@
+# efe/: files of Embodied First Exam
+
+A byte copy of [Embodied First Exam](https://github.com/mll-lab-nu/embodied-first-exam) (MIT License, [LICENSE](LICENSE)) at commit `b56a00bc2f1ee2920f771bd729d7999590049119` (`refs/pull/584/head`, commit `dec5f1f3b3a97f2a996ec3201fffb8a6762f0332`, has the same tree), at the same paths. It holds only what the simulated versions in this repository name: the protocol documents, the image sources and `FILES.json` of every image they pin, the source files of those files-only images, the scripts their files point to and the suite READMEs. A path such as `docs/protocol/tasks.md`, `images/roboarc/yam/`, `embodied_first_exam/standard/` or `scripts/files_image.py` named in a file of `tasks/*/*-sim*/` or `sim_modes/` is `efe/<path>` here. [SOURCE](SOURCE) lists every copied path with its git object id.
+
+Do not edit these files; a change is a new copy from a new commit of Embodied First Exam. Check them with `python3 scripts/check_copies.py` (offline) or `--core-fetch` (against GitHub), and the files-only images' sources with `cd efe && python3 scripts/files_image.py check`.
