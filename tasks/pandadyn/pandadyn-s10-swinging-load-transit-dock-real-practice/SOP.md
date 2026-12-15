@@ -2,7 +2,7 @@
 # Swinging load transit and dock (real robot): operator SOP
 
 Site: `reference`. This task's scene, robot, objects and success criteria. The procedure shared by all tasks
-(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md).
+(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md).
 
 **The task in one paragraph.** A carrier (a short bar with a pendulum hanging under it) rests on two ledges, just under
 the open fingers of one YAM arm, which stands on a riser. The robot must lower its hand onto the bar, grip the bar and lift it, carry it past an

@@ -1,7 +1,7 @@
 # Cube flip, chute run, downstream intercept and pocket delivery (real robot): operator SOP
 
 Site: `{{ site.name }}`. This task's scene, robot, objects and success criteria. The procedure shared by all tasks
-(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md).
+(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md).
 
 **The task in one paragraph.** One YAM on the table holds a small pusher blade. An orange cube stands on a raised
 launch surface; past its edge a chute runs down to a pocket. The robot must tip the cube over with a short push so that

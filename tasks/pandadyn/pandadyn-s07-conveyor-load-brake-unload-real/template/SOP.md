@@ -1,7 +1,7 @@
 # Conveyor load, brake and unload (real robot): operator SOP
 
 Site: `{{ site.name }}`. This task's scene, robot, objects and success criteria. The procedure shared by all tasks
-(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md).
+(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md).
 
 **The task in one paragraph.** One YAM arm stands at a table with a short belt conveyor, a carriage on a straight rail
 and a small open box (the dock). An orange cube lies on the belt. When the robot first breaks a light beam over the

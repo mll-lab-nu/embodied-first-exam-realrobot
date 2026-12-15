@@ -1,7 +1,7 @@
 # Knot untying (real robot): operator SOP
 
 Site: `{{ site.name }}`. This task's scene, robot, objects and success criteria. The procedure shared by all tasks
-(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md).
+(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md).
 
 ## 1. Scene
 
@@ -135,4 +135,4 @@ straight above:
 - a protective stop caused by the AI's motion.
 
 A rope that falls off the table is left where it is; it is not a reason to press "Fail": the AI may still call
-`/reset`, and only the last attempt is judged (an exception to the drop rule of [sop.md §5](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md#5-judging)).
+`/reset`, and only the last attempt is judged (an exception to the drop rule of [sop.md §5](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md#5-judging)).

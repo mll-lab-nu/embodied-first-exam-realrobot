@@ -2,7 +2,7 @@
 # Moving grasp handover (real robot): operator SOP
 
 Site: `reference`. This task's scene, robot, objects and success criteria. The procedure shared by all tasks
-(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md).
+(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md).
 
 **The task in one paragraph.** Two YAM arms face each other. An orange bar lies on a stopped belt conveyor in front of
 the left arm; a blue box (the slot) stands on a linear stage in front of the right arm. A robot presses a start button,

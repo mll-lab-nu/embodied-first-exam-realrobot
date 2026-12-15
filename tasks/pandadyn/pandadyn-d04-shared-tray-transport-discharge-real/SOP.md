@@ -2,7 +2,7 @@
 # Shared tray transport and discharge (real robot): operator SOP
 
 Site: `reference`. This task's scene, robot, objects and success criteria. The procedure shared by all tasks
-(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md).
+(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md).
 
 **The task in one paragraph.** Two YAM arms face each other. Each holds a small open cradle (a fork), and the two forks
 hold one tray by its two side tabs. A ball lies in the tray against one wall. Working together, the arms must carry the

@@ -1,7 +1,7 @@
 # Buzz wire (real robot): operator SOP
 
 Site: `{{ site.name }}`. This task's scene, robot, objects and success criteria. The procedure shared by all tasks
-(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md).
+(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md).
 
 ## 1. Scene
 
@@ -149,7 +149,7 @@ reset, before "Reset done", there is no last attempt and the trial fails. The ju
 | 3 | released and at rest: neither gripper holds or touches the wand; no visible motion for at least 3 s in the 10 s recorded after the end | W1 |
 
 - Only the ring and its stem count. The handle, the fingers or any other part of the robot touching the wire is
-  allowed here, an exception to the collision rule of [sop.md §5](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md#5-judging);
+  allowed here, an exception to the collision rule of [sop.md §5](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md#5-judging);
   note each such contact (time, part) in the trial sheet. A protective stop still fails.
 - A touch is not a reason to press "Fail": the AI is not told, and it may still call `/reset`.
 - `touch_log_check.py` also checks the detector's test touches (section 3): it reports the trial as void when there is

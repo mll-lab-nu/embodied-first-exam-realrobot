@@ -1,7 +1,7 @@
 # Fiber bundling (real robot): operator SOP
 
 Site: `{{ site.name }}`. This task's scene, robot, objects and success criteria. The procedure shared by all tasks
-(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md).
+(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md).
 
 ## 1. Scene
 
@@ -147,7 +147,7 @@ reset, before "Reset done", there is no last attempt and the trial fails. The ju
 - **A touch** is a gripper part in contact with a fiber in any recording, or a fiber bending or moving while a gripper
   part is at it with nothing else touching that fiber. Where a gripper part is at a fiber and no recording shows a gap
   between them, it counts as a touch. The arms' other links touching a fiber, and any part of the robot touching the
-  cable, the ring, the cradle or the box, are allowed, an exception to the collision rule of [sop.md §5](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md#5-judging);
+  cable, the ring, the cradle or the box, are allowed, an exception to the collision rule of [sop.md §5](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md#5-judging);
   a protective stop still fails.
 - A fiber that catches on the rim and then slips into the opening still passes condition 2, provided its tip goes in
   first.

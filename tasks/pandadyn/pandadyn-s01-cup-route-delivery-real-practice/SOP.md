@@ -2,7 +2,7 @@
 # Cup catch, route pour, rebound recatch and cart delivery (real robot): operator SOP
 
 Site: `reference`. This task's scene, robot, objects and success criteria. The procedure shared by all tasks
-(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md).
+(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md).
 
 **The task in one paragraph.** One YAM on a pedestal holds a square cup. A ball hangs in a dropper high above the cup.
 When the robot first breaks a light beam beside the cup, a small controller drops the ball and starts a cart sliding to

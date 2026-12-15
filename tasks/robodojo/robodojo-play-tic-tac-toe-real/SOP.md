@@ -2,7 +2,7 @@
 # Play tic-tac-toe (real robot): operator SOP
 
 Site: `reference`. This task's scene, robot, objects and success criteria. The procedure shared by all tasks
-(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realworld/blob/main/docs/protocol/sop.md).
+(console buttons, trial steps, judging, hand-in) is in [docs/protocol/sop.md](https://github.com/mll-lab-nu/embodied-first-exam-realrobot/blob/main/docs/protocol/sop.md).
 
 In this task the operator is also the AI's opponent: during the trial they place the four crosses, by the rule on the
 IC card. This overrides the general rule "do not touch the scene during the trial", for the crosses only.
