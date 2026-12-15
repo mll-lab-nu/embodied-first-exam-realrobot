@@ -20,8 +20,12 @@ it. Practice time counts against the same time limit and is recorded separately.
 The 78 twin folders of the 53 tasks (25 sim and 25 sim-practice twins of Panda Dynamic Scenes, 28 sim twins of the other
 suites) are copies of task folders of [Embodied First Exam](https://github.com/mll-lab-nu/embodied-first-exam) (MIT
 License), from one commit,
-[`b56a00b`](https://github.com/mll-lab-nu/embodied-first-exam/tree/b56a00bc2f1ee2920f771bd729d7999590049119/tasks). This
-folder holds their alias table; this page says what was copied and how to update it.
+[`b56a00b`](https://github.com/mll-lab-nu/embodied-first-exam/tree/b56a00bc2f1ee2920f771bd729d7999590049119/tasks)
+(the head of Embodied First Exam's pull request ref `refs/pull/584/head`, commit `dec5f1f`, has the same tree). This
+folder holds their alias table; this page says what was copied and how to update it. The same scenes in Embodied First
+Exam's other modes (standard, privileged, and realtime-sim outside Panda Dynamic Scenes) are in
+[sim_modes/](../sim_modes/README.md), and the files of Embodied First Exam that the twins name are in
+[efe/](../efe/README.md).
 
 ## What was copied
 
@@ -32,11 +36,14 @@ folder holds their alias table; this page says what was copied and how to update
 - **Names.** Only the folder is renamed: Embodied First Exam's `<twin>-realtime` (its realtime mode) is `<twin>-sim`
   here, and `<twin>-realtime-sim` (the realtime mode with simulator practice) is `<twin>-sim-practice`. Its files keep
   the names of Embodied First Exam (`realtime` and `realtime_sim` in `[metadata.sim_twins]`, `-realtime` and
-  `-realtime-sim` in its `[task] name`).
+  `-realtime-sim` in its `[task] name`). Embodied First Exam's main branch also has 19 core tasks
+  `pandadyn-*-i00-realtime` on two Franka Pandas with the same names as Panda Dynamic Scenes twins' sources: results are
+  keyed by `DIGEST`, never by name.
 - **`SOURCE`** in each twin folder: the repository, the commit, the source folder's path (its name in Embodied First
   Exam: `-realtime` for a sim twin, `-realtime-sim` for a sim-practice twin), that folder's git tree id, the real task
   and the version. Paths named in a twin's files (`docs/`, `scripts/`, `images/`, `embodied_first_exam/`,
-  `tasks/<suite>/README.md`) are paths of Embodied First Exam at that commit.
+  `tasks/<suite>/README.md`) are paths of Embodied First Exam at that commit, copied to `efe/<path>` in this
+  repository ([efe/README.md](../efe/README.md)).
 - **[ALIASES.tsv](ALIASES.tsv)**: one row per version of every task (156 rows): `suite`, `real_task`, `version`
   (`real`, `real-practice`, `sim`, `sim-practice`), `dir` (the folder in `tasks/<suite>/`) and `core_path`
   (for a twin, its source folder in Embodied First Exam: results recorded under that name are this folder's). It is
@@ -45,7 +52,8 @@ folder holds their alias table; this page says what was copied and how to update
 
 ## Self-contained
 
-A twin folder needs nothing else from either repository. Its images are pulled from `ghcr.io/mll-lab-nu/efe` (public)
+A twin folder needs nothing else from either repository. The sources of the images it pins, and the documents and
+scripts its files name, are in [efe/](../efe/README.md). Its images are pulled from `ghcr.io/mll-lab-nu/efe` (public)
 or Docker Hub, each pinned by digest, except the simulator base image of the `sim` service, which Embodied First Exam
 pins by its version tag. Those tags, and their digests on 2026-12-13:
 
@@ -63,10 +71,8 @@ NVIDIA's package index, RoboDojo's code and assets at pinned commits, the Python
 it accepts the NVIDIA Isaac Sim licence. Their compose file names a prebuilt copy as `cache_from`, a private image:
 where it cannot be pulled, Docker builds the recipe. The IKEA 365+ twin starts from a digest-pinned image. A twin runs
 as a task of Embodied First Exam does, on a host with an NVIDIA GPU
-([running.md](https://github.com/mll-lab-nu/embodied-first-exam/blob/b56a00bc2f1ee2920f771bd729d7999590049119/docs/protocol/running.md)
-and
-[operations.md](https://github.com/mll-lab-nu/embodied-first-exam/blob/b56a00bc2f1ee2920f771bd729d7999590049119/docs/operations.md)
-at that commit).
+([running.md](../efe/docs/protocol/running.md) and [operations.md](../efe/docs/operations.md), copies of that
+commit's).
 
 ## Checks
 
