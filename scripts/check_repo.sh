@@ -17,7 +17,8 @@ set -u
 R=$(cd "$(dirname "$0")/.." && pwd); cd "$R"; fail=0
 DATA=$(mktemp -d); trap 'rm -rf "$DATA"' EXIT
 echo "== one protocol id"
-if git grep -nIP 'efe-robot/\d|eai-standard/(?!3\.0\b)\d' -- . ':!scripts/check_repo.sh' ':!scripts/check_tasks.py'; then
+# efe/ and the folders of sim_modes/ are byte copies of Embodied First Exam (scripts/check_copies.py checks them)
+if git grep -nIP 'efe-robot/\d|eai-standard/(?!3\.0\b)\d' -- . ':!scripts/check_repo.sh' ':!scripts/check_tasks.py' ':!efe/' ':!sim_modes/*/'; then
   echo "FAIL  another protocol id than eai-standard/3.0 (above)"; fail=1
 else echo "ok    eai-standard/3.0 only"; fi
 echo "== /spec.timing.deviations: every row of docs/protocol/robot_api.md section 6, in every reference /spec"
@@ -37,13 +38,15 @@ echo "== task structure and versions"
 python3 scripts/check_tasks.py --summary || fail=1
 echo "== simulated twins (scripts/check_twins.py; --core-fetch also checks the sources on GitHub)"
 python3 scripts/check_twins.py || fail=1
+echo "== the other copies from Embodied First Exam: efe/, sim_modes/, every copy's DIGEST (scripts/check_copies.py)"
+python3 scripts/check_copies.py || fail=1
 echo "== relative links in the Markdown files"
 if python3 - <<'PY'
 import os, re, subprocess, sys, urllib.parse
 bad = []
 for f in subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "*.md"], capture_output=True, text=True).stdout.split():
-    if not os.path.isfile(f):
-        continue
+    if not os.path.isfile(f) or f.startswith("efe/") or f.count("/") >= 3 and f.startswith("sim_modes/"):
+        continue                                  # byte copies of Embodied First Exam: their links are its paths
     text = re.sub(r"```.*?```", "", open(f, encoding="utf-8").read(), flags=re.S)
     base = os.path.dirname(f)                     # a task's template/ renders into the task folder: its links are from there
     base = os.path.dirname(base) if os.path.basename(base) == "template" else base

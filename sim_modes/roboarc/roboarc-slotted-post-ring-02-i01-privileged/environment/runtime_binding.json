@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "instance_sha256": "771e44e8e433ab774ae8dcf32a824ddf57542690714849af4d2c7e0e2417f150",
+  "asset_files": {
+    "instance_assets/mujoco/meshes/goal_region_e09af6cb2a968c43.obj": "e09af6cb2a968c43d54ef30ae66a05af470600f9f2e6c1bb77e4add18daa8cb2",
+    "instance_assets/mujoco/meshes/slotted_chain_disc_b6a8509bed44e34b.obj": "b6a8509bed44e34bd8bda2d21938becd1fc9a0faa06ee15ed453fdde4939dfab",
+    "instance_assets/mujoco/scene.json": "752e48752f925bff776a5cb077e114d6eae75643f592a008b8a0a188a5e24895",
+    "instance_assets/mujoco/scene.xml": "3af2fdd021533a4b3b81842824ff830d3fc9ce5c5fc9840832df8a4b6260a1a0",
+    "instance_assets/mujoco_settled.npz": "5785dc43860c6c4e14cf70445095210a14b3b464d84dd328dbee64b51ca94794"
+  },
+  "tooling_sha256": "d8692e15964ac9f4c536d52b1c86d0418a4f4e37ec94f98e5d91d0b4ad0dd766",
+  "creation_source": {
+    "sha256": "91a3152e73e695d510d7c79f55d875f92dac85e86af1e9869b87223df352f709",
+    "files": 451
+  },
+  "runtime": {
+    "dependencies": {
+      "genesis-world": "1.2.1",
+      "pyuipc": "0.0.25+topogym.det1.cuda128",
+      "torch": "2.11.0+cu128",
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "mujoco": "3.14.0",
+      "newton": "1.6.1",
+      "warp-lang": "1.18.0"
+    },
+    "python": "3.11.15",
+    "source": {
+      "sha256": "91a3152e73e695d510d7c79f55d875f92dac85e86af1e9869b87223df352f709",
+      "files": 451
+    },
+    "uipc_build_sha256": "39781d192a00d0cdc784f76e9ef2aa6fa404da510cf813ff06a04ea33b2597c1"
+  },
+  "image": {
+    "reference": "ghcr.io/mll-lab-nu/efe:roboarc-yam-0.1.0",
+    "id": "sha256:dd056578839e53831daeef2e48fd988dcb6be8e123a79a976cdbf89a1be2f50d",
+    "repo_digests": []
+  },
+  "uipc_builds": {
+    "audited": "39781d192a00d0cdc784f76e9ef2aa6fa404da510cf813ff06a04ea33b2597c1",
+    "sm86": "712470d2166b40058a4b6f304fb4a041bffc45c71ab37c7dec2d33d1a0b34011"
+  },
+  "render_bridge_sha256": "0e04db54feded2929769443e183e2db1e6138eaec62701070fbd462925d8a2b0",
+  "nyx_direct_sha256": "4809c45a7a5cd7725f95f9e49e55a1dc9d184d2b2b59e780aac19cdaf98fac20"
+}

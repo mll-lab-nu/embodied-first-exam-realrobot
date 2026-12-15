@@ -1,0 +1,62 @@
+{
+  "task": "S10-SwingingLoadTransitDock",
+  "common": {
+    "horizon": 25.0,
+    "object_mass": 0.06,
+    "table_friction": 0.08,
+    "length": 0.15,
+    "initial_angle": 0.25,
+    "brake_speed": 0.025,
+    "dock_entry_speed": 0.05
+  },
+  "difficulty": {
+    "debug": {
+      "initial_angle": 0.18
+    },
+    "nominal": {},
+    "hard": {
+      "initial_angle": 0.3,
+      "brake_speed": 0.02,
+      "dock_entry_speed": 0.04
+    }
+  },
+  "ranges": {
+    "horizon": [
+      1,
+      45
+    ],
+    "object_mass": [
+      0.01,
+      0.15
+    ],
+    "table_friction": [
+      0,
+      1
+    ],
+    "length": [
+      0.001,
+      2
+    ],
+    "initial_angle": [
+      0.001,
+      2
+    ],
+    "brake_speed": [
+      0.005,
+      0.5
+    ],
+    "dock_entry_speed": [
+      0.005,
+      0.5
+    ]
+  },
+  "units": {
+    "horizon": "s",
+    "object_mass": "kg",
+    "table_friction": "dimensionless",
+    "length": "m",
+    "initial_angle": "rad",
+    "brake_speed": "m/s",
+    "dock_entry_speed": "m/s"
+  }
+}

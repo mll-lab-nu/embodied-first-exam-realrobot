@@ -1,0 +1,76 @@
+{
+  "task": "S08-LoadSwitchRecover",
+  "common": {
+    "horizon": 25.0,
+    "object_mass": 0.035,
+    "incoming_speed": 0.08,
+    "fixture_speed": 0.04,
+    "table_friction": 0.08,
+    "cart_start_y": -0.41,
+    "cart_phase": 0.01,
+    "part_phase": 0.0,
+    "coast_min_ratio": 0.75
+  },
+  "difficulty": {
+    "debug": {
+      "incoming_speed": 0.064
+    },
+    "nominal": {},
+    "hard": {
+      "incoming_speed": 0.1,
+      "fixture_speed": 0.07,
+      "cart_start_y": -0.395,
+      "cart_phase": 0.025,
+      "part_phase": 0.02
+    }
+  },
+  "ranges": {
+    "horizon": [
+      1,
+      45
+    ],
+    "object_mass": [
+      0.01,
+      0.15
+    ],
+    "incoming_speed": [
+      0.001,
+      2
+    ],
+    "fixture_speed": [
+      0.001,
+      2
+    ],
+    "table_friction": [
+      0,
+      1
+    ],
+    "cart_start_y": [
+      -0.42,
+      -0.3
+    ],
+    "cart_phase": [
+      0,
+      0.03
+    ],
+    "part_phase": [
+      0,
+      0.03
+    ],
+    "coast_min_ratio": [
+      0,
+      1
+    ]
+  },
+  "units": {
+    "horizon": "s",
+    "object_mass": "kg",
+    "incoming_speed": "m/s",
+    "fixture_speed": "m/s",
+    "table_friction": "dimensionless",
+    "cart_start_y": "m",
+    "cart_phase": "m",
+    "part_phase": "m",
+    "coast_min_ratio": "dimensionless"
+  }
+}

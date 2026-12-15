@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "instance_sha256": "54404fe2e50c4d1d71970ddae530c7ae7842314be40c5dca66eab3c177cc2752",
+  "asset_files": {
+    "instance_assets/frozen_assets/rope_volume.npz": "445f24d55d4a78fd00a3571fff9540de0cbb69a1d1270c1538dee252059b8013",
+    "instance_assets/mujoco/rope_rope.npz": "00ea3a0b979fe2d8d0742e56e07e35edff02eb79509e42f6600af3529df9ecb0",
+    "instance_assets/mujoco/scene.json": "0bb3d46f35f64cdcf4b7daf80adf22bbc1ce429f95eb289c8cf939090b960668",
+    "instance_assets/mujoco/scene.xml": "5a9cca519100065dee514cfce7b036daff5678ccfa9fb4725be82ea13da81260",
+    "instance_assets/mujoco_birth/manifest.json": "a00f998d62ea43e171d7f5f7b56ebfe0f032c3531c95d9deeb08840d044fc0d7"
+  },
+  "tooling_sha256": "d8692e15964ac9f4c536d52b1c86d0418a4f4e37ec94f98e5d91d0b4ad0dd766",
+  "creation_source": {
+    "sha256": "91a3152e73e695d510d7c79f55d875f92dac85e86af1e9869b87223df352f709",
+    "files": 451
+  },
+  "runtime": {
+    "dependencies": {
+      "genesis-world": "1.2.1",
+      "pyuipc": "0.0.25+topogym.det1.cuda128",
+      "torch": "2.11.0+cu128",
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "mujoco": "3.14.0",
+      "newton": "1.6.1",
+      "warp-lang": "1.18.0"
+    },
+    "python": "3.11.15",
+    "source": {
+      "sha256": "91a3152e73e695d510d7c79f55d875f92dac85e86af1e9869b87223df352f709",
+      "files": 451
+    },
+    "uipc_build_sha256": "39781d192a00d0cdc784f76e9ef2aa6fa404da510cf813ff06a04ea33b2597c1"
+  },
+  "image": {
+    "reference": "ghcr.io/mll-lab-nu/efe:roboarc-yam-0.1.0",
+    "id": "sha256:15b4c9f6f7ccb79bdd540429a9656655cfe24fa1f3adad7bbce58571b84d5efd",
+    "repo_digests": []
+  },
+  "uipc_builds": {
+    "audited": "39781d192a00d0cdc784f76e9ef2aa6fa404da510cf813ff06a04ea33b2597c1",
+    "sm86": "712470d2166b40058a4b6f304fb4a041bffc45c71ab37c7dec2d33d1a0b34011"
+  },
+  "render_bridge_sha256": "0e04db54feded2929769443e183e2db1e6138eaec62701070fbd462925d8a2b0",
+  "nyx_direct_sha256": "4809c45a7a5cd7725f95f9e49e55a1dc9d184d2b2b59e780aac19cdaf98fac20"
+}

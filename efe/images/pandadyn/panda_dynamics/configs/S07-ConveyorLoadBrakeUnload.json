@@ -1,0 +1,90 @@
+{
+  "task": "S07-ConveyorLoadBrakeUnload",
+  "common": {
+    "horizon": 25.0,
+    "object_mass": 0.035,
+    "incoming_speed": 0.08,
+    "part_start_spread": 0.0,
+    "part_lateral_spread": 0.0,
+    "fixture_speed": 0.035,
+    "fixture_speed_spread": 0.0,
+    "carriage_start": -0.16,
+    "carriage_start_spread": 0.01,
+    "release_min_speed": 0.025,
+    "table_friction": 0.08
+  },
+  "difficulty": {
+    "debug": {
+      "incoming_speed": 0.064
+    },
+    "nominal": {},
+    "hard": {
+      "incoming_speed": 0.12,
+      "part_start_spread": 0.03,
+      "part_lateral_spread": 0.01,
+      "fixture_speed": 0.06,
+      "fixture_speed_spread": 0.005,
+      "carriage_start_spread": 0.03,
+      "release_min_speed": 0.04
+    }
+  },
+  "ranges": {
+    "horizon": [
+      1,
+      45
+    ],
+    "object_mass": [
+      0.01,
+      0.15
+    ],
+    "incoming_speed": [
+      0.001,
+      0.3
+    ],
+    "part_start_spread": [
+      0,
+      0.04
+    ],
+    "part_lateral_spread": [
+      0,
+      0.02
+    ],
+    "fixture_speed": [
+      0.001,
+      0.2
+    ],
+    "fixture_speed_spread": [
+      0,
+      0.02
+    ],
+    "carriage_start": [
+      -0.3,
+      0.0
+    ],
+    "carriage_start_spread": [
+      0,
+      0.05
+    ],
+    "release_min_speed": [
+      0.0,
+      0.1
+    ],
+    "table_friction": [
+      0,
+      1
+    ]
+  },
+  "units": {
+    "horizon": "s",
+    "object_mass": "kg",
+    "incoming_speed": "m/s",
+    "part_start_spread": "m",
+    "part_lateral_spread": "m",
+    "fixture_speed": "m/s",
+    "fixture_speed_spread": "m/s",
+    "carriage_start": "m",
+    "carriage_start_spread": "m",
+    "release_min_speed": "m/s",
+    "table_friction": "dimensionless"
+  }
+}
