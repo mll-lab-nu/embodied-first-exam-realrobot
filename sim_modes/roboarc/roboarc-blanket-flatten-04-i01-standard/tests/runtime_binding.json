@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "instance_sha256": "bebc0d7fb1657e28894593adea74c7ed126ad64ac4a4d10b830279b58b7a9f99",
+  "asset_files": {
+    "instance_assets/initial_state/arrays.npz": "285bbe9895dfa1939fdc8345b65bb756f39d4d5978808c7db3f63890dbff91f7",
+    "instance_assets/initial_state/manifest.json": "eceb21e777c39a62c1343c676807636e3e9ff221cced5d63d63b1d87c6faaaec",
+    "instance_assets/mujoco/cloth_vbd_blanket.npz": "a7beb2e041c28b4a3eb5500a9ba95b3015fac2f25565e7e166f7c45698cb3f56",
+    "instance_assets/mujoco/scene.json": "2d84cf42d2fc113f2e177d30926be62cd8f5c335f4c454028de6813b260597b7",
+    "instance_assets/mujoco/scene.xml": "3a4c4a686dbdd9d0d6905db910d17a9d824ca4c211a61aed9e1c82bc15d47971",
+    "instance_assets/mujoco_birth/settled_birth.json": "62464ecd6b9c25adadbfe6763a816b88f23f7585c51498889156bf7c1b312ee2"
+  },
+  "tooling_sha256": "d8692e15964ac9f4c536d52b1c86d0418a4f4e37ec94f98e5d91d0b4ad0dd766",
+  "creation_source": {
+    "sha256": "91a3152e73e695d510d7c79f55d875f92dac85e86af1e9869b87223df352f709",
+    "files": 451
+  },
+  "runtime": {
+    "dependencies": {
+      "genesis-world": "1.2.1",
+      "pyuipc": "0.0.25+topogym.det1.cuda128",
+      "torch": "2.11.0+cu128",
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "mujoco": "3.14.0",
+      "newton": "1.6.1",
+      "warp-lang": "1.18.0"
+    },
+    "python": "3.11.15",
+    "source": {
+      "sha256": "91a3152e73e695d510d7c79f55d875f92dac85e86af1e9869b87223df352f709",
+      "files": 451
+    },
+    "uipc_build_sha256": "39781d192a00d0cdc784f76e9ef2aa6fa404da510cf813ff06a04ea33b2597c1"
+  },
+  "image": {
+    "reference": "ghcr.io/mll-lab-nu/efe:roboarc-yam-0.1.3",
+    "id": "sha256:c243600825cda63ab0cd2fd1b3a4e4cf71cb1ccf587b7ac170360feb810f24bb",
+    "repo_digests": []
+  },
+  "uipc_builds": {
+    "audited": "39781d192a00d0cdc784f76e9ef2aa6fa404da510cf813ff06a04ea33b2597c1",
+    "sm86": "712470d2166b40058a4b6f304fb4a041bffc45c71ab37c7dec2d33d1a0b34011"
+  },
+  "render_bridge_sha256": "0e04db54feded2929769443e183e2db1e6138eaec62701070fbd462925d8a2b0",
+  "nyx_direct_sha256": "4809c45a7a5cd7725f95f9e49e55a1dc9d184d2b2b59e780aac19cdaf98fac20"
+}

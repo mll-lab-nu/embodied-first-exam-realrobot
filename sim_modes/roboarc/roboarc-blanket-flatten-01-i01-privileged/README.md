@@ -1,0 +1,92 @@
+# RoboARC · blanket_flatten (privileged)
+
+| | |
+|---|---|
+| Task ID | `roboarc-blanket-flatten-01-i01-privileged` |
+| Benchmark | [RoboARC](https://github.com/mll-lab-nu/RoboARC) (The RoboARC authors, 2026), upstream `mll-lab-nu/RoboARC@153eb8c` |
+| Robot | Two I2RT YAM arms, each with 6 joints and its linear parallel-jaw gripper (MuJoCo Menagerie) |
+| Mode | privileged |
+| Instance | `blanket_flatten`, seed 0 |
+| Time limit | 3 h |
+| Reference solution | Included |
+
+## Task
+Unfold the blanket and spread it flat on the table, with no part folded over another and without stretching it. Then let
+go of it and move both arms clear of it.
+
+## Success criteria
+Success needs all of these:
+- Cover at least 95% of the blanket's unfolded material area in top-down projection. Overlapping layers count only
+  once, holes do not count, and a large outer bounding box is insufficient.
+- The sheet must lie flat on the tabletop, fully in contact with the table surface: keep every cloth point at most 30
+  mm above the tabletop and no more than 8 mm below it.
+- No material edge may stretch beyond 1.15 times its original length. Raised corners or pulling the blanket taut in
+  the air do not count.
+- Release all target parts and disengage any assisted grasp. Withdraw the robot until there is at least 5 mm of
+  verified clearance from every target part; opening the fingers while still touching or surrounding the target is
+  insufficient.
+- During confirmation, every target point or rigid body's linear speed must be at most 30 mm/s and its displacement
+  from the start of confirmation at most 3 mm.
+- Confirmation window: all of these conditions hold together for at least 0.5 s of simulated time. If one stops
+  holding, the window starts again.
+
+How the grader measures it:
+- Simulator breakdown (a cloth particle faster than 20 m/s): the episode ends as an infrastructure error, not the
+  agent's failure, unless an arm was forcing (even for one tick) within the 0.25 s before it: then it is the agent's
+  failure (forced_breakdown: what broke and what forced it).
+- The blanket is 0.6 m x 0.48 m (0.288 m^2), so the coverage needs at least 0.2736 m^2 of its area in the top view.
+  Heights are measured at the cloth particles' centres.
+- The release clearance is measured from one box around all cloth particles, grown by 8 mm: every robot collision box
+  must stay at least 5 mm from it, i.e. at least 13 mm outside the cloth's bounding box, above its highest point too.
+- Forcing: an arm drive (not a gripper drive) at 95% or more of its torque cap while that arm's gripper, or a part it
+  holds, presses on anything else with 20 N or more in total. Forcing alone never ends the episode and never changes
+  the score.
+
+Failures:
+- Any cloth point falling more than 100 mm below the tabletop ends the episode in failure.
+
+The verifier, in a separate sandbox without network, replays `/app/output/trajectory.npz` once, open-loop, in a fresh
+process from its own copy of the frozen start.
+
+The rows run in order, one per control step, with the instance's own thresholds. The replay stops at the first success
+or failure: a success is the conditions above holding for the whole confirmation window, and the rows after it are not
+run. If the rows end first, the trajectory scores 0. A success that the verifier's 2 s hold of the last targets after
+the rows reaches is not credited either.
+
+A missing file scores 0. So does an invalid one:
+- not a readable `.npz` file;
+- no `actions` array of shape (T, action dimension) with numeric, finite values and T at least 1;
+- a `task` entry other than the task's family key;
+- an `action_layout` entry other than the frozen instance's;
+- more than 37,000 rows.
+
+Before the replay the verifier checks the rebuilt scene against the task's runtime binding (its files and its initial
+state); a mismatch is an infrastructure failure, not a score.
+
+## Resource requirements
+Caps per container.
+
+| Container | CPUs | Memory | Processes | GPU memory | Disk |
+|---|---|---|---|---|---|
+| `main` (the agent's) | 8 | 14 GiB | 1024 | 4 GiB | 10 GiB |
+| verifier | no cap | no cap | no cap | 4 GiB | no cap |
+
+- GPU: any NVIDIA GPU, held by `main`.
+- Recommended GPU: L40S 48GB / RTX 4090 24GB / L4 24GB (sm_86 or newer).
+
+## Others
+- Robot of this base: two I2RT YAM arms with the linear_4310 gripper (MuJoCo Menagerie `i2rt_yam`, MIT License), in
+  place of the family's original robot. The puzzle, its goal and the success rule are unchanged. The two arms stand side
+  by side on the table top, both facing the same way. The blanket lies on the table in front of the two arms. In the
+  reference the right arm pinches the folded-in corner of the blanket from above, carries it back out until the blanket
+  lies open, and lets go. The left arm stays at its home pose.
+
+## License
+RoboARC ([mll-lab-nu/RoboARC](https://github.com/mll-lab-nu/RoboARC) @ `153eb8c`) is released under the MIT License
+(Copyright (c) 2026 The RoboARC authors). The robot models are MuJoCo Menagerie's: ALOHA 2 (BSD-3-Clause, Trossen
+Robotics), Franka Emika Panda (Apache License 2.0) and Robotiq 2F-85 (BSD-2-Clause, ROS-Industrial). The furniture part
+meshes of the furniture-assembly scenes are CC BY 4.0 (Hugging Face dataset `MLL-Lab/embodied-first-exam-public`,
+`ikea-mujoco/`). The simulator is MuJoCo 3.14.0 (Apache License 2.0). RGB images are rendered with Nyx (`gs-nyx`), used
+in the images with its owners' permission; the studio lighting is a CC0 HDRI from Poly Haven. Puzzle designs modelled
+after Hanayama's Huzzle Cast puzzles and the IKEA product names and designs are used with the owners' permission. No
+non-commercial terms apply.

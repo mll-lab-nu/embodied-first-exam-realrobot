@@ -1,0 +1,10 @@
+# Where this folder comes from (sim_modes/README.md). Every file in it but this one is byte-identical to the
+# folder `path` of Embodied First Exam at `commit`; `tree` is that folder's git tree id
+# (scripts/check_copies.py). Paths named in its files (docs/, scripts/, images/, embodied_first_exam/,
+# tasks/<suite>/README.md) are under efe/ in this repository.
+repo = "https://github.com/mll-lab-nu/embodied-first-exam"
+commit = "b56a00bc2f1ee2920f771bd729d7999590049119"
+path = "tasks/robopaint/robopaint-xingshu-shan-yam-i01-privileged"
+tree = "2ec13ccae0c1e3176076f0ac494ecba2f373e70a"
+real_task = "robopaint-xingshu-shan-real"
+mode = "privileged"

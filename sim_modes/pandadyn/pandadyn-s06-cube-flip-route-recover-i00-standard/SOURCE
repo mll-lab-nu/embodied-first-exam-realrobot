@@ -1,0 +1,10 @@
+# Where this folder comes from (sim_modes/README.md). Every file in it but this one is byte-identical to the
+# folder `path` of Embodied First Exam at `commit`; `tree` is that folder's git tree id
+# (scripts/check_copies.py). Paths named in its files (docs/, scripts/, images/, embodied_first_exam/,
+# tasks/<suite>/README.md) are under efe/ in this repository.
+repo = "https://github.com/mll-lab-nu/embodied-first-exam"
+commit = "b56a00bc2f1ee2920f771bd729d7999590049119"
+path = "tasks/pandadyn/pandadyn-s06-cube-flip-route-recover-i00-standard"
+tree = "22327f1f80a5dd5155b6ef6620b9e337481492af"
+real_task = "pandadyn-s06-cube-flip-route-recover-real"
+mode = "standard"
