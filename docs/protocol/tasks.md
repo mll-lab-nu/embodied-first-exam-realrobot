@@ -126,7 +126,7 @@ their files is Embodied First Exam's
 |---|---|---|
 | `schema_version` | Harbor's schema | `"1.3"` |
 | `artifacts` | what Harbor collects | includes `"/app/output/"`; the trial's records stay on the robot PC |
-| `[task] name` | the task's name | `"embodied-first-exam-realworld/<directory name>"` |
+| `[task] name` | the task's name | `"embodied-first-exam-realrobot/<directory name>"` |
 | `[task] description`, `keywords` | for Harbor's listings | free text; no protocol version |
 | `[metadata] task_type` | the deliverable | `"trajectory"`: the live episode |
 | `[metadata] simulator` | | `"none"` |
@@ -151,6 +151,10 @@ their files is Embodied First Exam's
 | `[[verifier.collect]]` | at the end of the AI's time | stops the AI's processes, so that no script keeps driving the robot |
 | `[[environment.mcp_servers]]` | the robot's MCP tools | one entry: `efe-robot`, `stdio`, `python3 /opt/tools/efe_mcp/server.py` |
 | `[environment] cpus`, `memory_mb`, `storage_mb`, `build_timeout_sec` | the AI container's caps | rendered into the instruction's Resources line |
+
+Records made before the repository's rename on 2026-12-15 carry the old name,
+`"embodied-first-exam-realworld/<directory name>"`; [task-name-aliases.tsv](task-name-aliases.tsv) maps each old name to
+the new one, with the task's folder.
 
 A task states each setting once. The mode is the directory suffix; the step limit, the reset budget and the cameras
 are in `service.json`. `[metadata]` `mode`, `reset_budget`, `slowdown`, `tier`, `network`, `time_limit_s`,

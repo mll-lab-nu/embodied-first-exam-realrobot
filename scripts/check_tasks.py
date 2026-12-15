@@ -267,8 +267,8 @@ def check_task(t, out, all_tasks):
             fail("task.toml", 'artifacts must include "/app/output/"')
         if kind == "practice" and not str((toml.get("task") or {}).get("description", "")).startswith(M.PRACTICE_DESCRIPTION):
             fail("task.toml", "[task] description must start with make_task.py's PRACTICE_DESCRIPTION")
-        if (toml.get("task") or {}).get("name") != f"embodied-first-exam-realworld/{name}":
-            fail("task.toml", f'[task] name must be "embodied-first-exam-realworld/{name}"')
+        if (toml.get("task") or {}).get("name") != f"{M.TASK_NAME_PREFIX}{name}":
+            fail("task.toml", f'[task] name must be "{M.TASK_NAME_PREFIX}{name}"')
         for k in METADATA_REQUIRED:
             if k not in md:
                 fail("task.toml", f"[metadata] {k} missing")
